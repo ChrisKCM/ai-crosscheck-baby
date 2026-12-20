@@ -2,3 +2,5 @@
 node_modules/
 data/.etags.json
 data/.cache.json
+docs/openapi.json
+docs/docs.md
