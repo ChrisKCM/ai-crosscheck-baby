@@ -1,0 +1,14 @@
+{
+  "language": "ko",
+  "seed_categories": [
+    "products-baby-nursery",
+    "products-baby-safety",
+    "products-baby-clothing",
+    "products-baby-care"
+  ],
+  "discover_siblings": true,
+  "max_categories": 8,
+  "history_weeks": 8,
+  "top": 10,
+  "citation_domains": 8
+}

@@ -1,0 +1,89 @@
+// Fetches a small weekly snapshot from the GenRank.com API into data/.
+// Run on a server or in GitHub Actions only: the key never reaches the browser.
+//   GENRANK_API_KEY=grk_... node scripts/fetch-data.mjs
+// Budget: about 5 calls per category + 2 (models, runs) => ~42 calls for 8 categories,
+// well under 100/day and 1,000/month. Uses If-None-Match so unchanged answers come back as 304.
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+
+const BASE = 'https://www.genrank.com/api/v2';
+const KEY = process.env.GENRANK_API_KEY;
+if (!KEY || !KEY.startsWith('grk_')) {
+  console.error('GENRANK_API_KEY (grk_...) is not set. Nothing fetched; data/ left as it is.');
+  process.exit(1);
+}
+const cfg = JSON.parse(await readFile(new URL('../config.json', import.meta.url)));
+const LANG = cfg.language || 'ko';
+const DATA = new URL('../data/', import.meta.url);
+const etagFile = new URL('../data/.etags.json', import.meta.url);
+const etags = existsSync(etagFile) ? JSON.parse(await readFile(etagFile)) : {};
+const cacheFile = new URL('../data/.cache.json', import.meta.url);
+const cache = existsSync(cacheFile) ? JSON.parse(await readFile(cacheFile)) : {};
+let calls = 0;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function get(path, params = {}) {
+  const url = new URL(BASE + path);
+  url.searchParams.set('language', LANG);
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, String(v));
+  const id = url.pathname + url.search;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const headers = { Authorization: `Bearer ${KEY}` };
+    if (etags[id] && cache[id]) headers['If-None-Match'] = etags[id];
+    calls++;
+    const res = await fetch(url, { headers });
+    const left = res.headers.get('x-quota-remaining');
+    if (res.status === 304) return cache[id];
+    if (res.ok) {
+      const body = await res.json();
+      const tag = res.headers.get('etag');
+      if (tag) { etags[id] = tag; cache[id] = body; }
+      if (left !== null && Number(left) < 10) console.warn(`quota left today: ${left}`);
+      await sleep(6500); // stay under 10 requests a minute
+      return body;
+    }
+    const wait = Number(res.headers.get('retry-after') || 0);
+    const err = await res.json().catch(() => ({}));
+    if ((res.status === 429 && err.code === 'RATE_LIMITED') || res.status === 503) {
+      console.warn(`${res.status} ${err.code} on ${id}, waiting ${wait}s`);
+      await sleep((wait || 60) * 1000);
+      continue;
+    }
+    throw new Error(`${res.status} ${err.code || ''} ${err.error || ''} on ${id}`);
+  }
+  throw new Error(`gave up on ${id}`);
+}
+
+const keys = new Set(cfg.seed_categories);
+const details = {};
+for (const key of cfg.seed_categories) {
+  details[key] = await get(`/categories/${key}`);
+}
+if (cfg.discover_siblings) {
+  const parent = details[cfg.seed_categories[0]]?.category?.parent_key;
+  if (parent) {
+    const p = await get(`/categories/${parent}`);
+    for (const c of p.children || []) if (keys.size < cfg.max_categories && c.brands > 0) keys.add(c.key);
+  }
+}
+
+await mkdir(new URL('categories/', DATA), { recursive: true });
+const manifest = { generated_at: new Date().toISOString(), language: LANG, mock: false, categories: [] };
+for (const key of keys) {
+  const detail = details[key] || (await get(`/categories/${key}`));
+  const rankings = await get(`/categories/${key}/rankings`, { limit: cfg.top });
+  const matrix = await get(`/categories/${key}/matrix`, { limit: cfg.top });
+  const history = await get(`/categories/${key}/history`, { weeks: cfg.history_weeks, top: cfg.top });
+  const citations = await get(`/categories/${key}/citations`, { limit: cfg.citation_domains, urls: 1 });
+  const bundle = { key, detail, rankings, matrix, history, citations };
+  await writeFile(new URL(`categories/${key}.json`, DATA), JSON.stringify(bundle));
+  manifest.categories.push({
+    key, name: detail.category.name_ko, week_start: rankings.week_start, brands: detail.category.brands,
+  });
+}
+manifest.models = await get('/models');
+manifest.runs = await get('/runs', { weeks: 2 });
+await writeFile(new URL('manifest.json', DATA), JSON.stringify(manifest, null, 1));
+await writeFile(etagFile, JSON.stringify(etags));
+await writeFile(cacheFile, JSON.stringify(cache));
+console.log(`done: ${manifest.categories.length} categories, ${calls} API calls`);

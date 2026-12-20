@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { agreement, shareCells, spread, moveOf, rankSeries, typeShares } from '../assets/calc.js';
+const row = { cells: [{ model_id: 'a', trials: 10, mentions: 5 }, { model_id: 'b', trials: 10, mentions: 0 }] };
+assert.deepEqual(agreement(row), { count: 1, of: 2 });
+assert.equal(shareCells(row, [{ model_id: 'b', name: 'B' }, { model_id: 'a', name: 'A' }])[1].share, 0.5);
+assert.equal(spread(row), 0.5);
+assert.equal(moveOf({ rank: 2, previous_rank: 5 }).label, '▲3');
+assert.equal(moveOf({ rank: 2, previous_rank: null }).kind, 'new');
+assert.equal(moveOf({ rank: 4, previous_rank: 1 }).label, '▼3');
+const h = { weeks: [{ week_start: 'w1' }, { week_start: 'w2' }], points: [{ week_start: 'w2', entity_id: 'x', rank: 1 }, { week_start: 'w1', entity_id: 'x', rank: 3 }] };
+assert.deepEqual(rankSeries(h, 'x').map((p) => p.rank), [3, 1]);
+const c = { answers: [{ answers: 10 }], types: [{ type: 'shopping', by_model: [{ responses: 3 }] }, { type: 'media', by_model: [{ responses: 1 }] }] };
+assert.equal(typeShares(c)[0].type, 'shopping'); assert.equal(typeShares(c)[0].share, 0.75);
+assert.deepEqual(agreement(undefined), { count: 0, of: 0 });
+console.log('calc tests passed');
