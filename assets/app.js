@@ -70,9 +70,9 @@ function render(d) {
   const few = rows.filter((r) => mrow[r.id] && agreement(mrow[r.id]).count <= 2).length;
   const risers = rows.filter((r) => moveOf(r).kind === 'up').length;
   $('#summary').innerHTML = `
-    <div class="stat"><b>${all}곳</b><span>AI ${surfaces.length}곳 모두 언급</span></div>
-    <div class="stat"><b>${few}곳</b><span>1~2곳만 언급 (교차 확인 필요)</span></div>
-    <div class="stat"><b>${risers}곳</b><span>지난주보다 순위 상승</span></div>
+    <div class="stat"><b>${all}개</b><span>AI ${surfaces.length}곳 모두 언급한 브랜드</span></div>
+    <div class="stat"><b>${few}개</b><span>1~2곳만 언급한 브랜드 (교차 확인 필요)</span></div>
+    <div class="stat"><b>${risers}개</b><span>지난주보다 순위 오른 브랜드</span></div>
     <p class="oneline">${oneLine(rows, mrow, surfaces.length)}</p>`;
 
   $('#legend').innerHTML = surfaces.map((s, i) => `<span><i style="background:hsl(${160 - i * 22} 45% 42%)"></i>${i + 1}. ${esc(s.name)}</span>`).join('');
@@ -137,7 +137,7 @@ function oneLine(rows, mrow, n) {
   const agreed = rows.filter((r) => mrow[r.id] && agreement(mrow[r.id]).count === n).slice(0, 3).map((r) => esc(r.name));
   const lone = rows.find((r) => mrow[r.id] && agreement(mrow[r.id]).count === 1);
   let t = agreed.length ? `이번 주 AI ${n}곳이 모두 말한 브랜드: <b>${agreed.join(', ')}</b>.` : `이번 주에는 AI ${n}곳이 모두 말한 브랜드가 없어요. 답이 많이 갈리는 카테고리예요.`;
-  if (lone) t += ` <b>${esc(lone.name)}</b>은(는) 한 곳에서만 나왔으니 다른 경로로도 확인해 보세요.`;
+  if (lone) t += ` <b>${esc(lone.name)}</b>처럼 한 곳에서만 나온 브랜드는 다른 경로로도 확인해 보세요.`;
   return t;
 }
 
