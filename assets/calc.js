@@ -45,3 +45,22 @@ export function typeShares(citations) {
   return raw.map((t) => ({ ...t, share: t.responses / sum, ofAnswers: totalAnswers ? t.responses / totalAnswers : 0 }))
     .sort((a, b) => b.share - a.share);
 }
+
+/**
+ * "일부 AI만 말하는 브랜드": named by at most (of - 2) surfaces, i.e. at least two AIs never
+ * named it in the window (4곳 이하 of 6). With the real 2026-12-20 data no top-10 brand is
+ * below ●3/6, so a "1~2곳" or "3곳 이하" rule left the card at 0 in most categories.
+ */
+export const FEW_MISSING = 2;
+export const fewMax = (of) => Math.max(0, of - FEW_MISSING);
+export function isFew(a) { return a.of > 0 && a.count <= fewMax(a.of); }
+export function isAll(a) { return a.of > 0 && a.count === a.of; }
+
+/** Counts for the summary card plus the brands behind them (in rank order). */
+export function summarize(rows, mrow) {
+  const withA = (rows || []).filter((r) => mrow[r.id]).map((r) => ({ r, a: agreement(mrow[r.id]) }));
+  const all = withA.filter((x) => isAll(x.a)).map((x) => x.r);
+  const few = withA.filter((x) => isFew(x.a)).sort((x, y) => x.a.count - y.a.count || x.r.rank - y.r.rank).map((x) => x.r);
+  const risers = (rows || []).filter((r) => moveOf(r).kind === 'up');
+  return { all, few, risers };
+}

@@ -1,6 +1,6 @@
 // 육아템 AI 크로스체크 — reads the weekly snapshot in data/ (built by scripts/fetch-data.mjs).
 // The browser never calls the API and never sees a key.
-import { agreement, shareCells, moveOf, rankSeries, typeShares, spread } from './calc.js';
+import { agreement, shareCells, moveOf, rankSeries, typeShares, spread, summarize, isFew, fewMax } from './calc.js';
 
 const $ = (s) => document.querySelector(s);
 const TYPE_KO = { portal: '포털', social: 'SNS', community: '커뮤니티', directory: '리뷰·플레이스', shopping: '쇼핑몰', media: '언론', reference: '백과·자료', public: '공공기관', other: '기타' };
@@ -66,14 +66,13 @@ function render(d) {
   }
   const surfaces = matrix.surfaces || [];
   const mrow = Object.fromEntries((matrix.rows || []).map((r) => [r.id, r]));
-  const all = rows.filter((r) => mrow[r.id] && agreement(mrow[r.id]).count === surfaces.length).length;
-  const few = rows.filter((r) => mrow[r.id] && agreement(mrow[r.id]).count <= 2).length;
-  const risers = rows.filter((r) => moveOf(r).kind === 'up').length;
+  const sum = summarize(rows, mrow);
+  const n = surfaces.length;
   $('#summary').innerHTML = `
-    <div class="stat"><b>${all}개</b><span>AI ${surfaces.length}곳 모두 언급한 브랜드</span></div>
-    <div class="stat"><b>${few}개</b><span>1~2곳만 언급한 브랜드 (교차 확인 필요)</span></div>
-    <div class="stat"><b>${risers}개</b><span>지난주보다 순위 오른 브랜드</span></div>
-    <p class="oneline">${oneLine(rows, mrow, surfaces.length)}</p>`;
+    <div class="stat"><b>${sum.all.length}개</b><span>AI ${n}곳 모두 말한 브랜드</span></div>
+    <div class="stat"><b>${sum.few.length}개</b><span>일부 AI만 말한 브랜드 (${fewMax(n)}곳 이하, 교차 확인)</span></div>
+    <div class="stat"><b>${sum.risers.length}개</b><span>지난주보다 순위 오른 브랜드</span></div>
+    <p class="oneline">${oneLine(sum, n)}</p>`;
 
   $('#legend').innerHTML = surfaces.map((s, i) => `<span><i style="background:hsl(${160 - i * 22} 45% 42%)"></i>${i + 1}. ${esc(s.name)}</span>`).join('');
   const list = loadList();
@@ -88,8 +87,8 @@ function render(d) {
     if (m) {
       const a = agreement(m);
       const ag = li.querySelector('.agree'); ag.textContent = `●${a.count}/${surfaces.length}`; ag.title = `${surfaces.length}곳 중 ${a.count}곳이 4주 동안 한 번 이상 언급`;
-      if (a.count <= 2) ag.classList.add('low');
-      if (spread(m) >= 0.45 && a.count > 2) li.querySelector('.flag').textContent = 'AI마다 의견 갈림';
+      if (isFew(a)) ag.classList.add('low');
+      if (spread(m) >= 0.45 && !isFew(a)) li.querySelector('.flag').textContent = 'AI마다 의견 갈림';
       const cells = li.querySelector('.cells');
       for (const [i, c] of shareCells(m, surfaces).entries()) {
         const div = document.createElement('div'); div.className = 'cell';
@@ -133,11 +132,15 @@ function renderSources(c) {
     `<li><span>${esc(d.domain)} <span class="pill">${TYPE_KO[d.type] || '기타'}</span></span><span>답변 ${d.responses}건 · AI ${d.models}곳</span></li>`).join('');
 }
 
-function oneLine(rows, mrow, n) {
-  const agreed = rows.filter((r) => mrow[r.id] && agreement(mrow[r.id]).count === n).slice(0, 3).map((r) => esc(r.name));
-  const lone = rows.find((r) => mrow[r.id] && agreement(mrow[r.id]).count === 1);
-  let t = agreed.length ? `이번 주 AI ${n}곳이 모두 말한 브랜드: <b>${agreed.join(', ')}</b>.` : `이번 주에는 AI ${n}곳이 모두 말한 브랜드가 없어요. 답이 많이 갈리는 카테고리예요.`;
-  if (lone) t += ` <b>${esc(lone.name)}</b>처럼 한 곳에서만 나온 브랜드는 다른 경로로도 확인해 보세요.`;
+function oneLine(sum, n) {
+  const top = (xs) => xs.slice(0, 3).map((r) => esc(r.name)).join(', ');
+  const all = sum.all.length;
+  let t = !all ? `이번 주에는 AI ${n}곳이 모두 말한 브랜드가 없어요. 답이 많이 갈리는 카테고리예요.`
+    : all <= 3 ? `이번 주 AI ${n}곳이 모두 말한 브랜드 ${all}개: <b>${top(sum.all)}</b>.`
+    : `이번 주 AI ${n}곳이 모두 말한 브랜드 ${all}개 중 순위 상위 3개: <b>${top(sum.all)}</b>.`;
+  const few = sum.few.length;
+  if (few) t += ` ${n}곳 중 ${fewMax(n)}곳 이하에서만 나온 브랜드${few > 3 ? ` ${few}개 중 상위 3개` : ''}: <b>${top(sum.few)}</b>. 다른 경로로도 확인해 보세요.`;
+  else t += ` 이번 주 상위 10개는 모두 AI ${fewMax(n) + 1}곳 이상이 말했어요.`;
   return t;
 }
 
