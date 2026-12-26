@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /list/
+
+Sitemap: https://chriskcm.github.io/ai-crosscheck-baby/sitemap.xml

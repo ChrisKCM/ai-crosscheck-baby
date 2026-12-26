@@ -1,0 +1,4469 @@
+{
+ "generated_at": "2026-12-27",
+ "sources": [
+  {
+   "id": "kats_kr",
+   "short": "국표원 국내 리콜",
+   "name": "국가기술표준원 제품안전 국내리콜정보",
+   "org": "산업통상부 국가기술표준원 (공공데이터포털)",
+   "url": "https://www.data.go.kr/data/15040696/fileData.do",
+   "license": "공공데이터포털 이용허락범위 제한 없음 (무료)",
+   "from": "2019-10-22",
+   "to": "2022-07-26",
+   "checked": "2026-12-27",
+   "rows": 881
+  },
+  {
+   "id": "kats_intl",
+   "short": "국표원 해외 리콜",
+   "name": "국가기술표준원 제품안전 국외리콜정보",
+   "org": "산업통상부 국가기술표준원 (공공데이터포털)",
+   "url": "https://www.data.go.kr/data/15040707/fileData.do",
+   "license": "공공데이터포털 이용허락범위 제한 없음 (무료)",
+   "from": "2019-10-01",
+   "to": "2021-07-14",
+   "checked": "2026-12-27",
+   "rows": 2566
+  },
+  {
+   "id": "cpsc",
+   "short": "미국 CPSC 리콜",
+   "name": "U.S. Consumer Product Safety Commission Recalls API",
+   "org": "미국 소비자제품안전위원회(CPSC)",
+   "url": "https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information",
+   "license": "미국 연방정부 공개 자료 (API 키 없이 공개 제공)",
+   "checked": "2026-12-27",
+   "to": "2026-11-05",
+   "calls": 0
+  }
+ ],
+ "entityBrand": {
+  "22d6fa0b-b254-4475-a80b-4c1f479682b9": "atopalm",
+  "d63961a1-5bf8-4b7f-bc7b-41ce02f967f8": "illiyoon",
+  "8d219372-e29d-46c2-b261-8e892eb26d86": "atopalm",
+  "a5cebc03-1e66-4e3e-9ce4-03ae2cebc96b": "cetaphil",
+  "ceb37785-36de-472f-8906-b50019128a07": "atopalm",
+  "c149e2d8-d531-40a1-86bf-4267df427207": "bepanthen",
+  "c154fdbf-96d4-459c-8634-d5ea9738faf1": "greenfinger",
+  "2f4bec69-f93b-4520-8b4e-d9ee793244ec": "atopalm",
+  "f0228c7b-4a69-469d-a5c2-a97cc0fcf445": "atopalm",
+  "23e800fb-7c7e-40e1-955d-801de15625be": "greenfinger",
+  "2962e567-9e58-469b-847d-bc785718de9b": "topten",
+  "9e85e141-da6e-4587-88fb-243aabd6361c": "moimoln",
+  "450de7b9-f984-4d6b-835c-15fd2165acf1": "agabang",
+  "869f3e5d-9308-47ad-a221-2b87c11fe8fe": "thenorthface",
+  "f38f88bd-0b60-48d8-a94d-dd9013fdb7f6": "newbalance",
+  "8cc78f26-f15c-4887-8f1b-d2976218d150": "organicmom",
+  "a99f30c1-6339-4a7d-a017-1de0d263ee63": "bebedepino",
+  "19e69672-86ab-49be-8b08-8ef827a00cd5": "spao",
+  "0ef04254-94cf-4876-88bd-d305db2193bf": "ettoi",
+  "89d1e376-d0f6-47c1-aa49-7b2b99a591bc": "mlbkids",
+  "d527f37d-9683-450e-ac76-5a9be6f0c70f": "huggies",
+  "04ff2508-6c44-45c3-a0b4-de4dc001dca9": "pampers",
+  "09562a1c-ef77-4921-9762-e7eda99e86aa": "penelope",
+  "9f9367f1-d3f5-42af-911d-564e3884d9e3": "bosomi",
+  "78e69069-4505-4641-acbf-017eb00f5237": "bebesup",
+  "1fd6c613-a002-4824-bb28-c5f8c0a043af": "huggies",
+  "63df9263-ea07-4353-94e9-f1391530a39f": "kindo",
+  "caec7e78-bafb-4672-8fad-7852c3a6bd65": "mamypoko",
+  "866da468-6ef3-47ff-8cbd-415cdab0557e": "pampers",
+  "a0027204-48ee-4f7b-84cd-5a7070403727": "superdaddy",
+  "b9d1291f-123e-4f19-84d1-fca214c4c612": "spectra",
+  "323fd92a-5e14-4690-9885-16fc2548d5e4": "babybrezza",
+  "a111b9e5-f8b8-462b-83c1-3cf1fba1eb96": "spectra",
+  "3ff328d9-7bb0-4db7-9f0d-bd9eb7af0d66": "babymove",
+  "0a6a53c8-56fb-4b68-9d33-51e12a4aec70": "fuggy",
+  "86b3e8fe-0121-4c35-8307-44b15a051108": "upang",
+  "2bc8dfc7-f089-4c7f-9f36-bad7e1552466": "locknlock",
+  "51423c76-d356-4fa2-b517-31c094c8dc52": "philipsavent",
+  "024b7e44-c5d4-4d55-932e-f869c3bc522d": "drbrowns",
+  "4182d0c2-904e-439c-91de-a5a593317d5b": "hegen",
+  "18a3d830-8716-4612-b114-16d62d6157af": "donodono",
+  "4b1bdee5-3723-47f2-b93e-fe05cffec36e": "ggumbi",
+  "19183c7d-6ad6-4429-8d5f-ffd227b496bb": "ikea",
+  "08a1ec1a-a797-43c6-89ce-4e1bbfa9a348": "rian",
+  "cab8e54f-4db3-4275-91b9-1d96f19cac74": "hanssem",
+  "c75595fe-c107-49fb-aff7-819a52998f02": "ikea",
+  "b7c9cfb4-33bd-4340-97b4-c1dc7a732ef7": "bebienda",
+  "714c768d-204b-4c3e-b4e1-4a909c552448": "sidiz",
+  "0fdb8f76-ee3a-4d15-aeb5-88f4616942ee": "ikea",
+  "8323deb7-70db-4f64-ad63-235845bcce5f": "sidiz",
+  "17f70e88-a502-4d9b-b001-fc614296836b": "agard",
+  "8d85fba0-f767-4ecf-9a8c-2849c150c23c": "tplink",
+  "4a955159-0497-49aa-aca0-9b427c281e16": "tplink",
+  "b29f126a-8ade-4c5f-956b-f5051d4a1775": "nanit",
+  "aa626866-724d-4b40-b9ba-43bb88d05794": "eufy",
+  "47fc0327-14c0-428e-9d35-11b76b4a3463": "tplink",
+  "cbb6a9e6-60fe-4a91-afde-7d4f8b239265": "infantoptics",
+  "138105c3-6803-48be-83c7-482f89f045c2": "rubo",
+  "30113e5d-c41e-4b6e-af85-f1d6a076cd75": "iglu",
+  "06bd6103-0cda-4984-8360-202dcdda9a70": "tplink",
+  "3fbe1f0e-6b4f-442a-9206-7561e2c8c400": "joie",
+  "15407aba-3e1d-4f1b-a623-b28b66c0e558": "bugaboo",
+  "44769886-81f8-4288-b3c2-2d1f9c4dee90": "bugaboo",
+  "b868b245-cb53-44f0-a86e-2a02fc9a7232": "rian",
+  "ee2bc5a6-d5c9-4a70-81eb-cef4ac70e4a1": "inglesina",
+  "c4d64024-b359-49c0-a508-ad11e8040b87": "cybex",
+  "b64d2a3b-0063-415c-b8ef-2d7435f3c173": "rian",
+  "48d2fc96-78b0-4edc-abbc-a15ec2431275": "bugaboo",
+  "15833819-8554-4f64-ae22-ad746e7d9ff0": "joolz",
+  "ba1e0aca-bee4-4be1-ae0c-863ae7472a6c": "joyro",
+  "5999146a-4789-4812-9506-2115e754c122": "lego",
+  "56af00fd-b15e-41ea-b6af-62e4c8bc790e": "smartbear",
+  "4dada018-b6f5-4fe8-8637-e4171bb13be5": "fisherprice",
+  "c97ed280-3484-418f-8fd4-e6858fed011d": "plantoys",
+  "e210ccd0-a8e7-49f2-944c-76f049e2c973": "hape",
+  "394d3d40-7b45-4c5d-996c-285a83fc9993": "lego",
+  "c8e999b4-7436-4aba-8cf9-d917b86ba0fa": "bluerabbit",
+  "4ab92839-0c11-4866-bff4-025c6cadee19": "tinylove",
+  "86937e9a-fc8e-47a0-a0c8-eaa688f8d21b": "grimms",
+  "c8b0a789-1858-4b58-8ac2-494241a74b3a": "supsori"
+ },
+ "brands": {
+  "atopalm": {
+   "name": "아토팜",
+   "searched": {
+    "kr": [
+     "아토팜",
+     "ATOPALM",
+     "네오팜"
+    ],
+    "en": [
+     "Atopalm"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "illiyoon": {
+   "name": "일리윤",
+   "searched": {
+    "kr": [
+     "일리윤",
+     "ILLIYOON"
+    ],
+    "en": [
+     "Illiyoon"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "cetaphil": {
+   "name": "세타필",
+   "searched": {
+    "kr": [
+     "세타필",
+     "CETAPHIL"
+    ],
+    "en": [
+     "Cetaphil"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "bepanthen": {
+   "name": "비판텐",
+   "searched": {
+    "kr": [
+     "비판텐",
+     "BEPANTHEN"
+    ],
+    "en": [
+     "Bepanthen"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "greenfinger": {
+   "name": "그린핑거",
+   "searched": {
+    "kr": [
+     "그린핑거",
+     "GREENFINGER"
+    ],
+    "en": [
+     "Greenfinger"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "topten": {
+   "name": "탑텐키즈",
+   "searched": {
+    "kr": [
+     "탑텐",
+     "TOPTEN",
+     "신성통상"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 1,
+    "child": 1,
+    "recentChild": 1,
+    "company": 0,
+    "bySource": {
+     "kats_kr": 1
+    },
+    "latest": {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2022-04-15",
+     "product": "외의류(아섬)(아동용 섬유제품)",
+     "model": "(품번)MKB4VP1933A(MGR)",
+     "brand": "탑텐키즈",
+     "firm": "㈜테소로",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "어린이>아동용 섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    },
+    "latestChild": {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2022-04-15",
+     "product": "외의류(아섬)(아동용 섬유제품)",
+     "model": "(품번)MKB4VP1933A(MGR)",
+     "brand": "탑텐키즈",
+     "firm": "㈜테소로",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "어린이>아동용 섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2022-04-15",
+     "product": "외의류(아섬)(아동용 섬유제품)",
+     "model": "(품번)MKB4VP1933A(MGR)",
+     "brand": "탑텐키즈",
+     "firm": "㈜테소로",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "어린이>아동용 섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    }
+   ]
+  },
+  "moimoln": {
+   "name": "모이몰른",
+   "searched": {
+    "kr": [
+     "모이몰른",
+     "MOIMOLN"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "agabang": {
+   "name": "아가방",
+   "searched": {
+    "kr": [
+     "아가방",
+     "AGABANG",
+     "아가방앤컴퍼니"
+    ],
+    "en": [
+     "Agabang"
+    ]
+   },
+   "summary": {
+    "total": 1,
+    "child": 1,
+    "recentChild": 1,
+    "company": 2,
+    "bySource": {
+     "kats_kr": 1
+    },
+    "latest": {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2021-06-29",
+     "product": "유아용섬유제품",
+     "model": "베리윈드점퍼/01O355002",
+     "brand": "아가방",
+     "firm": "㈜아가방앤컴퍼니",
+     "kind": "리콜명령",
+     "hazard": [
+      "질식"
+     ],
+     "cat": "어린이>유아용섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    },
+    "latestChild": {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2021-06-29",
+     "product": "유아용섬유제품",
+     "model": "베리윈드점퍼/01O355002",
+     "brand": "아가방",
+     "firm": "㈜아가방앤컴퍼니",
+     "kind": "리콜명령",
+     "hazard": [
+      "질식"
+     ],
+     "cat": "어린이>유아용섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2021-06-29",
+     "product": "유아용섬유제품",
+     "model": "베리윈드점퍼/01O355002",
+     "brand": "아가방",
+     "firm": "㈜아가방앤컴퍼니",
+     "kind": "리콜명령",
+     "hazard": [
+      "질식"
+     ],
+     "cat": "어린이>유아용섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    },
+    {
+     "source": "kats_kr",
+     "via": "company",
+     "date": "2019-12-11",
+     "product": "외의류(유아용섬유제품)",
+     "model": "에리카다운JP",
+     "brand": "에뜨와",
+     "firm": "아가방앤컴퍼니",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "유아용섬유제품>외의류>다운의류",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    },
+    {
+     "source": "kats_kr",
+     "via": "company",
+     "date": "2019-12-11",
+     "product": "외의류(유아용섬유제품)",
+     "model": "겨울줄리니트조끼3PCS상하복",
+     "brand": "에뜨와",
+     "firm": "보광무역/아가방앤컴퍼니",
+     "kind": "리콜명령",
+     "hazard": [
+      "질식"
+     ],
+     "cat": "유아용섬유제품>외의류>조끼",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    }
+   ]
+  },
+  "thenorthface": {
+   "name": "노스페이스",
+   "searched": {
+    "kr": [
+     "노스페이스",
+     "노스페이스키즈",
+     "THENORTHFACE",
+     "THENORTHFACEKIDS"
+    ],
+    "en": [
+     "The North Face"
+    ]
+   },
+   "summary": {
+    "total": 1,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {
+     "cpsc": 1
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2025-04-17",
+     "product": "The North Face Women's Shellista V Mid Waterproof Boots",
+     "title": "The North Face Recalls Women's Shellista V Mid Waterproof Boots Due to Fall Hazard",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 15,200 (In addition, about 5,900 were sold in Canada)",
+     "id": "25226",
+     "url": "https://www.cpsc.gov/Recalls/2025/The-North-Face-Recalls-Womens-Shellista-V-Mid-Waterproof-Boots-Due-to-Fall-Hazard",
+     "kind": "의류·신발",
+     "child": false
+    },
+    "latestChild": null
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2025-04-17",
+     "product": "The North Face Women's Shellista V Mid Waterproof Boots",
+     "title": "The North Face Recalls Women's Shellista V Mid Waterproof Boots Due to Fall Hazard",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 15,200 (In addition, about 5,900 were sold in Canada)",
+     "id": "25226",
+     "url": "https://www.cpsc.gov/Recalls/2025/The-North-Face-Recalls-Womens-Shellista-V-Mid-Waterproof-Boots-Due-to-Fall-Hazard",
+     "kind": "의류·신발",
+     "child": false
+    }
+   ]
+  },
+  "newbalance": {
+   "name": "뉴발란스",
+   "searched": {
+    "kr": [
+     "뉴발란스",
+     "NEWBALANCE"
+    ],
+    "en": [
+     "New Balance"
+    ]
+   },
+   "summary": {
+    "total": 1,
+    "child": 1,
+    "recentChild": 1,
+    "company": 0,
+    "bySource": {
+     "kats_kr": 1
+    },
+    "latest": {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2021-02-23",
+     "product": "아동용섬유제품",
+     "model": "NK8ABS102G(PINK)",
+     "brand": "뉴발란스키즈",
+     "firm": "(주)이랜드월드패션사업부",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "어린이>아동용섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    },
+    "latestChild": {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2021-02-23",
+     "product": "아동용섬유제품",
+     "model": "NK8ABS102G(PINK)",
+     "brand": "뉴발란스키즈",
+     "firm": "(주)이랜드월드패션사업부",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "어린이>아동용섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2021-02-23",
+     "product": "아동용섬유제품",
+     "model": "NK8ABS102G(PINK)",
+     "brand": "뉴발란스키즈",
+     "firm": "(주)이랜드월드패션사업부",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "어린이>아동용섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    }
+   ]
+  },
+  "organicmom": {
+   "name": "오가닉맘",
+   "searched": {
+    "kr": [
+     "오가닉맘",
+     "ORGANICMOM"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "bebedepino": {
+   "name": "베베드피노",
+   "searched": {
+    "kr": [
+     "베베드피노",
+     "BEBEDEPINO"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "spao": {
+   "name": "스파오",
+   "searched": {
+    "kr": [
+     "스파오",
+     "SPAO"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "ettoi": {
+   "name": "에뜨와",
+   "searched": {
+    "kr": [
+     "에뜨와",
+     "ETTOI"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 4,
+    "child": 4,
+    "recentChild": 4,
+    "company": 0,
+    "bySource": {
+     "kats_kr": 4
+    },
+    "latest": {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2021-02-23",
+     "product": "유아용섬유제품",
+     "model": "",
+     "brand": "에뜨와",
+     "firm": "(주)수성아이엔티",
+     "kind": "리콜명령",
+     "hazard": [
+      "질식"
+     ],
+     "cat": "어린이>유아용섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    },
+    "latestChild": {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2021-02-23",
+     "product": "유아용섬유제품",
+     "model": "",
+     "brand": "에뜨와",
+     "firm": "(주)수성아이엔티",
+     "kind": "리콜명령",
+     "hazard": [
+      "질식"
+     ],
+     "cat": "어린이>유아용섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2021-02-23",
+     "product": "유아용섬유제품",
+     "model": "",
+     "brand": "에뜨와",
+     "firm": "(주)수성아이엔티",
+     "kind": "리콜명령",
+     "hazard": [
+      "질식"
+     ],
+     "cat": "어린이>유아용섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    },
+    {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2019-12-11",
+     "product": "외의류(유아용섬유제품)",
+     "model": "에리카다운JP",
+     "brand": "에뜨와",
+     "firm": "아가방앤컴퍼니",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "유아용섬유제품>외의류>다운의류",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    },
+    {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2019-12-11",
+     "product": "외의류(유아용섬유제품)",
+     "model": "겨울줄리니트조끼3PCS상하복",
+     "brand": "에뜨와",
+     "firm": "보광무역/아가방앤컴퍼니",
+     "kind": "리콜명령",
+     "hazard": [
+      "질식"
+     ],
+     "cat": "유아용섬유제품>외의류>조끼",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    },
+    {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2019-12-11",
+     "product": "신발(어린이용가죽제품)",
+     "model": "안톤삑삑이운동화",
+     "brand": "ETTOI",
+     "firm": "베이비엔젤",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "어린이>어린이용바퀴달린운동화",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    }
+   ]
+  },
+  "mlbkids": {
+   "name": "MLB키즈",
+   "searched": {
+    "kr": [
+     "MLB",
+     "MLB키즈",
+     "MLBKIDS"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 2,
+    "child": 2,
+    "recentChild": 2,
+    "company": 0,
+    "bySource": {
+     "kats_kr": 2
+    },
+    "latest": {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2020-06-25",
+     "product": "아동용섬유제품",
+     "model": "72CPHP011",
+     "brand": "MLB",
+     "firm": "엘림인터내셔널",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "어린이>아동용섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    },
+    "latestChild": {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2020-06-25",
+     "product": "아동용섬유제품",
+     "model": "72CPHP011",
+     "brand": "MLB",
+     "firm": "엘림인터내셔널",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "어린이>아동용섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2020-06-25",
+     "product": "아동용섬유제품",
+     "model": "72CPHP011",
+     "brand": "MLB",
+     "firm": "엘림인터내셔널",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "어린이>아동용섬유제품",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    },
+    {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2019-12-11",
+     "product": "외의류(아동용섬유제품)",
+     "model": "71DJ54961",
+     "brand": "MLB키즈",
+     "firm": "㈜신아인터네셔날",
+     "kind": "리콜명령",
+     "hazard": [
+      "유해물질"
+     ],
+     "cat": "아동용섬유제품>외의류>다운의류",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    }
+   ]
+  },
+  "huggies": {
+   "name": "하기스",
+   "searched": {
+    "kr": [
+     "하기스",
+     "HUGGIES"
+    ],
+    "en": [
+     "Huggies"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "pampers": {
+   "name": "팸퍼스",
+   "searched": {
+    "kr": [
+     "팸퍼스",
+     "PAMPERS"
+    ],
+    "en": [
+     "Pampers"
+    ]
+   },
+   "summary": {
+    "total": 1,
+    "child": 1,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {
+     "cpsc": 1
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2011-04-05",
+     "product": "Pampers® Natural Stages Infant Ortho and Bulb Pacifiers",
+     "title": "Pampers® Natural Stages Pacifiers Recalled by Key Baby Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 29,000",
+     "id": "11188",
+     "url": "https://www.cpsc.gov/Recalls/2011/Pampers-Natural-Stages-Pacifiers-Recalled-by-Key-Baby-Due-to-Choking-Hazard",
+     "kind": "공갈젖꼭지·치발기",
+     "child": true
+    },
+    "latestChild": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2011-04-05",
+     "product": "Pampers® Natural Stages Infant Ortho and Bulb Pacifiers",
+     "title": "Pampers® Natural Stages Pacifiers Recalled by Key Baby Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 29,000",
+     "id": "11188",
+     "url": "https://www.cpsc.gov/Recalls/2011/Pampers-Natural-Stages-Pacifiers-Recalled-by-Key-Baby-Due-to-Choking-Hazard",
+     "kind": "공갈젖꼭지·치발기",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2011-04-05",
+     "product": "Pampers® Natural Stages Infant Ortho and Bulb Pacifiers",
+     "title": "Pampers® Natural Stages Pacifiers Recalled by Key Baby Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 29,000",
+     "id": "11188",
+     "url": "https://www.cpsc.gov/Recalls/2011/Pampers-Natural-Stages-Pacifiers-Recalled-by-Key-Baby-Due-to-Choking-Hazard",
+     "kind": "공갈젖꼭지·치발기",
+     "child": true
+    }
+   ]
+  },
+  "penelope": {
+   "name": "페넬로페",
+   "searched": {
+    "kr": [
+     "페넬로페"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "bosomi": {
+   "name": "보솜이",
+   "searched": {
+    "kr": [
+     "보솜이"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "bebesup": {
+   "name": "베베숲",
+   "searched": {
+    "kr": [
+     "베베숲"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "kindo": {
+   "name": "킨도",
+   "searched": {
+    "kr": [
+     "킨도",
+     "KINDO"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "mamypoko": {
+   "name": "마미포코",
+   "searched": {
+    "kr": [
+     "마미포코",
+     "MAMYPOKO"
+    ],
+    "en": [
+     "MamyPoko"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "superdaddy": {
+   "name": "슈퍼대디",
+   "searched": {
+    "kr": [
+     "슈퍼대디"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "spectra": {
+   "name": "스펙트라",
+   "searched": {
+    "kr": [
+     "스펙트라",
+     "SPECTRA",
+     "유한메디카"
+    ],
+    "en": [
+     "Spectra Baby"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "babybrezza": {
+   "name": "베이비브레짜",
+   "searched": {
+    "kr": [
+     "베이비브레짜",
+     "BABYBREZZA"
+    ],
+    "en": [
+     "Baby Brezza"
+    ]
+   },
+   "summary": {
+    "total": 1,
+    "child": 1,
+    "recentChild": 1,
+    "company": 0,
+    "bySource": {
+     "cpsc": 1
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2026-11-05",
+     "product": "SuperFast Sterilizer Dryers",
+     "title": "Baby Brezza Enterprises Recalls SuperFast Sterilizer Dryers Due to Overheating and Burn Hazards",
+     "hazard": [
+      "화상",
+      "부상"
+     ],
+     "units": "About 29,000 (In addition, about 4,500 were sold in Canada)",
+     "id": "27072",
+     "url": "https://www.cpsc.gov/Recalls/2027/Baby-Brezza-Enterprises-Recalls-SuperFast-Sterilizer-Dryers-Due-to-Overheating-and-Burn-Hazards",
+     "kind": "젖병 소독기",
+     "child": true
+    },
+    "latestChild": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2026-11-05",
+     "product": "SuperFast Sterilizer Dryers",
+     "title": "Baby Brezza Enterprises Recalls SuperFast Sterilizer Dryers Due to Overheating and Burn Hazards",
+     "hazard": [
+      "화상",
+      "부상"
+     ],
+     "units": "About 29,000 (In addition, about 4,500 were sold in Canada)",
+     "id": "27072",
+     "url": "https://www.cpsc.gov/Recalls/2027/Baby-Brezza-Enterprises-Recalls-SuperFast-Sterilizer-Dryers-Due-to-Overheating-and-Burn-Hazards",
+     "kind": "젖병 소독기",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2026-11-05",
+     "product": "SuperFast Sterilizer Dryers",
+     "title": "Baby Brezza Enterprises Recalls SuperFast Sterilizer Dryers Due to Overheating and Burn Hazards",
+     "hazard": [
+      "화상",
+      "부상"
+     ],
+     "units": "About 29,000 (In addition, about 4,500 were sold in Canada)",
+     "id": "27072",
+     "url": "https://www.cpsc.gov/Recalls/2027/Baby-Brezza-Enterprises-Recalls-SuperFast-Sterilizer-Dryers-Due-to-Overheating-and-Burn-Hazards",
+     "kind": "젖병 소독기",
+     "child": true
+    }
+   ]
+  },
+  "babymove": {
+   "name": "베이비무브",
+   "searched": {
+    "kr": [
+     "베이비무브"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "fuggy": {
+   "name": "퍼기",
+   "searched": {
+    "kr": [
+     "퍼기",
+     "FUGGY"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "upang": {
+   "name": "유팡",
+   "searched": {
+    "kr": [
+     "유팡",
+     "UPANG",
+     "유팡"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "locknlock": {
+   "name": "락앤락",
+   "searched": {
+    "kr": [
+     "락앤락",
+     "LOCKNLOCK",
+     "LOCK&LOCK",
+     "락앤락"
+    ],
+    "en": [
+     "LocknLock",
+     "Lock & Lock"
+    ]
+   },
+   "summary": {
+    "total": 1,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {
+     "kats_kr": 1
+    },
+    "latest": {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2021-04-02",
+     "product": "주방용전열기구",
+     "model": "EJO136BLK",
+     "brand": "락앤락",
+     "firm": "(주)락앤락",
+     "kind": "리콜명령",
+     "hazard": [
+      "화재및화상"
+     ],
+     "cat": "전기기기>주방용전열기구>전기오븐기기",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": false
+    },
+    "latestChild": null
+   },
+   "records": [
+    {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2021-04-02",
+     "product": "주방용전열기구",
+     "model": "EJO136BLK",
+     "brand": "락앤락",
+     "firm": "(주)락앤락",
+     "kind": "리콜명령",
+     "hazard": [
+      "화재및화상"
+     ],
+     "cat": "전기기기>주방용전열기구>전기오븐기기",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": false
+    }
+   ]
+  },
+  "philipsavent": {
+   "name": "필립스 아벤트",
+   "searched": {
+    "kr": [
+     "필립스아벤트",
+     "아벤트",
+     "PHILIPSAVENT",
+     "AVENT"
+    ],
+    "en": [
+     "Philips Avent"
+    ]
+   },
+   "summary": {
+    "total": 1,
+    "child": 1,
+    "recentChild": 1,
+    "company": 0,
+    "bySource": {
+     "cpsc": 1
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2023-08-03",
+     "product": "Philips Avent Digital Video Baby Monitors",
+     "title": "Philips Avent Digital Video Baby Monitors Recalled by Philips Personal Health Due to Burn Hazard",
+     "hazard": [
+      "화상"
+     ],
+     "units": "About 12,850",
+     "id": "23250",
+     "url": "https://www.cpsc.gov/Recalls/2023/Philips-Avent-Digital-Video-Baby-Monitors-Recalled-by-Philips-Personal-Health-Due-to-Burn-Hazard",
+     "kind": "베이비 모니터",
+     "child": true
+    },
+    "latestChild": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2023-08-03",
+     "product": "Philips Avent Digital Video Baby Monitors",
+     "title": "Philips Avent Digital Video Baby Monitors Recalled by Philips Personal Health Due to Burn Hazard",
+     "hazard": [
+      "화상"
+     ],
+     "units": "About 12,850",
+     "id": "23250",
+     "url": "https://www.cpsc.gov/Recalls/2023/Philips-Avent-Digital-Video-Baby-Monitors-Recalled-by-Philips-Personal-Health-Due-to-Burn-Hazard",
+     "kind": "베이비 모니터",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2023-08-03",
+     "product": "Philips Avent Digital Video Baby Monitors",
+     "title": "Philips Avent Digital Video Baby Monitors Recalled by Philips Personal Health Due to Burn Hazard",
+     "hazard": [
+      "화상"
+     ],
+     "units": "About 12,850",
+     "id": "23250",
+     "url": "https://www.cpsc.gov/Recalls/2023/Philips-Avent-Digital-Video-Baby-Monitors-Recalled-by-Philips-Personal-Health-Due-to-Burn-Hazard",
+     "kind": "베이비 모니터",
+     "child": true
+    }
+   ]
+  },
+  "drbrowns": {
+   "name": "닥터브라운",
+   "searched": {
+    "kr": [
+     "닥터브라운",
+     "DR.BROWN'S",
+     "DRBROWNS"
+    ],
+    "en": [
+     "Dr. Brown"
+    ]
+   },
+   "summary": {
+    "total": 2,
+    "child": 2,
+    "recentChild": 2,
+    "company": 0,
+    "bySource": {
+     "cpsc": 2
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2018-03-15",
+     "product": "Dr. Brown's Lovey pacifier & teether holders",
+     "title": "Handi-Craft Recalls Dr. Brown's Lovey Pacifier & Teether Holders Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 590,000 (in addition, about 10,500 were sold in Canada)",
+     "id": "18126",
+     "url": "https://www.cpsc.gov/Recalls/2018/Handi-Craft-Recalls-Dr-Browns-Lovey-Pacifier-Teether-Holders-Due-to-Choking-Hazard",
+     "kind": "공갈젖꼭지·치발기",
+     "child": true
+    },
+    "latestChild": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2018-03-15",
+     "product": "Dr. Brown's Lovey pacifier & teether holders",
+     "title": "Handi-Craft Recalls Dr. Brown's Lovey Pacifier & Teether Holders Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 590,000 (in addition, about 10,500 were sold in Canada)",
+     "id": "18126",
+     "url": "https://www.cpsc.gov/Recalls/2018/Handi-Craft-Recalls-Dr-Browns-Lovey-Pacifier-Teether-Holders-Due-to-Choking-Hazard",
+     "kind": "공갈젖꼭지·치발기",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2018-03-15",
+     "product": "Dr. Brown's Lovey pacifier & teether holders",
+     "title": "Handi-Craft Recalls Dr. Brown's Lovey Pacifier & Teether Holders Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 590,000 (in addition, about 10,500 were sold in Canada)",
+     "id": "18126",
+     "url": "https://www.cpsc.gov/Recalls/2018/Handi-Craft-Recalls-Dr-Browns-Lovey-Pacifier-Teether-Holders-Due-to-Choking-Hazard",
+     "kind": "공갈젖꼭지·치발기",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2017-08-30",
+     "product": "Dr. Brown's Natural bottle and dish soap",
+     "title": "Dr. Brown's Natural Bottle & Dish Soaps Recalled by Handi-Craft Company Due to Risk of Bacteria Exposure",
+     "hazard": [],
+     "units": "About 23,000",
+     "id": "17215",
+     "url": "https://www.cpsc.gov/Recalls/2017/Dr-Browns-Natural-Bottle-Dish-Soaps-Recalled-by-Handi-Craft-Company",
+     "kind": "젖병",
+     "child": true
+    }
+   ]
+  },
+  "hegen": {
+   "name": "헤겐",
+   "searched": {
+    "kr": [
+     "헤겐",
+     "HEGEN"
+    ],
+    "en": [
+     "Hegen"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "donodono": {
+   "name": "도노도노",
+   "searched": {
+    "kr": [
+     "도노도노"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "ggumbi": {
+   "name": "꿈비",
+   "searched": {
+    "kr": [
+     "꿈비",
+     "GGUMBI",
+     "꿈비"
+    ],
+    "en": [
+     "Ggumbi"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "ikea": {
+   "name": "이케아",
+   "searched": {
+    "kr": [
+     "이케아",
+     "IKEA",
+     "이케아"
+    ],
+    "en": [
+     "IKEA"
+    ]
+   },
+   "summary": {
+    "total": 66,
+    "child": 27,
+    "recentChild": 5,
+    "company": 0,
+    "bySource": {
+     "cpsc": 58,
+     "kats_intl": 8
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2025-07-31",
+     "product": "IKEA 365+ VÄRDEFULL garlic presses",
+     "title": "IKEA Recalls Garlic Presses Due to Laceration and Ingestion Hazards",
+     "hazard": [
+      "베임",
+      "삼킴"
+     ],
+     "units": "About 43,830 (in addition, about 10,700 were sold in Canada)",
+     "id": "25420",
+     "url": "https://www.cpsc.gov/Recalls/2025/IKEA-Recalls-Garlic-Presses-Due-to-Laceration-and-Ingestion-Hazards",
+     "kind": "",
+     "child": false
+    },
+    "latestChild": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2023-04-06",
+     "product": "BLÅVINGAD fishing games",
+     "title": "IKEA Recalls BLÅVINGAD Fishing Games Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 25,000 (In addition, about 2,200 were sold in Canada)",
+     "id": "23175",
+     "url": "https://www.cpsc.gov/Recalls/2023/IKEA-Recalls-BLAVINGAD-Fishing-Games-Due-to-Choking-Hazard",
+     "kind": "장난감",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2023-04-06",
+     "product": "BLÅVINGAD fishing games",
+     "title": "IKEA Recalls BLÅVINGAD Fishing Games Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 25,000 (In addition, about 2,200 were sold in Canada)",
+     "id": "23175",
+     "url": "https://www.cpsc.gov/Recalls/2023/IKEA-Recalls-BLAVINGAD-Fishing-Games-Due-to-Choking-Hazard",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2020-03-04",
+     "product": "KULLEN 3-drawer chest",
+     "title": "IKEA Recalls KULLEN 3-Drawer Chests Due to Tip-Over and Entrapment Hazards; Consumers Urged to Anchor Chests or Return for Refund",
+     "hazard": [
+      "끼임",
+      "넘어짐"
+     ],
+     "units": "About 820,000 (in addition, about 150,000 were sold in Canada)",
+     "id": "20085",
+     "url": "https://www.cpsc.gov/Recalls/2020/IKEA-Recalls-KULLEN-3-Drawer-Chests-Due-to-Tip-Over-and-Entrapment-Hazards-Consumers-Urged-to-Anchor-Chests-or-Return-for-Refund",
+     "kind": "서랍장·수납장",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2019-10-08",
+     "product": "MATVRÅ Infant Bibs",
+     "title": "IKEA Recalls Infant Bibs Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 7,000",
+     "id": "20008",
+     "url": "https://www.cpsc.gov/Recalls/2020/IKEA-Recalls-Infant-Bibs-Due-to-Choking-Hazard",
+     "kind": "턱받이",
+     "child": true
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2019-10-01",
+     "product": "신생아용품",
+     "model": "504.269.20",
+     "brand": "IKEACanadaLimited",
+     "firm": "IKEACanadaLimited",
+     "kind": "환불",
+     "hazard": [],
+     "note": "턱받이버튼이분리되어어린이가삼키면질식위험.",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2017-11-21",
+     "product": "Children's and adult chests and dressers",
+     "title": "IKEA Reannounces Recall of MALM and Other Models of Chests and Dressers Due to Serious Tip-over Hazard; 8th Child Fatality Reported; Consumers Urged to Choose Between Refund or Repair",
+     "hazard": [
+      "끼임",
+      "넘어짐"
+     ],
+     "units": "About 17.3 million (Based on updated information from IKEA, the number of U.S. units has been revised downward from June 2016.)",
+     "id": "18040",
+     "url": "https://www.cpsc.gov/Recalls/2018/IKEA-Reannounces-Recall-of-MALM-and-Other-Models-of-Chests-and-Dressers-Due-to-Serious-Tip-over-Hazard",
+     "kind": "서랍장·수납장",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2016-07-14",
+     "product": "Safety gates and safety gate extensions",
+     "title": "IKEA Recalls Safety Gates and Safety Gate Extensions Due to Fall Hazard",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 80,000 (in addition, about 28,000 were sold in Canada). The PATRULL KLÄMMA safety gates were previously recalled in May 2015.",
+     "id": "16226",
+     "url": "https://www.cpsc.gov/Recalls/2016/IKEA-Recalls-Safety-Gates-and-Safety-Gate-Extensions",
+     "kind": "안전문",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2016-06-28",
+     "product": "Children's and adult chests and dressers",
+     "title": "Following an Additional Child Fatality, IKEA Recalls 29 Million MALM and Other Models of Chests and Dressers Due to Serious Tip-Over Hazard; Consumers Urged to Anchor Chests and Dressers or Return for Refund",
+     "hazard": [
+      "끼임",
+      "넘어짐"
+     ],
+     "units": "About 8 million MALM chests and dressers and 21 million additional children's and adult chests and dressers in the U.S. (In addition, 6.6 million were sold in Canada)",
+     "id": "16204",
+     "url": "https://www.cpsc.gov/Recalls/2016/Following-an-Additional-Child-Fatality-IKEA-Recalls-29-Million-MALM-and-Other-Models-of",
+     "kind": "서랍장·수납장",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2016-04-07",
+     "product": "Children's LATTJO Bat Cape Costumes",
+     "title": "IKEA Recalls Children's Bat Cape Costumes Due to Strangulation Hazard",
+     "hazard": [
+      "목 졸림"
+     ],
+     "units": "About 11,000 (in addition, 750 in Canada)",
+     "id": "16139",
+     "url": "https://www.cpsc.gov/Recalls/2016/IKEA-Recalls-Childrens-Bat-Cape-Costumes",
+     "kind": "의류·신발",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2016-01-14",
+     "product": "LATTJO Tongue drums and LATTJO Drumstick sets",
+     "title": "IKEA Recalls Toy Drums and Drumstick Sets Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 2,000 tongue drums and 1,300 drumstick sets",
+     "id": "16075",
+     "url": "https://www.cpsc.gov/Recalls/2016/IKEA-Recalls-Toy-Drums-and-Drumstick-Sets",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2015-09-08",
+     "product": "VYSSA SPELEVINK crib mattresses",
+     "title": "IKEA Recalls Crib Mattresses Due to Violation of Federal Flammability Standard",
+     "hazard": [
+      "화재"
+     ],
+     "units": "About 38,400 (VYSSA SPELEVINK crib mattresses were previously recalled in January 2015 and again in May 2015 for entrapment hazards.)",
+     "id": "15235",
+     "url": "https://www.cpsc.gov/Recalls/2015/IKEA-Recalls-Crib-Mattresses-Fire-Hazard",
+     "kind": "아기침대",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2015-08-18",
+     "product": "PATRULL Nightlight",
+     "title": "IKEA Recalls Children’s Nightlight Due to Electrical Shock Hazard",
+     "hazard": [
+      "감전"
+     ],
+     "units": "About 359,000 (in addition, 83,000 were sold in Canada)",
+     "id": "15217",
+     "url": "https://www.cpsc.gov/Recalls/2015/IKEA-Recalls-Childrens-Nightlight",
+     "kind": "",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2015-05-12",
+     "product": "PATRULL KLÄMMA and PATRULL SMIDIG Safety Gates",
+     "title": "IKEA Recalls Pressure-Mounted Safety Gates Due to Fall Hazard",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 58,000 in U.S. and 17,000 in Canada",
+     "id": "15133",
+     "url": "https://www.cpsc.gov/Recalls/2015/IKEA-Recalls-Pressure-Mounted-Safety-Gates",
+     "kind": "안전문",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2015-05-01",
+     "product": "SULTAN and VYSSA crib mattress",
+     "title": "IKEA Expands Recall of Crib Mattresses Due to Risk of Entrapment",
+     "hazard": [
+      "끼임"
+     ],
+     "units": "About 300,000 in the United States and about 44,000 in Canada (About 169,000 VYSSA crib mattresses were recalled in the U.S. in January 2015. This expansion includes about 131,000 SULTAN crib mattresses in the U.S. and about 44,000 in Canada.)",
+     "id": "15127",
+     "url": "https://www.cpsc.gov/Recalls/2015/IKEA-Expands-Recall-of-Crib-Mattresses",
+     "kind": "아기침대",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2015-01-13",
+     "product": "VYSSA crib mattress",
+     "title": "IKEA Recalls Crib Mattresses Due to Risk of Entrapment",
+     "hazard": [
+      "끼임"
+     ],
+     "units": "About 169,000",
+     "id": "15059",
+     "url": "https://www.cpsc.gov/Recalls/2015/IKEA-Recalls-Crib-Mattresses",
+     "kind": "아기침대",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2014-09-16",
+     "product": "GUNGGUNG child's swing",
+     "title": "IKEA Recalls Children's Swing Due To Fall Hazard",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 2,000 in the United States and 300 in Canada",
+     "id": "14276",
+     "url": "https://www.cpsc.gov/Recalls/2014/IKEA-Recalls-Childrens-Swing",
+     "kind": "스윙·바운서",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2014-04-29",
+     "product": "Children's wall-mounted lamps",
+     "title": "IKEA Reannounces and Expands Recall of Children's Wall-Mounted Lamps Due to Strangulation Hazard",
+     "hazard": [
+      "목 졸림"
+     ],
+     "units": "About 3.5 million in the United States, 1.4 million in Canada, 30.2 million worldwide (This reannouncement includes IKEA children's lamps in the firm's previous recall in December 2013 and expands the number and types of lamps.)",
+     "id": "14161",
+     "url": "https://www.cpsc.gov/Recalls/2014/IKEA-Reannounces-and-Expands-Recall-of-Childrens-Wall-Mounted-Lamps",
+     "kind": "",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2014-03-20",
+     "product": "Children's bed canopies",
+     "title": "IKEA Recalls Children's Bed Canopies Due to Strangulation Hazard",
+     "hazard": [
+      "목 졸림"
+     ],
+     "units": "About 255,000 in the United States, 7,000 in Canada and 2.6 million worldwide",
+     "id": "14137",
+     "url": "https://www.cpsc.gov/Recalls/2014/IKEA-Recalls-Childrens-Bed-Canopies",
+     "kind": "",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2013-12-11",
+     "product": "Children's wall-mounted lamps",
+     "title": "IKEA Recalls Children's Wall-Mounted Lamps Due to Strangulation Hazard; One Child Death Reported",
+     "hazard": [
+      "목 졸림"
+     ],
+     "units": "About 2.9 million in the United States, 1.1 million in Canada and 23 million worldwide",
+     "id": "14052",
+     "url": "https://www.cpsc.gov/Recalls/2014/IKEA-Recalls-Childrens-Wall-Mounted-Lamps",
+     "kind": "",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2012-01-05",
+     "product": "ANTILOP High Chairs",
+     "title": "IKEA Recalls to Repair High Chairs Due to Fall Hazard",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 169,000 (133,000 in the U.S. and 36,000 in Canada)",
+     "id": "12079",
+     "url": "https://www.cpsc.gov/Recalls/2012/IKEA-Recalls-to-Repair-High-Chairs-Due-to-Fall-Hazard",
+     "kind": "하이체어",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2011-11-01",
+     "product": "PAX AURLAND wardrobe mirror doors",
+     "title": "IKEA Recalls Wardrobe Mirror Doors Due to Laceration Hazard",
+     "hazard": [
+      "낙상",
+      "베임"
+     ],
+     "units": "About 1,700 in the United States and 500 in Canada",
+     "id": "12026",
+     "url": "https://www.cpsc.gov/Recalls/2012/IKEA-Recalls-Wardrobe-Mirror-Doors-Due-to-Laceration-Hazard",
+     "kind": "서랍장·수납장",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2011-10-06",
+     "product": "BUSA children's folding tent",
+     "title": "IKEA Recalls Children's Folding Tent Due to Laceration and Puncture Hazards",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 58,000; 51,000 in the United States and 7,000 in Canada",
+     "id": "12005",
+     "url": "https://www.cpsc.gov/Recalls/2012/IKEA-Recalls-Childrens-Folding-Tent-Due-to-Laceration-and-Puncture-Hazards",
+     "kind": "",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2011-02-17",
+     "product": "SNIGLAR cribs",
+     "title": "IKEA Recalls to Repair Cribs Due to Mattress Support Collapse; Cribs Pose Entrapment and Suffocation Hazards",
+     "hazard": [
+      "질식",
+      "끼임"
+     ],
+     "units": "About 20,000 in the United States and 6,000 in Canada",
+     "id": "11135",
+     "url": "https://www.cpsc.gov/Recalls/2011/IKEA-Recalls-to-Repair-Cribs-Due-to-Mattress-Support-Collapse-Cribs-Pose-Entrapment-and",
+     "kind": "아기침대",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2009-12-22",
+     "product": "LEOPARD Highchairs",
+     "title": "IKEA Recalls LEOPARD Highchairs Due to Fall and Choking Hazards",
+     "hazard": [
+      "질식",
+      "낙상"
+     ],
+     "units": "About 600",
+     "id": "10089",
+     "url": "https://www.cpsc.gov/Recalls/2010/IKEA-Recalls-LEOPARD-Highchairs-Due-to-Fall-and-Choking-Hazards",
+     "kind": "하이체어",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2008-11-20",
+     "product": "IRIS and ALVINE Roman Blinds",
+     "title": "Strangulation Death of a Child Prompts Recall of Roman Blinds; Sold Exclusively at IKEA",
+     "hazard": [
+      "목 졸림"
+     ],
+     "units": "About 670,000 (an additional 4.8 million were sold outside of the United States)",
+     "id": "09050",
+     "url": "https://www.cpsc.gov/Recalls/2009/Strangulation-Death-of-a-Child-Prompts-Recall-of-Roman-Blinds-Sold-Exclusively-at-IKEA",
+     "kind": "",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2008-09-30",
+     "product": "KVIBY Chests",
+     "title": "IKEA Recalls to Repair Chest of Drawers Due to Laceration Hazard",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 5,000 (an additional 26,000 were sold outside of the U.S.)",
+     "id": "08414",
+     "url": "https://www.cpsc.gov/Recalls/2008/IKEA-Recalls-to-Repair-Chest-of-Drawers-Due-to-Laceration-Hazard",
+     "kind": "서랍장·수납장",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2004-10-15",
+     "product": "Fargglad multi-color children's chair",
+     "title": "CPSC, IKEA Home Furnishings Announce Recall of Fargglad Multi-Color Children's Chair",
+     "hazard": [
+      "질식"
+     ],
+     "units": "7,279",
+     "id": "05013",
+     "url": "https://www.cpsc.gov/Recalls/2005/CPSC-IKEA-Home-Furnishings-Announce-Recall-of-Fargglad-Multi-Color-Childrens-Chair-",
+     "kind": "",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1999-05-11",
+     "product": "IKEA Design and Quality MULA toys",
+     "title": "Wooden Stacking Ring Toys Voluntary Recall by IKEA",
+     "hazard": [
+      "질식"
+     ],
+     "units": "",
+     "id": "99110",
+     "url": "https://www.cpsc.gov/Recalls/1999/CPSC-IKEA-Announce-Voluntary-Recall-of-Wooden-Stacking-Ring-Toys-to-Replace-Top-Red-Ball-Pieces",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2025-07-31",
+     "product": "IKEA 365+ VÄRDEFULL garlic presses",
+     "title": "IKEA Recalls Garlic Presses Due to Laceration and Ingestion Hazards",
+     "hazard": [
+      "베임",
+      "삼킴"
+     ],
+     "units": "About 43,830 (in addition, about 10,700 were sold in Canada)",
+     "id": "25420",
+     "url": "https://www.cpsc.gov/Recalls/2025/IKEA-Recalls-Garlic-Presses-Due-to-Laceration-and-Ingestion-Hazards",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2024-08-15",
+     "product": "VARMFRONT Power Banks",
+     "title": "IKEA Recalls VARMFRONT Power Banks Due to Fire Hazard",
+     "hazard": [
+      "화재"
+     ],
+     "units": "About 1,600 (In addition, about 1,690 were sold in Canada)",
+     "id": "24344",
+     "url": "https://www.cpsc.gov/Recalls/2024/IKEA-Recalls-VARMFRONT-Power-Banks-Due-to-Fire-Hazard",
+     "kind": "충전기",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2024-02-22",
+     "product": "ÅSKSTORM 40W USB Chargers",
+     "title": "IKEA Recalls USB Chargers Due to Burn and Electric Shock Hazards",
+     "hazard": [
+      "화상",
+      "감전"
+     ],
+     "units": "About 22,600 (In addition, about 10,250 were sold in Canada)",
+     "id": "24125",
+     "url": "https://www.cpsc.gov/Recalls/2024/IKEA-Recalls-USB-Chargers-Due-to-Burn-and-Electric-Shock-Hazards",
+     "kind": "충전기",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2023-11-09",
+     "product": "IKEA LETTAN Mirrors",
+     "title": "IKEA Expands Recall of Mirrors Due to Laceration Hazard",
+     "hazard": [
+      "낙상",
+      "베임"
+     ],
+     "units": "About 14,600 (In addition, about 10,500 were sold in Canada) (About 22,400 were previously recalled in March 2023)",
+     "id": "24024",
+     "url": "https://www.cpsc.gov/Recalls/2024/IKEA-Expands-Recall-of-Mirrors-Due-to-Laceration-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2023-03-16",
+     "product": "IKEA LETTAN Mirrors",
+     "title": "IKEA Recalls Mirrors Due to Laceration Hazard",
+     "hazard": [
+      "낙상",
+      "베임"
+     ],
+     "units": "About 22,400 (In addition, about 17,500 were sold in Canada)",
+     "id": "23159",
+     "url": "https://www.cpsc.gov/Recalls/2023/IKEA-Recalls-Mirrors-Due-to-Laceration-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2023-02-09",
+     "product": "IKEA ODGER Swivel Chairs, Anthracite",
+     "title": "IKEA Recalls ODGER Swivel Chairs Due to Fall and Injury Hazards",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 12,000",
+     "id": "23118",
+     "url": "https://www.cpsc.gov/Recalls/2023/IKEA-Recalls-ODGER-Swivel-Chairs-Due-to-Fall-and-Injury-Hazards",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2022-08-25",
+     "product": "IKEA METALLISK Espresso Makers",
+     "title": "IKEA Recalls METALLISK Espresso Makers Due to Burn and Injury Hazards",
+     "hazard": [
+      "화상",
+      "부상"
+     ],
+     "units": "About 2,100 (In addition, about 5,200 were sold in Canada and about 200 were sold in Mexico)",
+     "id": "22208",
+     "url": "https://www.cpsc.gov/Recalls/2022/IKEA-Recalls-METALLISK-Espresso-Makers-Due-to-Burn-and-Injury-Hazards",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2021-07-05",
+     "product": "머그컵세트",
+     "model": "HEROISKTALRIKA머그접시그릇",
+     "brand": "IKEA",
+     "firm": "IKEA",
+     "kind": "환불",
+     "hazard": [],
+     "note": "그릇접시머그잔은부서지기쉽고부서져뜨거운음식이나액체가새어나와화상의위험이있습니다.",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": false
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2021-05-19",
+     "product": "그릇접시머그컵",
+     "model": "HEROISKTALRIKA그릇접시및머그",
+     "brand": "IKEA",
+     "firm": "",
+     "kind": "환불",
+     "hazard": [],
+     "note": "그릇접시머그잔은부서지기쉽고부서져뜨거운음식이나액체가새어나와화상의위험이있습니다.",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": false
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2021-05-19",
+     "product": "머그컵세트",
+     "model": "HEROISKTALRIKA머그접시그릇",
+     "brand": "ikea",
+     "firm": "IKEA",
+     "kind": "환불",
+     "hazard": [],
+     "note": "접시그릇및머그잔은사용중에깨져뜨거운액체가들어있으면화상을입을수있습니다.",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2021-05-19",
+     "product": "IKEA Recalls Bowls, Plates, and Mugs Due to Burn Hazard",
+     "title": "IKEA Recalls Bowls, Plates, and Mugs Due to Burn Hazard",
+     "hazard": [
+      "화상"
+     ],
+     "units": "About 148,000 (In addition, about 11,400 were sold in Canada)",
+     "id": "21136",
+     "url": "https://www.cpsc.gov/Recalls/2021/IKEA-Recalls-Bowls-Plates-and-Mugs-Due-to-Burn-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2021-05-18",
+     "product": "머그컵세트",
+     "model": "HEROISKTALRIKA머그접시그릇",
+     "brand": "IKEADeutschlandGmbH",
+     "firm": "",
+     "kind": "환불",
+     "hazard": [],
+     "note": "그릇접시머그잔은부서지기쉽고부서져뜨거운음식이나액체가새어나와화상의위험이있습니다.",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": false
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2021-05-18",
+     "product": "머그컵세트",
+     "model": "HEROISKTALRIKA머그접시그릇",
+     "brand": "IKEA",
+     "firm": "IKEA",
+     "kind": "환불",
+     "hazard": [],
+     "note": "그릇접시머그잔은부서지기쉽고부서져뜨거운음식이나액체가새어나와화상의위험이있습니다.",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": false
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2021-05-18",
+     "product": "머그컵세트",
+     "model": "HEROISKTALRIKA머그접시그릇",
+     "brand": "IKEA",
+     "firm": "IKEA",
+     "kind": "환불",
+     "hazard": [],
+     "note": "그릇접시머그잔은부서지기쉽고부서져뜨거운음식이나액체가새어나와화상의위험이있습니다.",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": false
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2020-03-04",
+     "product": "가구",
+     "model": "KULLEN3칸서랍장",
+     "brand": "IKEA",
+     "firm": "IKEA",
+     "kind": "환불",
+     "hazard": [],
+     "note": "벽에고정되어있지않으면불안정하며넘어질위험이있으며어린이가사망하거나중상을입을수있습니다",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2018-11-27",
+     "product": "GLIVARP extendable dining tables",
+     "title": "IKEA Recalls Dining Tables Due to Laceration Hazard",
+     "hazard": [
+      "낙상",
+      "베임"
+     ],
+     "units": "About 8,200 (in addition, about 1,500 were sold in Canada)",
+     "id": "19039",
+     "url": "https://www.cpsc.gov/Recalls/2019/IKEA-Recalls-Dining-Tables-Due-to-Laceration-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2018-09-27",
+     "product": "CALYPSO Ceiling Lamps",
+     "title": "IKEA Recalls Ceiling Lamps Due to Impact and Laceration Hazards",
+     "hazard": [
+      "낙상",
+      "베임",
+      "부상"
+     ],
+     "units": "About 37,000",
+     "id": "18240",
+     "url": "https://www.cpsc.gov/Recalls/2018/IKEA-Recalls-Ceiling-Lamps-Due-to-Impact-and-Laceration-Hazards",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2018-05-24",
+     "product": "SLADDA bicycles",
+     "title": "IKEA Recalls Bicycles Due to Fall Hazard",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 4,900 (In addition, about 200 were sold in Canada)",
+     "id": "18166",
+     "url": "https://www.cpsc.gov/Recalls/2018/IKEA-Recalls-Bicycles-Due-to-Fall-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2017-01-27",
+     "product": "MYSINGSÖ beach chairs",
+     "title": "IKEA Recalls Beach Chairs Due to Fall and Fingertip Amputation Hazards",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 33,400",
+     "id": "17074",
+     "url": "https://www.cpsc.gov/Recalls/2017/IKEA-Recalls-Beach-Chairs",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2016-03-18",
+     "product": "Gothem floor and table lamps",
+     "title": "IKEA Recalls Floor and Table Lamps due to Shock Hazard",
+     "hazard": [
+      "감전"
+     ],
+     "units": "About 30,600",
+     "id": "16123",
+     "url": "https://www.cpsc.gov/Recalls/2016/IKEA-Recalls-Floor-and-Table-Lamps",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2016-02-09",
+     "product": "Ceiling lamps",
+     "title": "IKEA Recalls Ceiling Lamps Due to Laceration Hazard",
+     "hazard": [
+      "낙상",
+      "베임"
+     ],
+     "units": "About 840,000 (in addition, about 427,000 were sold in Canada)",
+     "id": "16098",
+     "url": "https://www.cpsc.gov/Recalls/2016/IKEA-Recalls-Ceiling-Lamps",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2014-01-29",
+     "product": "KRITTER and SNIGLAR Junior Beds",
+     "title": "IKEA Expands Recall of Junior Beds that Pose Laceration Hazard",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 3,500 (22,000 units were previously recalled for repair in August 2013)",
+     "id": "14094",
+     "url": "https://www.cpsc.gov/Recalls/2014/IKEA-Expands-Recall-of-Junior-Beds-that-Pose-Laceration-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2013-08-15",
+     "product": "KRITTER and SNIGLAR Junior Beds",
+     "title": "IKEA Recalls Junior Beds Due to Laceration Hazard",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 22,000 in U.S. and 18,000 in Canada",
+     "id": "13266",
+     "url": "https://www.cpsc.gov/Recalls/2013/IKEA-Recalls-Junior-Beds",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2013-06-06",
+     "product": "LYDA jumbo cups",
+     "title": "IKEA Recalls LYDA Jumbo Coffee/Tea Cups Due to Burn Hazard",
+     "hazard": [
+      "화상"
+     ],
+     "units": "11,000 in the United States (220,000 worldwide)",
+     "id": "13210",
+     "url": "https://www.cpsc.gov/Recalls/2013/IKEA-Recalls-LYDA-Jumbo-Coffee-Tea-Cups",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2012-06-28",
+     "product": "IKEA 365 + SÄNDA track, 28\" and 45\"",
+     "title": "IKEA Recalls Track Lighting System Due to Electric Shock Hazard",
+     "hazard": [
+      "감전"
+     ],
+     "units": "About 5,000 in the United States (and about 97,000 worldwide)",
+     "id": "12210",
+     "url": "https://www.cpsc.gov/Recalls/2012/IKEA-Recalls-Track-Lighting-System-Due-to-Electric-Shock-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2011-03-03",
+     "product": "FÖRSTÅ Coffee/Tea Makers",
+     "title": "IKEA Recalls Coffee/Tea Makers Due to Burn and Laceration Hazards",
+     "hazard": [
+      "화상",
+      "베임"
+     ],
+     "units": "About 94,000 in the U.S. and 34,000 in Canada",
+     "id": "11154",
+     "url": "https://www.cpsc.gov/Recalls/2011/IKEA-Recalls-CoffeeTea-Makers-Due-to-Burn-and-Laceration-Hazards",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2011-01-20",
+     "product": "RUND clear glass mugs",
+     "title": "IKEA Recalls Glass Mugs Due to Laceration Hazard",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 13,000 (an additional 115,000 were sold outside the U.S., including 3,000 in Canada)",
+     "id": "11105",
+     "url": "https://www.cpsc.gov/Recalls/2011/IKEA-Recalls-Glass-Mugs-Due-to-Laceration-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-06-10",
+     "product": "Roller, Roman, and Roll-Up blinds",
+     "title": "IKEA Recalls Roller Blinds, all Roman Blinds and all Roll-Up Blinds Due to Risk of Strangulation",
+     "hazard": [
+      "목 졸림"
+     ],
+     "units": "About 3,360,000 (about 790,000 Roman blinds were recalled in November 2008 and August 2009 and about 533,000 Roller blinds were recalled in October 2009)",
+     "id": "10261",
+     "url": "https://www.cpsc.gov/Recalls/2010/IKEA-Recalls-Roller-Blinds-all-Roman-Blinds-and-all-Roll-Up-Blinds-Due-to-Risk-of-Strangulation",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-06-03",
+     "product": "IKEA Sultan Heidal spring mattresses",
+     "title": "Violation of Federal Mattress Flammability Standard Prompts Recall of Mattresses by IKEA",
+     "hazard": [
+      "화재"
+     ],
+     "units": "About 1,900",
+     "id": "10256",
+     "url": "https://www.cpsc.gov/Recalls/2010/Violation-of-Federal-Mattress-Flammability-Standard-Prompts-Recall-of-Mattresses-by-IKEA",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2009-10-27",
+     "product": "ISDANS, TUPPLUR, and ENJE Roller Blinds",
+     "title": "Risk of Strangulation Prompts Recall to Repair IKEA Roller Blinds",
+     "hazard": [
+      "목 졸림"
+     ],
+     "units": "About 533,000",
+     "id": "10022",
+     "url": "https://www.cpsc.gov/Recalls/2010/Risk-of-Strangulation-Prompts-Recall-to-Repair-IKEA-Roller-Blinds",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2009-08-27",
+     "product": "IKEA KARLSTAD sofa-beds",
+     "title": "Violation of Federal Mattress Flammability Standard Prompts Recall of Sofa-bed Mattresses by IKEA",
+     "hazard": [
+      "화재"
+     ],
+     "units": "About 500",
+     "id": "09331",
+     "url": "https://www.cpsc.gov/Recalls/2009/Violation-of-Federal-Mattress-Flammability-Standard-Prompts-Recall-of-Sofa-bed-Mattresses-by-IKEA",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2009-08-26",
+     "product": "MELINA Roman Blinds",
+     "title": "Near Strangulation Prompts Recall of Roman Blinds; Sold Exclusively at IKEA",
+     "hazard": [
+      "목 졸림"
+     ],
+     "units": "About 120,000",
+     "id": "09325",
+     "url": "https://www.cpsc.gov/Recalls/2009/Near-Strangulation-Prompts-Recall-of-Roman-Blinds-Sold-Exclusively-at-IKEA",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2007-02-01",
+     "product": "PARODI Glass Floor Vases",
+     "title": "IKEA Recalls Vases Due to Laceration Hazard",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 110,000 nationwide (and about 767,000 more worldwide)",
+     "id": "07095",
+     "url": "https://www.cpsc.gov/Recalls/2007/IKEA-Recalls-Vases-Due-to-Laceration-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2006-07-19",
+     "product": "LYCKSELE Chair Bed and Sofa Bed",
+     "title": "IKEA Home Furnishings Announces Recall to Repair Folding Chair Beds and Sofa Beds for Fingertip Amputation Hazard",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 100,000",
+     "id": "06218",
+     "url": "https://www.cpsc.gov/Recalls/2006/IKEA-Home-Furnishings-Announce-Recall-to-Repair-Folding-Chair-Beds-and-Sofa-Beds-for-Finger-Tip-Amputation-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2006-05-18",
+     "product": "Outdoor Candles",
+     "title": "IKEA Recalls Candles for Fire and Burn Hazards",
+     "hazard": [
+      "화상",
+      "화재"
+     ],
+     "units": "About 133,000 packages of six candles",
+     "id": "06168",
+     "url": "https://www.cpsc.gov/Recalls/2006/IKEA-Recalls-Candles-for-Fire-and-Burn-Hazards",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2004-09-24",
+     "product": "BERTBY Glass-Door Wall Cabinets",
+     "title": "CPSC, IKEA Home Furnishings Announce Recall of Glass-Door Wall Cabinets Firms agree to stop importation until hazard is eliminated",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 25,000",
+     "id": "04222",
+     "url": "https://www.cpsc.gov/Recalls/2004/CPSC-IKEA-Home-Furnishings-Announce-Recall-of-Glass-Door-Wall-Cabinets",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2002-10-17",
+     "product": "Stuffed Teddy Bears",
+     "title": "CPSC, IKEA Announce Recall of Stuffed Teddy Bears",
+     "hazard": [],
+     "units": "About 7,000",
+     "id": "03020",
+     "url": "https://www.cpsc.gov/Recalls/2003/CPSC-IKEA-Announce-Recall-of-Stuffed-Teddy-Bears-",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1997-06-12",
+     "product": "IKEA stuffed animals",
+     "title": "Stuffed Animals Recalled by IKEA",
+     "hazard": [
+      "질식"
+     ],
+     "units": "",
+     "id": "97141",
+     "url": "https://www.cpsc.gov/Recalls/1997/CPSC-IKEA-Announce-Recall-of-Stuffed-Animals",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1995-07-12",
+     "product": "IKEA Bonde TV Cabinets",
+     "title": "CPSC And IKEA Announce TV Cabinet Recall",
+     "hazard": [],
+     "units": "",
+     "id": "95143",
+     "url": "https://www.cpsc.gov/Recalls/1995/CPSC-And-IKEA-Announce-TV-Cabinet-Recall",
+     "kind": "",
+     "child": false
+    }
+   ]
+  },
+  "rian": {
+   "name": "리안",
+   "searched": {
+    "kr": [
+     "리안"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "hanssem": {
+   "name": "한샘",
+   "searched": {
+    "kr": [
+     "한샘",
+     "한샘"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 1,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {
+     "kats_kr": 1
+    },
+    "latest": {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2020-04-28",
+     "product": "가구(씽크대)",
+     "model": "EO8000EO/DBREO8000EO/WHEO8000J/DGrayEO8000J/PWHEO9000P/WIIK5N/CHNocheIK7BO/GreenIK7BO/WhiteIK9IN/WhiteIK9IN/NocheIK7UR/BordoIK9IN/Bordo",
+     "brand": "한샘유로/IK",
+     "firm": "(주)한샘",
+     "kind": "자발적리콜",
+     "hazard": [
+      "제조불량"
+     ],
+     "cat": "생활>가구(높이762mm이상의가정용서랍장및사무용파일링캐비닛제외)>씽크대",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": false
+    },
+    "latestChild": null
+   },
+   "records": [
+    {
+     "source": "kats_kr",
+     "via": "brand",
+     "date": "2020-04-28",
+     "product": "가구(씽크대)",
+     "model": "EO8000EO/DBREO8000EO/WHEO8000J/DGrayEO8000J/PWHEO9000P/WIIK5N/CHNocheIK7BO/GreenIK7BO/WhiteIK9IN/WhiteIK9IN/NocheIK7UR/BordoIK9IN/Bordo",
+     "brand": "한샘유로/IK",
+     "firm": "(주)한샘",
+     "kind": "자발적리콜",
+     "hazard": [
+      "제조불량"
+     ],
+     "cat": "생활>가구(높이762mm이상의가정용서랍장및사무용파일링캐비닛제외)>씽크대",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": false
+    }
+   ]
+  },
+  "sidiz": {
+   "name": "시디즈",
+   "searched": {
+    "kr": [
+     "시디즈",
+     "SIDIZ",
+     "시디즈"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 1,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": [
+    {
+     "source": "kats_kr",
+     "via": "company",
+     "date": "2020-09-15",
+     "product": "몰티(molti)",
+     "model": "헬로베이비세트(SK500)글라이드(K501G)",
+     "brand": "몰티(molti)",
+     "firm": "주식회사시디즈",
+     "kind": "자발적리콜",
+     "hazard": [
+      "기타"
+     ],
+     "cat": "어린이>유아용의자",
+     "url": "https://www.data.go.kr/data/15040696/fileData.do",
+     "child": true
+    }
+   ]
+  },
+  "bebienda": {
+   "name": "비비엔다",
+   "searched": {
+    "kr": [
+     "비비엔다"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "agard": {
+   "name": "아가드",
+   "searched": {
+    "kr": [
+     "아가드",
+     "AGARD"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "tplink": {
+   "name": "TP-Link Tapo",
+   "searched": {
+    "kr": [
+     "TP-LINK",
+     "TPLINK",
+     "TAPO",
+     "티피링크"
+    ],
+    "en": [
+     "TP-Link",
+     "Tapo"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "nanit": {
+   "name": "Nanit",
+   "searched": {
+    "kr": [
+     "NANIT",
+     "나닛"
+    ],
+    "en": [
+     "Nanit"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "eufy": {
+   "name": "eufy",
+   "searched": {
+    "kr": [
+     "EUFY",
+     "유피"
+    ],
+    "en": [
+     "eufy"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "infantoptics": {
+   "name": "Infant Optics",
+   "searched": {
+    "kr": [
+     "INFANTOPTICS"
+    ],
+    "en": [
+     "Infant Optics"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "rubo": {
+   "name": "루보",
+   "searched": {
+    "kr": [
+     "루보"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "iglu": {
+   "name": "이글루",
+   "searched": {
+    "kr": [
+     "이글루",
+     "IGLU"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "joyro": {
+   "name": "조이로",
+   "searched": {
+    "kr": [
+     "조이로"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "joie": {
+   "name": "조이(Joie)",
+   "searched": {
+    "kr": [
+     "조이",
+     "JOIE"
+    ],
+    "en": [
+     "Joie"
+    ]
+   },
+   "summary": {
+    "total": 2,
+    "child": 2,
+    "recentChild": 2,
+    "company": 0,
+    "bySource": {
+     "kats_intl": 2
+    },
+    "latest": {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2020-03-24",
+     "product": "자동차용어린이보호장치",
+     "model": "JoieiGemmCapsule",
+     "brand": "Joie",
+     "firm": "",
+     "kind": "수리",
+     "hazard": [],
+     "note": "시트버클나사가느슨해지거나분리되어버클이제대로고정되지않을수있습니다.버클이고장나면어린이가제대로제지되지않아사고로인해심각한부상을입거나사망할수있습니다.",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": true
+    },
+    "latestChild": {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2020-03-24",
+     "product": "자동차용어린이보호장치",
+     "model": "JoieiGemmCapsule",
+     "brand": "Joie",
+     "firm": "",
+     "kind": "수리",
+     "hazard": [],
+     "note": "시트버클나사가느슨해지거나분리되어버클이제대로고정되지않을수있습니다.버클이고장나면어린이가제대로제지되지않아사고로인해심각한부상을입거나사망할수있습니다.",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2020-03-24",
+     "product": "자동차용어린이보호장치",
+     "model": "JoieiGemmCapsule",
+     "brand": "Joie",
+     "firm": "",
+     "kind": "수리",
+     "hazard": [],
+     "note": "시트버클나사가느슨해지거나분리되어버클이제대로고정되지않을수있습니다.버클이고장나면어린이가제대로제지되지않아사고로인해심각한부상을입거나사망할수있습니다.",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": true
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2020-03-05",
+     "product": "자동차용어린이보호장치",
+     "model": "iTravvel카시트",
+     "brand": "joie",
+     "firm": "",
+     "kind": "환불",
+     "hazard": [],
+     "note": "사고가발생하면하네스앵커포인트가카시트의프레임에서분리될수있습니다.아이가카시트에서떨어져부상이나사망할수있습니다.",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": true
+    }
+   ]
+  },
+  "bugaboo": {
+   "name": "부가부",
+   "searched": {
+    "kr": [
+     "부가부",
+     "BUGABOO"
+    ],
+    "en": [
+     "Bugaboo"
+    ]
+   },
+   "summary": {
+    "total": 8,
+    "child": 8,
+    "recentChild": 3,
+    "company": 0,
+    "bySource": {
+     "cpsc": 7,
+     "kats_intl": 1
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2025-06-12",
+     "product": "Giraffe highchairs",
+     "title": "Bugaboo North America Recalls Giraffe High Chairs Due to Risk of Serious Injury or Death from Fall Hazard",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 18,280 (In addition, about 2,325 were sold in Canada)",
+     "id": "25336",
+     "url": "https://www.cpsc.gov/Recalls/2025/Bugaboo-North-America-Recalls-Giraffe-High-Chairs-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "kind": "하이체어",
+     "child": true
+    },
+    "latestChild": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2025-06-12",
+     "product": "Giraffe highchairs",
+     "title": "Bugaboo North America Recalls Giraffe High Chairs Due to Risk of Serious Injury or Death from Fall Hazard",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 18,280 (In addition, about 2,325 were sold in Canada)",
+     "id": "25336",
+     "url": "https://www.cpsc.gov/Recalls/2025/Bugaboo-North-America-Recalls-Giraffe-High-Chairs-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "kind": "하이체어",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2025-06-12",
+     "product": "Giraffe highchairs",
+     "title": "Bugaboo North America Recalls Giraffe High Chairs Due to Risk of Serious Injury or Death from Fall Hazard",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 18,280 (In addition, about 2,325 were sold in Canada)",
+     "id": "25336",
+     "url": "https://www.cpsc.gov/Recalls/2025/Bugaboo-North-America-Recalls-Giraffe-High-Chairs-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard",
+     "kind": "하이체어",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2023-12-07",
+     "product": "Bugaboo Dragonfly Seat Strollers",
+     "title": "Bugaboo Recalls Dragonfly Seat Strollers Due to Injury Hazard (Recall Alert)",
+     "hazard": [
+      "부상"
+     ],
+     "units": "About 1,000 (In addition, about 200 were sold in Canada)",
+     "id": "24730",
+     "url": "https://www.cpsc.gov/Recalls/2024/Bugaboo-Recalls-Dragonfly-Seat-Strollers-Due-to-Injury-Hazard-Recall-Alert",
+     "kind": "유모차",
+     "child": true
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2020-04-08",
+     "product": "유아용섬유제품",
+     "model": "SoftWoolBlanketWoolSeatLiner",
+     "brand": "Bugaboo",
+     "firm": "BugabooInternationalBV",
+     "kind": "환불",
+     "hazard": [],
+     "note": "제품의작은레이블에허용한계를초과하는납이포함되어있습니다",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2013-03-27",
+     "product": "Bugaboo Americas Cameleon3 Strollers",
+     "title": "Bugaboo Recalls Cameleon3 Strollers Due to Fall Hazard",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 9,200 in the U.S. and 960 in Canada",
+     "id": "13153",
+     "url": "https://www.cpsc.gov/Recalls/2013/Bugaboo-Recalls-Cameleon3-Strollers",
+     "kind": "유모차",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2013-01-15",
+     "product": "Bugaboo Cameleon and Bugaboo Donkey Model Strollers",
+     "title": "Bugaboo Recalls Strollers Due to Fall and Choking Hazards",
+     "hazard": [
+      "질식",
+      "낙상"
+     ],
+     "units": "About 46,300 in the U.S. and 4,440 in Canada",
+     "id": "13092",
+     "url": "https://www.cpsc.gov/Recalls/2013/Bugaboo-Recalls-Strollers-Due-to-Fall-and-Choking-Hazards",
+     "kind": "유모차",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2011-12-22",
+     "product": "Bugaboo Bee Strollers",
+     "title": "Bugaboo Bee Strollers Recalled by Bugaboo Americas Due to Fall Hazard",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 7,000 in the United States and 260 in Canada",
+     "id": "12066",
+     "url": "https://www.cpsc.gov/Recalls/2012/Bugaboo-Bee-Strollers-Recalled-by-Bugaboo-Americas-Due-to-Fall-Hazard",
+     "kind": "유모차",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2011-12-22",
+     "product": "Bugaboo Car Seat Adapters",
+     "title": "Bugaboo Car Seat Adapter Recalled Due to Fall Hazard",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 64,000",
+     "id": "12067",
+     "url": "https://www.cpsc.gov/Recalls/2012/Bugaboo-Car-Seat-Adapter-Recalled-Due-to-Fall-Hazard",
+     "kind": "카시트 어댑터",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2009-06-02",
+     "product": "Bugaboo Bee Strollers",
+     "title": "Bugaboo Recalls Strollers Due to Risk of Brake Failure",
+     "hazard": [
+      "부상"
+     ],
+     "units": "About 22,500",
+     "id": "09233",
+     "url": "https://www.cpsc.gov/Recalls/2009/Bugaboo-Recalls-Strollers-Due-to-Risk-of-Brake-Failure",
+     "kind": "유모차",
+     "child": true
+    }
+   ]
+  },
+  "inglesina": {
+   "name": "잉글레시나",
+   "searched": {
+    "kr": [
+     "잉글레시나",
+     "INGLESINA"
+    ],
+    "en": [
+     "Inglesina"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "cybex": {
+   "name": "싸이벡스",
+   "searched": {
+    "kr": [
+     "싸이벡스",
+     "사이벡스",
+     "CYBEX"
+    ],
+    "en": [
+     "Cybex"
+    ]
+   },
+   "summary": {
+    "total": 2,
+    "child": 2,
+    "recentChild": 1,
+    "company": 0,
+    "bySource": {
+     "kats_intl": 1,
+     "cpsc": 1
+    },
+    "latest": {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2020-03-19",
+     "product": "유모차",
+     "model": "cybexeezystwist",
+     "brand": "Cybex",
+     "firm": "CTPJAPAN",
+     "kind": "교환",
+     "hazard": [],
+     "note": "유모차뒷바퀴타이어가탈락의위험이있음",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": true
+    },
+    "latestChild": {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2020-03-19",
+     "product": "유모차",
+     "model": "cybexeezystwist",
+     "brand": "Cybex",
+     "firm": "CTPJAPAN",
+     "kind": "교환",
+     "hazard": [],
+     "note": "유모차뒷바퀴타이어가탈락의위험이있음",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2020-03-19",
+     "product": "유모차",
+     "model": "cybexeezystwist",
+     "brand": "Cybex",
+     "firm": "CTPJAPAN",
+     "kind": "교환",
+     "hazard": [],
+     "note": "유모차뒷바퀴타이어가탈락의위험이있음",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-01-27",
+     "product": "CYBEX Strollers",
+     "title": "Regal Lager Announces Recall to Repair CYBEX Strollers; Risk of Fingertip Amputation and Laceration Hazards",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 1,100 in the United States and 90 in Canada",
+     "id": "10123",
+     "url": "https://www.cpsc.gov/Recalls/2010/Regal-Lager-Announces-Recall-to-Repair-CYBEX-Strollers-Risk-of-Fingertip-Amputation-and-Laceration-Hazards",
+     "kind": "유모차",
+     "child": true
+    }
+   ]
+  },
+  "joolz": {
+   "name": "줄즈",
+   "searched": {
+    "kr": [
+     "줄즈",
+     "JOOLZ"
+    ],
+    "en": [
+     "Joolz"
+    ]
+   },
+   "summary": {
+    "total": 1,
+    "child": 1,
+    "recentChild": 1,
+    "company": 0,
+    "bySource": {
+     "cpsc": 1
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2026-06-18",
+     "product": "Joolz Aer2 Car Seat Adapters for Joolz Aer 2 Stroller",
+     "title": "Joolz Recalls Aer2 Car Seat Adapters for Strollers Due to Risk of Serious Injury from Fall Hazard",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 3,840 (In addition, about 148 were sold in Canada)",
+     "id": "26568",
+     "url": "https://www.cpsc.gov/Recalls/2026/Joolz-Recalls-Aer2-Car-Seat-Adapters-for-Strollers-Due-to-Risk-of-Serious-Injury-from-Fall-Hazard",
+     "kind": "카시트 어댑터",
+     "child": true
+    },
+    "latestChild": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2026-06-18",
+     "product": "Joolz Aer2 Car Seat Adapters for Joolz Aer 2 Stroller",
+     "title": "Joolz Recalls Aer2 Car Seat Adapters for Strollers Due to Risk of Serious Injury from Fall Hazard",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 3,840 (In addition, about 148 were sold in Canada)",
+     "id": "26568",
+     "url": "https://www.cpsc.gov/Recalls/2026/Joolz-Recalls-Aer2-Car-Seat-Adapters-for-Strollers-Due-to-Risk-of-Serious-Injury-from-Fall-Hazard",
+     "kind": "카시트 어댑터",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2026-06-18",
+     "product": "Joolz Aer2 Car Seat Adapters for Joolz Aer 2 Stroller",
+     "title": "Joolz Recalls Aer2 Car Seat Adapters for Strollers Due to Risk of Serious Injury from Fall Hazard",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 3,840 (In addition, about 148 were sold in Canada)",
+     "id": "26568",
+     "url": "https://www.cpsc.gov/Recalls/2026/Joolz-Recalls-Aer2-Car-Seat-Adapters-for-Strollers-Due-to-Risk-of-Serious-Injury-from-Fall-Hazard",
+     "kind": "카시트 어댑터",
+     "child": true
+    }
+   ]
+  },
+  "lego": {
+   "name": "레고",
+   "searched": {
+    "kr": [
+     "레고",
+     "LEGO"
+    ],
+    "en": [
+     "LEGO"
+    ]
+   },
+   "summary": {
+    "total": 3,
+    "child": 2,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {
+     "cpsc": 3
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2009-07-21",
+     "product": "Power Functions IR Remote Controls",
+     "title": "LEGO Systems Announces Recall of Remote Controls Due to Burn Hazard",
+     "hazard": [
+      "화상"
+     ],
+     "units": "About 1,600",
+     "id": "09753",
+     "url": "https://www.cpsc.gov/Recalls/2009/LEGO-Systems-Announces-Recall-of-Remote-Controls-Due-to-Burn-Hazard",
+     "kind": "",
+     "child": false
+    },
+    "latestChild": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2006-09-20",
+     "product": "LEGO EXPLORE Super Trucks",
+     "title": "LEGO Recalls Toy Trucks Due to Puncture Hazard to Young Children",
+     "hazard": [],
+     "units": "About 358,000",
+     "id": "06262",
+     "url": "https://www.cpsc.gov/Recalls/2006/LEGO-Recalls-Toy-Trucks-Due-to-Puncture-Hazard-to-Young-Children",
+     "kind": "장난감",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2006-09-20",
+     "product": "LEGO EXPLORE Super Trucks",
+     "title": "LEGO Recalls Toy Trucks Due to Puncture Hazard to Young Children",
+     "hazard": [],
+     "units": "About 358,000",
+     "id": "06262",
+     "url": "https://www.cpsc.gov/Recalls/2006/LEGO-Recalls-Toy-Trucks-Due-to-Puncture-Hazard-to-Young-Children",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1986-11-10",
+     "product": "McDonald's LEGO Building Sets",
+     "title": "McDonald's and CPSC Announce Exchange for LEGO Building Set Toys Because of Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "",
+     "id": "86069",
+     "url": "https://www.cpsc.gov/Recalls/1987/McDonalds-and-CPSC-Announce-Exchange-for-LEGO-Building-Set-Toys-Because-of-Choking-Hazard-",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2009-07-21",
+     "product": "Power Functions IR Remote Controls",
+     "title": "LEGO Systems Announces Recall of Remote Controls Due to Burn Hazard",
+     "hazard": [
+      "화상"
+     ],
+     "units": "About 1,600",
+     "id": "09753",
+     "url": "https://www.cpsc.gov/Recalls/2009/LEGO-Systems-Announces-Recall-of-Remote-Controls-Due-to-Burn-Hazard",
+     "kind": "",
+     "child": false
+    }
+   ]
+  },
+  "smartbear": {
+   "name": "스마트베어",
+   "searched": {
+    "kr": [
+     "스마트베어"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "fisherprice": {
+   "name": "피셔프라이스",
+   "searched": {
+    "kr": [
+     "피셔프라이스",
+     "FISHERPRICE",
+     "FISHER-PRICE"
+    ],
+    "en": [
+     "Fisher-Price"
+    ]
+   },
+   "summary": {
+    "total": 56,
+    "child": 44,
+    "recentChild": 12,
+    "company": 0,
+    "bySource": {
+     "cpsc": 53,
+     "kats_intl": 3
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2025-04-10",
+     "product": "Brunch & Go Stroller Toys",
+     "title": "Fisher-Price Recalls Brunch & Go Stroller Toys Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 253,000 (In addition, about 4,500 were sold in Canada)",
+     "id": "25215",
+     "url": "https://www.cpsc.gov/Recalls/2025/Fisher-Price-Recalls-Brunch-Go-Stroller-Toys-Due-to-Choking-Hazard",
+     "kind": "유모차",
+     "child": true
+    },
+    "latestChild": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2025-04-10",
+     "product": "Brunch & Go Stroller Toys",
+     "title": "Fisher-Price Recalls Brunch & Go Stroller Toys Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 253,000 (In addition, about 4,500 were sold in Canada)",
+     "id": "25215",
+     "url": "https://www.cpsc.gov/Recalls/2025/Fisher-Price-Recalls-Brunch-Go-Stroller-Toys-Due-to-Choking-Hazard",
+     "kind": "유모차",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2025-04-10",
+     "product": "Brunch & Go Stroller Toys",
+     "title": "Fisher-Price Recalls Brunch & Go Stroller Toys Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 253,000 (In addition, about 4,500 were sold in Canada)",
+     "id": "25215",
+     "url": "https://www.cpsc.gov/Recalls/2025/Fisher-Price-Recalls-Brunch-Go-Stroller-Toys-Due-to-Choking-Hazard",
+     "kind": "유모차",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2025-04-10",
+     "product": "Tissue Box Toy sold with Fisher-Price 3-in-1 SnugaPuppy Activity Centers",
+     "title": "Fisher-Price Recalls Tissue Box Toy Sold with SnugaPuppy Activity Centers Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 15,300 (In addition, about 2,000 were sold in Canada)",
+     "id": "25216",
+     "url": "https://www.cpsc.gov/Recalls/2025/Fisher-Price-Recalls-Tissue-Box-Toy-Sold-with-SnugaPuppy-Activity-Centers-Due-to-Choking-Hazard",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2024-10-10",
+     "product": "All Models of Fisher-Price Snuga Swings",
+     "title": "Fisher-Price Recalls More than 2 Million Snuga Infant Swings Due to Suffocation Hazard After 5 Deaths Reported",
+     "hazard": [
+      "질식"
+     ],
+     "units": "Approximately 2.1 million swings were sold in the United States, about 99,000 swings were sold in Canada and about 500 swings were sold in Mexico",
+     "id": "25009",
+     "url": "https://www.cpsc.gov/Recalls/2025/Fisher-Price-Recalls-More-than-2-Million-Snuga-Infant-Swings-Due-to-Suffocation-Hazard-After-5-Deaths-Reported",
+     "kind": "스윙·바운서",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2024-08-29",
+     "product": "Dumbbell toy sold with Baby Biceps Gift Set",
+     "title": "Fisher-Price Recalls Dumbbell Toy in Baby Biceps Gift Sets Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 366,200 (In addition, about 37,850 were sold in Canada)",
+     "id": "24351",
+     "url": "https://www.cpsc.gov/Recalls/2024/Fisher-Price-Recalls-Dumbbell-Toy-in-Baby-Biceps-Gift-Sets-Due-to-Choking-Hazard",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2023-01-09",
+     "product": "All models of Rock 'n Play Sleepers",
+     "title": "Fisher-Price Reannounces Recall of 4.7 Million Rock 'n Play Sleepers; At Least Eight Deaths Occurred After Recall",
+     "hazard": [],
+     "units": "About 4.7 million (The original recall was announced on April 12, 2019)",
+     "id": "23088",
+     "url": "https://www.cpsc.gov/Recalls/2023/Fisher-Price-Reannounces-Recall-of-4-7-Million-Rock-n-Play-Sleepers-At-Least-Eight-Deaths-Occurred-After-Recall",
+     "kind": "스윙·바운서",
+     "child": true
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2021-06-04",
+     "product": "유아용전동침대",
+     "model": "FisherPrice4in1Rock'nGlideSoothers2in1Soothe'nPlayGliders.",
+     "brand": "FisherPrice4",
+     "firm": "TsuenLeeM&PToysCo.LTD.andImperialManufactoryLimited",
+     "kind": "환불",
+     "hazard": [],
+     "note": "안전띠를잠그지않은상태로사용하면몸이뒤집히면서질식의위험이있음",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": true
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2021-06-03",
+     "product": "유아용전동침대",
+     "model": "FisherPrice4in1Rock'nGlideSoothers(CHP56CHP55CBT81)2in1Soothe'nPlayGliders(GDD28GDD39GDD41GGW85GNX43GVG43HBD26HBD27HBT17)",
+     "brand": "FisherPrice",
+     "firm": "TsuenLeeM&PToysCo.LTD.andImperialManufactoryLimited",
+     "kind": "환불",
+     "hazard": [],
+     "note": "안전띠를잠그지않은상태로사용하면몸이뒤집히면서질식의위험이있음2019년4월과2020년2월사이에4명의유아사망에대한보고가있었습니다",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2021-06-03",
+     "product": "Fisher-Price 4-in-1 Rock 'n Glide Soothers and 2-in-1 Soothe 'n Play Gliders",
+     "title": "Fisher-Price Recalls 4-in-1 Rock 'n Glide Soothers After Four Infant Deaths; 2-in-1 Soothe 'n Play Gliders Also Recalled",
+     "hazard": [
+      "질식"
+     ],
+     "units": "Approximately 120,000 4-in-1 Rock 'n Glide Soothers and 55,000 2-in-1 Soothe 'n Play Gliders and approximately 27,000 2-in-1 Soothe 'n Play Gliders were also distributed in Canada",
+     "id": "21147",
+     "url": "https://www.cpsc.gov/Recalls/2021/Fisher-Price-Recalls-4-in-1-Rock-n-Glide-Soothers-After-Four-Infant-Deaths-2-in-1-Soothe-n-Play-Gliders-Also-Recalled",
+     "kind": "",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2019-06-27",
+     "product": "Inclined sleeper accessory included with all models of Fisher-Price Ultra-Lite Day & Night Play Yards",
+     "title": "Fisher-Price Recalls Inclined Sleeper Accessory Included with Ultra-Lite Day & Night Play Yards Due to Safety Concerns About Inclined Sleep Products",
+     "hazard": [],
+     "units": "About 71,000",
+     "id": "19151",
+     "url": "https://www.cpsc.gov/Recalls/2019/Fisher-Price-Recalls-Inclined-Sleeper-Accessory-Included-with-Ultra-Lite-Day-Night-Play-Yards-Due-to-Safety-Concerns-About-Inclined-Slee-Products",
+     "kind": "스윙·바운서",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2019-04-12",
+     "product": "All Models of Rock 'n Play Sleeper",
+     "title": "Fisher-Price Recalls Rock 'n Play Sleepers Due to Reports of Deaths",
+     "hazard": [],
+     "units": "About 4.7 million products",
+     "id": "19105",
+     "url": "https://www.cpsc.gov/Recalls/2019/Fisher-Price-Recalls-Rock-n-Play-Sleepers-Due-to-Reports-of-Deaths",
+     "kind": "스윙·바운서",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2019-02-05",
+     "product": "Children's Power Wheels Barbie Dream Campers",
+     "title": "Fisher-Price Recalls Children's Power Wheels Barbie Campers Due to Injury Hazard",
+     "hazard": [
+      "부상"
+     ],
+     "units": "About 44,000",
+     "id": "19058",
+     "url": "https://www.cpsc.gov/Recalls/2019/Fisher-Price-Recalls-Childrens-Power-Wheels-Barbie-Campers-Due-to-Injury-Hazard",
+     "kind": "",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2017-10-24",
+     "product": "Soothing Motions Seats",
+     "title": "Fisher-Price Recalls Infant Motion Seats Due to Fire Hazard",
+     "hazard": [
+      "화재"
+     ],
+     "units": "About 63,000 (In addition, 2,000 were sold in Canada)",
+     "id": "18015",
+     "url": "https://www.cpsc.gov/Recalls/2018/FisherPrice-Recalls-Infant-Motion-Seats-Due-to-Fire-Hazard",
+     "kind": "",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2016-04-14",
+     "product": "Cradle 'n Swings",
+     "title": "Fisher-Price Recalls Infant Cradle Swings Due to Fall Hazard",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 34,000",
+     "id": "16143",
+     "url": "https://www.cpsc.gov/Recalls/2016/Fisher-Price-Recalls-Infant-Cradle-Swings",
+     "kind": "아기침대",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2013-01-08",
+     "product": "Newborn Rock 'n Play Sleeper™",
+     "title": "Fisher-Price Recalls to Inspect Rock 'N Play Infant Sleepers Due to Risk of Exposure to Mold",
+     "hazard": [],
+     "units": "About 800,000 units",
+     "id": "13087",
+     "url": "https://www.cpsc.gov/Recalls/2013/Fisher-Price-Recalls-to-Inspect-Rock-N-Play-Infant-Sleepers-Due-to-Risk-of-Exposure-to-Mold",
+     "kind": "스윙·바운서",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-09-30",
+     "product": "Fisher Price Trikes and Tough Trikes toddler tricycles",
+     "title": "Fisher-Price Recalls Children's Trikes Due to Risk of Serious Injury",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 7 Million in the United States and 150,000 in Canada",
+     "id": "10359",
+     "url": "https://www.cpsc.gov/Recalls/2010/Fisher-Price-Recalls-Childrens-Trikes-Due-to-Risk-of-Serious-Injury",
+     "kind": "",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-09-30",
+     "product": "Healthy Care, Easy Clean and Close to Me High Chairs",
+     "title": "Fisher-Price Recalls Healthy Care, Easy Clean and Close to Me High Chairs Due to Laceration Hazard",
+     "hazard": [
+      "낙상",
+      "베임"
+     ],
+     "units": "About 950,000 high chairs in the U.S. and 125,000 in Canada",
+     "id": "10361",
+     "url": "https://www.cpsc.gov/Recalls/2010/Fisher-Price-Recalls-Healthy-Care-Easy-Clean-and-Close-to-Me-High-Chairs-Due-to-Laceration-Hazard",
+     "kind": "하이체어",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-09-30",
+     "product": "Baby Playzone™ Crawl & Cruise Playground™, Baby Playzone™ Crawl & Slide Arcade™, Baby Gymtastics™ Play Wall, Ocean Wonde",
+     "title": "Fisher-Price Recalls Infant Toys with Inflatable Balls Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 2.8 million in the US and about 125,000 in Canada",
+     "id": "10362",
+     "url": "https://www.cpsc.gov/Recalls/2010/Fisher-Price-Recalls-Infant-Toys-with-Inflatable-Balls-Due-to-Choking-Hazard",
+     "kind": "아기 체육관",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2009-03-24",
+     "product": "3-in-1 High Chairs",
+     "title": "Fisher-Price Recalls 3-in-1 High Chairs Due to Fall Hazard",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "NumberOfUnit 24,000",
+     "id": "09160",
+     "url": "https://www.cpsc.gov/Recalls/2009/Fisher-Price-Recalls-3-in-1-High-Chairs-Due-to-Fall-Hazard",
+     "kind": "하이체어",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2008-08-07",
+     "product": "Learning Pots & Pans™ Toys",
+     "title": "Fisher-Price Recalls Learning Pots and Pans™ Toys Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 15,000",
+     "id": "08362",
+     "url": "https://www.cpsc.gov/Recalls/2008/Fisher-Price-Recalls-Learning-Pots-and-Pans-Toys-Due-to-Choking-Hazard",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2007-11-06",
+     "product": "Laugh & Learn™ Kitchen™ Toys",
+     "title": "Laugh & Learn™ Kitchen Toys Recalled by Fisher-Price Due To Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 155,000",
+     "id": "08063",
+     "url": "https://www.cpsc.gov/Recalls/2008/Laugh--Learn-Kitchen-Toys-Recalled-by-Fisher-Price-Due-To-Choking-Hazard",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2007-09-04",
+     "product": "Big Big World 6-in-1 Bongo Band toys",
+     "title": "Fisher-Price Recalls Bongo Band Toys Due to Violation of Lead Paint Standard",
+     "hazard": [
+      "유해물질"
+     ],
+     "units": "About 8,900",
+     "id": "07303",
+     "url": "https://www.cpsc.gov/Recalls/2007/Fisher-Price-Recalls-Bongo-Band-Toys-Due-to-Violation-of-Lead-Paint-Standard",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2007-09-04",
+     "product": "Geo Trax Locomotive Toys",
+     "title": "Fisher-Price Recalls Geo Trax Locomotive Toys Due To Violation of Lead Paint Standard",
+     "hazard": [
+      "유해물질"
+     ],
+     "units": "About 90,000",
+     "id": "07302",
+     "url": "https://www.cpsc.gov/Recalls/2007/Fisher-Price-Recalls-Geo-Trax-Locomotive-Toys-Due-To-Violation-of-Lead-Paint-Standard",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2007-08-02",
+     "product": "Sesame Street, Dora the Explorer, and other children's toys",
+     "title": "Fisher-Price Recalls Licensed Character Toys Due To Lead Poisoning Hazard",
+     "hazard": [
+      "유해물질",
+      "삼킴"
+     ],
+     "units": "About 967,000",
+     "id": "07257",
+     "url": "https://www.cpsc.gov/Recalls/2007/Fisher-Price-Recalls-Licensed-Character-Toys-Due-To-Lead-Poisoning-Hazard-",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2007-05-30",
+     "product": "Rainforest Open Top Take-Along™ Swings",
+     "title": "Fisher-Price Rainforest Infant Swings Recalled Due to Entrapment Hazard",
+     "hazard": [
+      "끼임"
+     ],
+     "units": "About 112,000 (an additional 15,000 were sold worldwide)",
+     "id": "07197",
+     "url": "https://www.cpsc.gov/Recalls/2007/Fisher-Price-Rainforest-Infant-Swings-Recalled-Due-to-Entrapment-Hazard",
+     "kind": "스윙·바운서",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2007-02-15",
+     "product": "Laugh and Learn Learning Bunny Toys",
+     "title": "Fisher-Price Recalls \"Laugh and Learn\" Bunny Toys Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 500,000 (an additional 700,000 were sold worldwide)",
+     "id": "07105",
+     "url": "https://www.cpsc.gov/Recalls/2007/Fisher-Price-Recalls-Laugh-and-Learn-Bunny-Toys-Due-to-Choking-Hazard",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2006-01-18",
+     "product": "Fisher-Price® Laugh & Learn™ Musical Learning Chair™",
+     "title": "Fisher-Price Recalls Infant Musical Toy Chair Posing Strangulation Hazard",
+     "hazard": [
+      "목 졸림",
+      "끼임",
+      "유해물질"
+     ],
+     "units": "About 614,000",
+     "id": "06068",
+     "url": "https://www.cpsc.gov/Recalls/2006/Fisher-Price-Recalls-Infant-Musical-Toy-Chair-Posing-Strangulation-Hazard",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2005-05-10",
+     "product": "Fisher-Price Lil' Wagster Dragster push toys",
+     "title": "CPSC, Fisher-Price Announce Recall of Push Toys",
+     "hazard": [],
+     "units": "About 54,000",
+     "id": "05168",
+     "url": "https://www.cpsc.gov/Recalls/2005/CPSC-Fisher-Price-Announce-Recall-of-Push-Toys-",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2003-06-19",
+     "product": "Crib Mobile Toys",
+     "title": "CPSC, Fisher-Price Announce Recall of Crib Mobile Toys",
+     "hazard": [
+      "화상",
+      "유해물질"
+     ],
+     "units": "233,000",
+     "id": "03146",
+     "url": "https://www.cpsc.gov/Recalls/2003/CPSC-Fisher-Price-Announce-Recall-of-Crib-Mobile-Toys",
+     "kind": "아기침대",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2002-04-10",
+     "product": "Smart Response Swings",
+     "title": "CPSC, Fisher-Price Announce Recall for In-Home Repair of Infant Swings",
+     "hazard": [],
+     "units": "About 42,000",
+     "id": "02136",
+     "url": "https://www.cpsc.gov/Recalls/2002/CPSC-Fisher-Price-Announces-Recall-for-In-Home-Repair-of-Infant-Swings",
+     "kind": "스윙·바운서",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2001-07-31",
+     "product": "Portable bassinet sold under the names Sit & Soothe Portable Bassinet, Soothing Sounds Bassinet, and Soothing Sounds Por",
+     "title": "CPSC, Fisher-Price Announce Recall of Portable Bassinets",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 569,000",
+     "id": "01210",
+     "url": "https://www.cpsc.gov/Recalls/2001/CPSC-Fisher-Price-Announce-Recall-of-Portable-Bassinets",
+     "kind": "아기침대",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2001-03-29",
+     "product": "Intelli-Table activity tables",
+     "title": "CPSC, Fisher-Price Announce Recall of Infant and Toddler Toys",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 20,000",
+     "id": "01115",
+     "url": "https://www.cpsc.gov/Recalls/2001/CPSC-Fisher-Price-Announce-Recall-of-Infant-and-Toddler-Toys",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2000-08-31",
+     "product": "Power Wheels Harley-Davidson motorcycle ride-ons",
+     "title": "CPSC, Fisher-Price Announce Recall of Children's Riding Vehicles",
+     "hazard": [],
+     "units": "About 218,000",
+     "id": "00175",
+     "url": "https://www.cpsc.gov/Recalls/2000/CPSC-Fisher-Price-Announce-Recall-of-Childrens-Riding-Vehicles",
+     "kind": "",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2000-08-23",
+     "product": "Fisher-Price \"Lift & Lock Swings\" and \"Get Up & Go Walkers\"",
+     "title": "CPSC, Fisher-Price Announce Recall of Swings and Toys",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 2.5 million Lift & Lock Swings, and about 246,000 Get Up & Go Walkers",
+     "id": "00168",
+     "url": "https://www.cpsc.gov/Recalls/2000/CPSC-Fisher-Price-Announce-Recall-of-Swings-and-Toys",
+     "kind": "스윙·바운서",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2000-07-21",
+     "product": "\"Hop, Skip, Jumper\" activity seats and Big Action Construction Toys",
+     "title": "CPSC, Fisher-Price Announce Recall of Baby Jumper Seats and Construction Toys",
+     "hazard": [
+      "목 졸림",
+      "낙상"
+     ],
+     "units": "About 882,000 Hop, Skip, Jumpers; and about 267,000 Big Action Construction toys",
+     "id": "00146",
+     "url": "https://www.cpsc.gov/Recalls/2000/CPSC-Fisher-Price-Announce-Recall-of-Baby-Jumper-Seats-and-Construction-Toys",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2000-04-07",
+     "product": "3-in-1 Cradle Swing with Detachable Carrier and Bounce 'n Play™ Activity Dome",
+     "title": "CPSC, Fisher-Price Announce Recall of Infant Products",
+     "hazard": [
+      "질식",
+      "낙상"
+     ],
+     "units": "About 105,000 \"3-in-1 Cradle Swings\" and 235,000 \"Bounce 'n Play™ Activity Domes\"",
+     "id": "00092",
+     "url": "https://www.cpsc.gov/Recalls/2000/CPSC-Fisher-Price-Announce-Recall-of-Infant-Products",
+     "kind": "아기침대",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1998-03-02",
+     "product": "Fisher-Price Magic Motion Mobile crib mobiles, Fisher-Price Refrigerator Activity Magnet Set cookie-shaped magnet toys",
+     "title": "Infant Toys Recalled by Fisher-Price",
+     "hazard": [
+      "질식"
+     ],
+     "units": "",
+     "id": "98074",
+     "url": "https://www.cpsc.gov/Recalls/1998/CPSC-Fisher-Price-Announce-Recall-of-Infant-Toys",
+     "kind": "아기침대",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1997-05-19",
+     "product": "Fisher-Price Little People Roadside Rescue vehicle set toy police cars",
+     "title": "Toy Police Cars Recalled by Fisher-Price",
+     "hazard": [
+      "질식"
+     ],
+     "units": "",
+     "id": "97124",
+     "url": "https://www.cpsc.gov/Recalls/1997/CPSC-Fisher-Price-Announce-Recall-of-Toy-Police-Cars",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1995-07-07",
+     "product": "Fisher-Price Baseball Training Centers",
+     "title": "CPSC, Fisher-Price Announce Recall To Repair Program For Baseball Training Toy",
+     "hazard": [
+      "베임"
+     ],
+     "units": "",
+     "id": "95141",
+     "url": "https://www.cpsc.gov/Recalls/1995/CPSC-Fisher-Price-Announce-Recall-To-Repair-Program-For-Baseball-Training-Toy",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1993-08-12",
+     "product": "Fisher-Price Snuggle Light dolls",
+     "title": "Fisher-Price Recalls Snuggle Light Doll",
+     "hazard": [
+      "질식"
+     ],
+     "units": "",
+     "id": "93102",
+     "url": "https://www.cpsc.gov/Recalls/1993/Fisher-Price-Recalls-Snuggle-Light-Doll",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1990-03-15",
+     "product": "Fun Bus bus toys",
+     "title": "Safety Modification Required For Fisher-Price Fun Bus To Prevent Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "",
+     "id": "90050",
+     "url": "https://www.cpsc.gov/Recalls/1990/Safety-Modification-Required-For-Fisher-Price-Fun-Bus-To-Prevent-Choking-Hazard",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1988-07-27",
+     "product": "Fisher-Price Pop-Up Playhouse toys",
+     "title": "Pop-Up Playhouse Modification by Fisher-Price",
+     "hazard": [
+      "베임"
+     ],
+     "units": "",
+     "id": "88058",
+     "url": "https://www.cpsc.gov/Recalls/1988/Fisher-Price-To-Modify-Pop-Up-Playhouse-Toy",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1987-11-24",
+     "product": "Fisher-Price combination carriage/strollers",
+     "title": "Strollers Repair by Fisher-Price",
+     "hazard": [],
+     "units": "",
+     "id": "87073",
+     "url": "https://www.cpsc.gov/Recalls/1987/Fisher-Price-To-Modify-Strollers",
+     "kind": "유모차",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1984-10-10",
+     "product": "Fisher-Price Play Gym",
+     "title": "Crib Toy Safety Alert issued by Fisher-Price",
+     "hazard": [],
+     "units": "",
+     "id": "84058",
+     "url": "https://www.cpsc.gov/Recalls/1984/CPSC-And-Fisher-Price-Issue-Crib-Toy-Safety-Alert",
+     "kind": "아기침대",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1984-07-26",
+     "product": "Fisher-Price Splash & Stack Bluebird toy",
+     "title": "Splash & Stack Bluebird Toys Recalled by Fisher-Price",
+     "hazard": [
+      "질식"
+     ],
+     "units": "",
+     "id": "84048",
+     "url": "https://www.cpsc.gov/Recalls/1984/Fisher-Price-Splash--Stack-Bluebird-Toy-Part-Recalled",
+     "kind": "장난감",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2024-03-21",
+     "product": "Fisher-Price Little People Mickey and Friends Figures",
+     "title": "Fisher-Price Recalls Little People Mickey and Friends Figures Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 204,000 (In addition, about 11,000 were sold in Canada)",
+     "id": "24167",
+     "url": "https://www.cpsc.gov/Recalls/2024/Fisher-Price-Recalls-Little-People-Mickey-and-Friends-Figures-Due-to-Choking-Hazard",
+     "kind": "장난감",
+     "child": false
+    },
+    {
+     "source": "kats_intl",
+     "via": "brand",
+     "date": "2021-06-08",
+     "product": "전동바운서",
+     "model": "4in1Rock‘nGlideSoothers2in1Soothe‘nPlayGliders",
+     "brand": "FisherPrice",
+     "firm": "",
+     "kind": "환불",
+     "hazard": [],
+     "note": "안전띠를잠그지않은상태로사용하면몸이뒤집히면서질식의위험이있음",
+     "url": "https://www.data.go.kr/data/15040707/fileData.do",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2011-07-28",
+     "product": "Little People® Builders' Load 'n Go Wagon",
+     "title": "Fisher-Price Recalls to Repair Little People Builders' Load 'n Go Wagons due to Laceration Hazard",
+     "hazard": [
+      "낙상",
+      "베임"
+     ],
+     "units": "About 208,000 in the United States and 2,800 in Canada",
+     "id": "11287",
+     "url": "https://www.cpsc.gov/Recalls/2011/Fisher-Price-Recalls-to-Repair-Little-People-Builders-Load-n-Go-Wagons-due-to-Laceration-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-09-30",
+     "product": "Fisher-Price Little People Wheelies Stand 'n Play Rampway",
+     "title": "Fisher-Price Recalls Little People Wheelies Stand 'n Play Rampway Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 100,000 in the U.S. and 20,000 in Canada",
+     "id": "10360",
+     "url": "https://www.cpsc.gov/Recalls/2010/Fisher-Price-Recalls-Little-People-Wheelies-Stand-n-Play-Rampway-Due-to-Choking-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-08-05",
+     "product": "Little People Play 'n Go Campsite™",
+     "title": "Fisher-Price Recalls Little People Play 'n Go Campsite™ Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 96,000 in the United States (14,000 were sold in Canada)",
+     "id": "10313",
+     "url": "https://www.cpsc.gov/Recalls/2010/Fisher-Price-Recalls-Little-People-Play-n-Go-Campsite-Due-to-Choking-Hazard",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2005-06-14",
+     "product": "Fisher-Price® Power Wheels® Lightning PAC Scooters and Fisher-Price® Power Wheels® MX3™ Mini Bikes",
+     "title": "CPSC, Fisher-Price Announce Recall of Scooters and Mini Bikes",
+     "hazard": [],
+     "units": "About 29,000 scooters and 5,000 mini bikes",
+     "id": "05195",
+     "url": "https://www.cpsc.gov/Recalls/2005/CPSC-Fisher-Price-Announce-Recall-of-Scooters-and-Mini-Bikes",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2005-05-10",
+     "product": "Fisher-Price® Grow-To-Pro® Pogo Sticks",
+     "title": "CPSC, Fisher-Price Announce Recall of Pogo Sticks",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 154,000",
+     "id": "05167",
+     "url": "https://www.cpsc.gov/Recalls/2005/CPSC-Fisher-Price-Announce-Recall-of-Pogo-Sticks-",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2003-11-13",
+     "product": "Lightning PAC Scooters and MX3 Mini Bikes",
+     "title": "CPSC, Fisher-Price Announce Recall of Scooters and Mini Bikes",
+     "hazard": [
+      "부상"
+     ],
+     "units": "About 30,000 Lightning PAC Scooters, and about 55,000 MX3 Mini Bikes",
+     "id": "04031",
+     "url": "https://www.cpsc.gov/Recalls/2004/CPSC-Fisher-Price-Announce-Recall-of-Scooters-and-Mini-Bikes-",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2003-04-23",
+     "product": "Little People® Animal Sounds Farms",
+     "title": "CPSC, Fisher-Price Announce Recall of Little People® Animal Sounds Farms",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 67,000",
+     "id": "03111",
+     "url": "https://www.cpsc.gov/Recalls/2003/CPSC-Fisher-Price-Announce-Recall-of-Little-People-Animal-Sounds-Farms-",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2001-05-10",
+     "product": "Grow-to-Pro Basketball Set",
+     "title": "CPSC, Fisher-Price Announce Recall of Basketball Sets",
+     "hazard": [],
+     "units": "About 55,000",
+     "id": "01149",
+     "url": "https://www.cpsc.gov/Recalls/2001/CPSC-Fisher-Price-Announce-Recall-of-Basketball-Sets",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1998-10-22",
+     "product": "Fisher-Price Power Wheels",
+     "title": "CPSC, Fisher-Price Announce Recall to Repair Power Wheels Ride-On Battery-Powered Vehicles",
+     "hazard": [
+      "화재"
+     ],
+     "units": "About 10 million",
+     "id": "99012",
+     "url": "https://www.cpsc.gov/Recalls/1999/CPSC-Fisher-Price-Announce-Recall-to-Repair-Power-Wheels-Ride-On-Battery-Powered-Vehicles",
+     "kind": "",
+     "child": false
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "1993-08-17",
+     "product": "",
+     "title": "Fisher-Price Recalls Kiddicraft Racing Rover Car",
+     "hazard": [
+      "질식"
+     ],
+     "units": "",
+     "id": "93103",
+     "url": "https://www.cpsc.gov/Recalls/1993/Fisher-Price-Recalls-Kiddicraft-Racing-Rover-Car",
+     "kind": "",
+     "child": false
+    }
+   ]
+  },
+  "plantoys": {
+   "name": "플랜토이즈",
+   "searched": {
+    "kr": [
+     "플랜토이즈",
+     "플랜토이",
+     "PLANTOYS"
+    ],
+    "en": [
+     "PlanToys",
+     "Plan Toys"
+    ]
+   },
+   "summary": {
+    "total": 2,
+    "child": 2,
+    "recentChild": 1,
+    "company": 0,
+    "bySource": {
+     "cpsc": 2
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2017-10-25",
+     "product": "Baby Gym",
+     "title": "PlanToys Recalls Baby Gyms Due to Strangulation Hazard",
+     "hazard": [
+      "목 졸림"
+     ],
+     "units": "About 500",
+     "id": "18016",
+     "url": "https://www.cpsc.gov/Recalls/2018/PlanToys-Recalls-Baby-Gyms",
+     "kind": "아기 체육관",
+     "child": true
+    },
+    "latestChild": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2017-10-25",
+     "product": "Baby Gym",
+     "title": "PlanToys Recalls Baby Gyms Due to Strangulation Hazard",
+     "hazard": [
+      "목 졸림"
+     ],
+     "units": "About 500",
+     "id": "18016",
+     "url": "https://www.cpsc.gov/Recalls/2018/PlanToys-Recalls-Baby-Gyms",
+     "kind": "아기 체육관",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2017-10-25",
+     "product": "Baby Gym",
+     "title": "PlanToys Recalls Baby Gyms Due to Strangulation Hazard",
+     "hazard": [
+      "목 졸림"
+     ],
+     "units": "About 500",
+     "id": "18016",
+     "url": "https://www.cpsc.gov/Recalls/2018/PlanToys-Recalls-Baby-Gyms",
+     "kind": "아기 체육관",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2008-03-25",
+     "product": "Toy Penguin Figures",
+     "title": "Plan Toys Inc. Recalls Toy Penguins Due to Laceration Hazard",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 3,000",
+     "id": "08230",
+     "url": "https://www.cpsc.gov/Recalls/2008/Plan-Toys-Inc-Recalls-Toy-Penguins-Due-to-Laceration-Hazard",
+     "kind": "장난감",
+     "child": true
+    }
+   ]
+  },
+  "hape": {
+   "name": "하페",
+   "searched": {
+    "kr": [
+     "하페",
+     "HAPE"
+    ],
+    "en": [
+     "Hape"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "bluerabbit": {
+   "name": "블루래빗",
+   "searched": {
+    "kr": [
+     "블루래빗"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "tinylove": {
+   "name": "타이니 러브",
+   "searched": {
+    "kr": [
+     "타이니러브",
+     "TINYLOVE"
+    ],
+    "en": [
+     "Tiny Love"
+    ]
+   },
+   "summary": {
+    "total": 1,
+    "child": 1,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {
+     "cpsc": 1
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-02-10",
+     "product": "Wind Chime Toys",
+     "title": "Tiny Love Recalls Wind Chime Toys Due to Puncture and Laceration Hazards",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 600,000 in the United States and 200,000 in Canada",
+     "id": "10136",
+     "url": "https://www.cpsc.gov/Recalls/2010/Tiny-Love-Recalls-Wind-Chime-Toys-Due-to-Puncture-and-Laceration-Hazards",
+     "kind": "장난감",
+     "child": true
+    },
+    "latestChild": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-02-10",
+     "product": "Wind Chime Toys",
+     "title": "Tiny Love Recalls Wind Chime Toys Due to Puncture and Laceration Hazards",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 600,000 in the United States and 200,000 in Canada",
+     "id": "10136",
+     "url": "https://www.cpsc.gov/Recalls/2010/Tiny-Love-Recalls-Wind-Chime-Toys-Due-to-Puncture-and-Laceration-Hazards",
+     "kind": "장난감",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-02-10",
+     "product": "Wind Chime Toys",
+     "title": "Tiny Love Recalls Wind Chime Toys Due to Puncture and Laceration Hazards",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 600,000 in the United States and 200,000 in Canada",
+     "id": "10136",
+     "url": "https://www.cpsc.gov/Recalls/2010/Tiny-Love-Recalls-Wind-Chime-Toys-Due-to-Puncture-and-Laceration-Hazards",
+     "kind": "장난감",
+     "child": true
+    }
+   ]
+  },
+  "grimms": {
+   "name": "그림스",
+   "searched": {
+    "kr": [
+     "그림스",
+     "GRIMMS",
+     "GRIMM'S"
+    ],
+    "en": [
+     "Grimm's"
+    ]
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "supsori": {
+   "name": "숲소리",
+   "searched": {
+    "kr": [
+     "숲소리"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  }
+ }
+}

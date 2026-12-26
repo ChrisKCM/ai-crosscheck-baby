@@ -1,59 +1,78 @@
-# 육아템 AI 크로스체크
+# 육아템 AI 크로스체크 — AI 추천 × 공식 리콜 기록
 
-**아기용품을 처음 사는 초보 부모가, ChatGPT·네이버 AI·Gemini 등에 물어본 추천이 서로 달라 헷갈릴 때 "AI 6곳 중 몇 곳이 같은 브랜드를 말했는지"를 한 화면에서 확인하는 웹 서비스입니다.**
+**아기용품을 사기 직전의 초보 부모가, AI 6곳(ChatGPT·네이버 AI 브리핑·네이버 AI탭·Claude·Gemini·구글 AI 개요)이 추천한 브랜드에 리콜 기록이 있는지 카테고리 하나 고르면 바로 확인하는 웹 서비스입니다.**
 
-지금은 부모가 AI 서비스를 하나씩 열어 같은 질문을 반복하고, 답을 메모장에 옮겨 비교합니다. 이 서비스는 GenRank.com이 매주 AI 서비스 6곳에 같은 질문을 던져 집계한 데이터를 겹쳐 보여 줘서, 그 비교를 몇 초로 줄이고 "6곳 모두 말하는 브랜드 / 일부 AI만(6곳 중 4곳 이하) 말하는 브랜드 / 이번 주 오른 브랜드 / AI가 근거로 삼은 출처 종류"를 구분해 줍니다. 후보를 저장해 두면 다음 주에 다시 열었을 때 저장한 뒤 순위가 어떻게 바뀌었는지 알려 줍니다.
+👉 https://chriskcm.github.io/ai-crosscheck-baby/
 
-> 순위는 **AI 답변에 자주 나온 순서**이지 품질·판매량·안전성 순위가 아닙니다. 화면에도 그렇게 적습니다.
+AI 답에는 리콜·인증 같은 안전 정보가 거의 나오지 않습니다(이번 주 AI 답변이 인용한 출처 중 공공기관은 2~3%). 그래서 GenRank.com의 AI 추천 순위에 **국가기술표준원 리콜 공개 파일**과 **미국 CPSC 리콜 API**를 붙여, "AI가 다 추천하는데 리콜 기록이 있는 브랜드"를 날짜·원문 링크와 함께 보여 줍니다.
+
+> 순위는 **AI 답변에 자주 나온 순서**이지 품질·판매량·안전성 순위가 아닙니다. 리콜 기록은 그 브랜드의 특정 모델·제조 시기에 대한 공식 조치이며 지금 파는 다른 제품이 위험하다는 뜻이 아니고, 기록이 없다는 것도 안전을 보증하지 않습니다. 화면에도 그렇게 적습니다.
+
+## 이번 주에 찾은 것 (GenRank.com 2026-12-20 주 · 리콜 자료 2026-12-27 조회)
+- AI 6곳이 **모두** 추천한 육아템 40개 중 **11개**는 2017년 이후 아이 관련 리콜 기록이 있는 브랜드입니다.
+- 유모차·카시트: AI 6곳이 모두 추천한 **Joolz Aer 2** — 2026-06-18 미국 CPSC가 *Aer2 유모차용 카시트 어댑터*(액세서리)를 리콜(낙상 위험). 유모차 본체는 대상이 아닙니다.
+- 수유·이유: AI 6곳이 모두 추천한 **베이비브레짜** — 2026-11-05 CPSC *SuperFast Sterilizer Dryer*(젖병 소독기) 리콜(과열·화상 위험).
+- 유아동 의류: AI 6곳이 모두 추천한 **탑텐키즈·아가방·뉴발란스키즈·MLB키즈**에 국표원 안전성조사 리콜 기록(2019~2022, 유해물질 등).
+- 베이비 모니터·스킨케어: 상위 10개 모두 대조한 자료에서 이름이 맞는 기록 없음(이것도 그대로 표시).
 
 ## 화면
-- **카테고리 칩**: 유아 가구·아기침대 / 베이비 모니터·안전용품 / 유아동 의류 / 베이비 스킨케어·목욕용품 (+ 같은 상위 카테고리의 형제 카테고리 자동 추가, 최대 8개)
-- **한 줄 요약 + 숫자 3개**: AI 6곳 모두 언급 / 일부 AI만 언급(6곳 중 4곳 이하, 2곳 이상이 언급 안 함) / 지난주보다 상승. 요약 문장은 6곳 모두 언급한 브랜드 수와 순위 상위 3개를 함께 적습니다.
-  - 기준을 4곳 이하로 잡은 이유: 2026-12-20 주 실제 데이터에서 상위 10개 브랜드는 모두 AI 3곳 이상이 언급했고, "3곳 이하"로 잡으면 8개 카테고리 중 5개가 0개였습니다. "4곳 이하"는 7개 카테고리에서 1개 이상을 구분합니다.
-- **합의도 표**: 브랜드마다 AI 서비스 6칸(최근 4주 언급률, `/categories/{key}/matrix`), ●n/6 배지, 언급률 차이가 큰 경우 "AI마다 의견 갈림", 지난주 대비 ▲▼(`previous_rank`), 최근 8주 순위 스파크라인(`/history`)
-- **AI는 무엇을 보고 답했을까**: 인용 출처 종류 비율(쇼핑몰·커뮤니티·언론…)과 상위 도메인(`/citations`), 비율에 따른 확인 팁
-- **내 후보 리스트**: 이 기기(localStorage)에만 저장, 저장 당시 순위 대비 변화 표시
-- 하단: 측정 주, 합의도 집계 기간, 방법론 버전, **출처: GenRank.com**
-- 로딩 스켈레톤, 빈 결과, 네트워크 오류(다시 시도 버튼), 10초 타임아웃 처리. 휴대폰 390px 기준으로 확인.
+- **첫 화면**: 한 줄 설명 + 이번 주 발견 1문장 + 카테고리 8개 카드(카드마다 그 카테고리의 핵심 발견). 읽지 않고 카드만 눌러도 됩니다.
+- **카테고리 페이지** `/c/{key}/`: **먼저 확인할 것** 카드(리콜 기록 → AI 6곳이 다 말한 곳 → 한 번 더 볼 곳) → 상위 10개 목록. 브랜드마다 AI 6곳 언급률 칸(숫자 표시), 4주 순위(예: 4→3→2→2위), 안전 이력(펼치면 기록·원문 링크), **GenRank.com에서 보기**, 브랜드 정리 페이지, ＋ 후보. 데이터 블록마다 측정 주·집계 기간·안전 자료 기준일을 붙입니다.
+- **브랜드 페이지** `/b/{slug}/` (80개): 순위, AI별 언급, 8주 순위표, 안전 이력 전체, GenRank.com 브랜드·카테고리 링크.
+- **내 후보** `/list/`: 이 기기에 저장한 후보를 모아 보고, `?p=` 링크로 공유. 다음 주에 열면 "저장할 때 n위 → 지금 m위", 저장 뒤 새 리콜 기록을 표시합니다.
+- 모든 페이지는 정적 HTML로 미리 만들어 첫 HTML에 순위·합의도·리콜 기록이 들어 있습니다. 페이지별 title·description·og:image(실제 문구로 만든 1200×630 PNG), `sitemap.xml`, `robots.txt`.
+- 빈 결과·느린 응답(10초 타임아웃)·오류는 후보 페이지에서 안내와 다시 시도 버튼으로 처리합니다. 휴대폰 390px 기준으로 확인.
 
-## 쓰는 GenRank.com 데이터 (API v2)
+## 데이터
+### GenRank.com API v2 (출처: GenRank.com)
 | 화면 | 엔드포인트 |
 |---|---|
 | 카테고리 이름·형제 카테고리 | `GET /categories/{key}` |
 | 순위·지난주 순위 | `GET /categories/{key}/rankings` |
-| AI 서비스별 언급(합의도) | `GET /categories/{key}/matrix` |
+| AI 서비스별 언급(4주) | `GET /categories/{key}/matrix` |
 | 8주 순위 변화 | `GET /categories/{key}/history` |
 | 인용 출처 | `GET /categories/{key}/citations` |
-| AI 서비스 목록·측정 상태 | `GET /models`, `GET /runs` |
+| AI 서비스 목록 | `GET /models` |
+| 측정 완료 여부(갱신 판단) | `GET /runs` |
 
-순위 변화 + AI 서비스별 차이 + 출처, 세 갈래를 엮습니다.
+모든 요청에 `language=ko`. 키는 서버(스크립트)에서만 쓰고 저장소·브라우저에는 없습니다. 주 1회 약 42건(하루 100건·월 1,000건 한도 안), ETag/304, 분당 10건 이하.
 
-## 구조 (API 키는 브라우저에 없음)
+### 안전 이력 자료 (개인 API 키 없이 쓸 수 있는 공식 자료만)
+| 자료 | 범위 | 이용 조건 |
+|---|---|---|
+| 국가기술표준원 제품안전 **국내리콜정보** (공공데이터포털 파일데이터 [15040696](https://www.data.go.kr/data/15040696/fileData.do)) | 등록일 2019-10-22 ~ 2022-07-26, 881건 | 이용허락범위 제한 없음, 무료, 로그인 없이 내려받기 |
+| 국가기술표준원 제품안전 **국외리콜정보** ([15040707](https://www.data.go.kr/data/15040707/fileData.do)) | 공표일 2019-10-01 ~ 2021-07-14, 2,566건 | 이용허락범위 제한 없음 |
+| 미국 CPSC **Recalls API** ([안내](https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information)) | 전체 기간, 매주 조회 | 공개 API, 키 없음(미국 연방정부 공개 자료) |
+
+두 국표원 CSV는 공공데이터포털 다운로드 버튼으로 받은 원본을 UTF-8로 바꿔 `data/safety/sources/`에 넣었습니다(포털이 스크립트 다운로드 주소를 주지 않음). 국표원 공개 파일이 2022-07에서 멈춰 있어, 그 뒤 국내 리콜은 화면에서 [소비자24 리콜정보](https://www.consumer.go.kr/)로 안내합니다.
+
+**이름 맞추기 규칙** (`data/safety/brands.json`, `scripts/safety-match.mjs`): GenRank 항목 이름에서 브랜드를 찾고(예: "조이로 JR2"는 조이(Joie)가 아님), 국표원 자료는 브랜드명이 **정확히 같을 때**만(일부는 접두어, 예: 탑텐→탑텐키즈), CPSC는 제목과 URL·회사명 **양쪽에 단어 단위로** 브랜드가 있을 때만 같은 브랜드로 봅니다. 동명이인 회사(예: 운동기구 회사 Cybex International)는 제외 목록에 둡니다. 같은 회사의 다른 브랜드 기록은 "같은 회사 다른 브랜드", 아이 용품이 아닌 기록(예: 이케아 마늘 다지기)은 "아이 용품 아님"으로 따로 표시합니다. 일치하지 않으면 "일치 기록 없음"으로 정직하게 적습니다.
+
+## 구조
 ```
-scripts/fetch-data.mjs   서버/Actions에서 키로 API를 읽어 data/에 주간 스냅샷 저장 (ETag·304, 분당 10건 이하로 간격 조절)
-data/manifest.json       카테고리 목록·측정 주·AI 서비스 목록
-data/categories/*.json   카테고리별 rankings·matrix·history·citations 묶음
-index.html, assets/      정적 사이트 (GitHub Pages)
-assets/calc.js           계산 함수(합의도·언급률·순위 변화·출처 비율) — scripts/test-calc.mjs로 테스트
-.github/workflows/       매주 월요일 06:00 KST 데이터 갱신 + Pages 배포
+scripts/fetch-data.mjs     GenRank.com API → data/ (먼저 /runs 확인, 새 주가 없으면 아무것도 안 받음)
+scripts/fetch-safety.mjs   브랜드 사전 × 국표원 CSV × CPSC API → data/safety/safety.json
+scripts/build.mjs          정적 페이지(홈, /c/*, /b/*, /list), data/site.json, sitemap.xml, robots.txt
+scripts/make-assets.py     og/*.png 공유 그림, 제목용 글꼴 서브셋 (Pillow, fontTools)
+scripts/refresh.sh         위 단계를 순서대로 + 테스트 (+ --push)
+scripts/test-calc.mjs      계산·이름 맞추기·문구·빌드 결과 테스트
+assets/app.js              후보 저장·공유 링크·읽는 법 (브라우저는 API를 부르지 않음)
 ```
-API 호출량: 카테고리 8개 기준 주 1회 약 42건 (하루 100건·월 1,000건 한도 안). API 문서가 "브라우저에서 직접 부르지 말 것(CORS 없음, 키 노출)"이라고 하므로 이 구조를 택했습니다. 지수 전체가 아니라 육아 카테고리 몇 개의 상위 10개만 담습니다.
+
+## 갱신 (매주)
+GenRank.com은 매주 일요일 측정합니다. **매주 월요일 아침(KST) 예약 작업(Hark)이 `scripts/refresh.sh --push`를 실행**해 `/runs`로 새 주 측정이 끝났는지 확인하고, 끝났으면 GenRank.com 데이터와 CPSC 리콜을 다시 받아 페이지를 다시 만들고 push합니다. push하면 GitHub Actions가 테스트 후 Pages에 배포합니다. 저장소에 `GENRANK_API_KEY` 시크릿을 넣으면 같은 갱신을 Actions 예약 실행(월 06:00 KST)이 직접 합니다.
 
 ## 실행
 ```bash
-# 1) 키 없이 화면 확인 (예시 데이터, 화면에 '예시 데이터' 배너가 뜸)
-node scripts/make-mock.mjs
-python3 -m http.server 8000   # http://localhost:8000
-
-# 2) 실제 데이터
-cp .env.example .env          # GENRANK_API_KEY=grk_... (저장소에 올리지 않음)
-export $(cat .env) && node scripts/fetch-data.mjs
-node scripts/test-calc.mjs
+cp .env.example .env                 # GENRANK_API_KEY=grk_... (저장소에 올리지 않음)
+export $(cat .env)
+scripts/refresh.sh                   # 받기 → 대조 → 페이지 생성 → 테스트
+python3 -m http.server 8000          # http://localhost:8000
+node scripts/test-calc.mjs           # 테스트만
 ```
-GitHub Pages: 저장소 Settings → Secrets → `GENRANK_API_KEY` 등록, Settings → Pages → Source "GitHub Actions". 워크플로가 매주 데이터를 받아 배포합니다(수동 실행도 가능).
+
+## 글꼴·라이선스
+코드 MIT. 데이터는 GenRank.com 이용약관(출처 표기 "출처: GenRank.com", 지수 재배포 금지 — 카테고리별 상위 10개만 씀)을 따릅니다. 제목 글꼴은 Noto Sans KR(SIL OFL 1.1, `assets/fonts/OFL-NotoSansKR.txt`) 서브셋, 공유 그림 글자는 Pretendard(SIL OFL 1.1)로 그렸습니다. 이 서비스는 GenRank.com·국가기술표준원·CPSC가 운영하거나 보증하지 않습니다.
 
 ## AI 사용 고지
-[AI_USAGE.md](AI_USAGE.md) 참고. 요약: 기획·코드·문구 초안은 AI 코딩 도구(Hark)로 만들고, 만든 사람이 검토·수정했습니다.
-
-## 라이선스
-코드 MIT. 데이터는 GenRank.com 이용약관 3조(출처 표기 "출처: GenRank.com", 지수 재배포 금지)를 따릅니다. 이 서비스는 GenRank.com이 운영하거나 보증하지 않습니다.
+[AI_USAGE.md](AI_USAGE.md) 참고.

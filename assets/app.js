@@ -1,179 +1,132 @@
-// 육아템 AI 크로스체크 — reads the weekly snapshot in data/ (built by scripts/fetch-data.mjs).
-// The browser never calls the API and never sees a key.
-import { agreement, shareCells, moveOf, rankSeries, typeShares, spread, summarize, isFew, fewMax } from './calc.js';
-
-const $ = (s) => document.querySelector(s);
-const TYPE_KO = { portal: '포털', social: 'SNS', community: '커뮤니티', directory: '리뷰·플레이스', shopping: '쇼핑몰', media: '언론', reference: '백과·자료', public: '공공기관', other: '기타' };
-const TYPE_COLOR = { portal: '#5b8def', social: '#c06bd6', community: '#e98a5b', directory: '#e3b341', shopping: '#d9534f', media: '#2f7d6b', reference: '#6c757d', public: '#20a4b8', other: '#b9b2a6' };
-const LS = 'gr-crosscheck-list-v1';
-let manifest, current;
-
-const status = (html) => { $('#status').innerHTML = html; };
+// 육아템 AI 크로스체크 — progressive enhancement over the prerendered pages.
+// Everything a visitor or a search engine needs is already in the HTML; this file adds the
+// candidate list (this device only), the shareable list link and the "읽는 법" toggles.
+// The browser never calls the GenRank.com API and never sees a key.
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const ROOT = document.body.dataset.root || '';
+const LS = 'gr-crosscheck-list-v2';
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const md = (iso) => { if (!iso) return ''; const [y, m, d] = String(iso).split('-'); return `${y}.${Number(m)}.${Number(d)}`; };
 
-async function getJSON(url) {
+export async function getJSON(url, ms = 10000) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 10000);
+  const timer = setTimeout(() => ctrl.abort(), ms);
   try {
     const r = await fetch(url, { signal: ctrl.signal, cache: 'no-cache' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return await r.json();
+  } catch (e) {
+    throw new Error(e.name === 'AbortError' ? '응답이 10초 넘게 없어요' : e.message);
   } finally { clearTimeout(timer); }
 }
 
-function showError(msg, retry) {
-  status(`<div class="err">데이터를 불러오지 못했어요 (${esc(msg)}). 네트워크를 확인한 뒤 <button id="retry">다시 시도</button></div>`);
-  $('#retry').onclick = retry;
-}
+const load = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
+const save = (l) => { try { localStorage.setItem(LS, JSON.stringify(l)); } catch { /* private mode: list lives for this page only */ } };
 
-async function boot() {
-  status('<div class="skel"></div><div class="skel"></div>');
-  try {
-    manifest = await getJSON('data/manifest.json');
-  } catch (e) { return showError(e.message, boot); }
-  $('#mockBanner').hidden = !manifest.mock;
-  if (!manifest.categories?.length) { status('<p class="empty">아직 수집된 카테고리가 없어요. 이번 주 측정이 끝나면 채워집니다.</p>'); return; }
-  const nav = $('#cats'); nav.innerHTML = '';
-  for (const c of manifest.categories) {
-    const b = document.createElement('button');
-    b.textContent = c.name; b.dataset.key = c.key; b.setAttribute('aria-pressed', 'false');
-    b.onclick = () => openCategory(c.key);
-    nav.append(b);
+function syncButtons() {
+  const l = load();
+  const n = $('#navCount'); if (n) n.textContent = l.length;
+  for (const b of $$('.pick')) {
+    const slug = b.dataset.slug || b.closest('.item')?.dataset.slug;
+    const on = l.some((x) => x.slug === slug);
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? '✓ 후보' : '＋ 후보';
   }
-  const want = new URLSearchParams(location.search).get('c');
-  openCategory(manifest.categories.some((c) => c.key === want) ? want : manifest.categories[0].key);
-  renderList();
 }
 
-async function openCategory(key) {
-  for (const b of document.querySelectorAll('#cats button')) b.setAttribute('aria-pressed', String(b.dataset.key === key));
-  history.replaceState(null, '', `?c=${encodeURIComponent(key)}`);
-  status('<div class="skel"></div><div class="skel"></div><div class="skel"></div>');
-  try { current = await getJSON(`data/categories/${encodeURIComponent(key)}.json`); }
-  catch (e) { return showError(e.message, () => openCategory(key)); }
-  status('');
-  render(current);
-}
-
-function render(d) {
-  const { rankings, matrix, history: hist, citations } = d;
-  const rows = rankings?.rankings || [];
-  $('#agreeCard').hidden = $('#summary').hidden = false;
-  $('#weekLine').textContent = `측정 주: ${rankings.week_start} 시작 주 (KST 일요일 기준) · 합의도는 ${matrix.window.from_week}~${matrix.window.to_week} 4주 합계 · 방법론 ${rankings.methodology_version}`;
-  if (!rows.length) {
-    $('#rows').innerHTML = '<li class="empty">이번 주 이 카테고리에는 순위가 아직 없어요.</li>';
-    $('#summary').hidden = true; $('#srcCard').hidden = true; return;
-  }
-  const surfaces = matrix.surfaces || [];
-  const mrow = Object.fromEntries((matrix.rows || []).map((r) => [r.id, r]));
-  const sum = summarize(rows, mrow);
-  const n = surfaces.length;
-  $('#summary').innerHTML = `
-    <div class="stat"><b>${sum.all.length}개</b><span>AI ${n}곳 모두 말한 브랜드</span></div>
-    <div class="stat"><b>${sum.few.length}개</b><span>일부 AI만 말한 브랜드 (${fewMax(n)}곳 이하, 교차 확인)</span></div>
-    <div class="stat"><b>${sum.risers.length}개</b><span>지난주보다 순위 오른 브랜드</span></div>
-    <p class="oneline">${oneLine(sum, n)}</p>`;
-
-  $('#legend').innerHTML = surfaces.map((s, i) => `<span><i style="background:hsl(${160 - i * 22} 45% 42%)"></i>${i + 1}. ${esc(s.name)}</span>`).join('');
-  const list = loadList();
-  const ol = $('#rows'); ol.innerHTML = '';
-  for (const r of rows) {
-    const li = $('#rowTpl').content.firstElementChild.cloneNode(true);
-    const mv = moveOf(r);
-    li.querySelector('.n').textContent = r.rank;
-    const mvEl = li.querySelector('.mv'); mvEl.className = `mv ${mv.kind}`; mvEl.textContent = mv.label;
-    li.querySelector('.nm').textContent = r.name;
-    const m = mrow[r.id];
-    if (m) {
-      const a = agreement(m);
-      const ag = li.querySelector('.agree'); ag.textContent = `●${a.count}/${surfaces.length}`; ag.title = `${surfaces.length}곳 중 ${a.count}곳이 4주 동안 한 번 이상 언급`;
-      if (isFew(a)) ag.classList.add('low');
-      if (spread(m) >= 0.45 && !isFew(a)) li.querySelector('.flag').textContent = 'AI마다 의견 갈림';
-      const cells = li.querySelector('.cells');
-      for (const [i, c] of shareCells(m, surfaces).entries()) {
-        const div = document.createElement('div'); div.className = 'cell';
-        div.style.background = c.share > 0 ? `hsl(${160 - i * 22} 45% ${92 - c.share * 52}%)` : '#efeae2';
-        div.title = `${c.name}: ${c.trials}번 답 중 ${c.mentions}번 언급 (${Math.round(c.share * 100)}%)`;
-        div.setAttribute('aria-label', div.title);
-        cells.append(div);
-      }
-    } else {
-      li.querySelector('.agree').textContent = '합의도 자료 없음';
-    }
-    const series = rankSeries(hist, r.id);
-    if (series.length > 1) {
-      const max = Math.max(10, ...series.map((p) => p.rank));
-      const pts = series.map((p, i) => `${(i / (series.length - 1)) * 60 + 2},${2 + ((p.rank - 1) / (max - 1)) * 20}`);
-      li.querySelector('.spark').innerHTML = `<path d="M${pts.join(' L')}"/><title>최근 ${series.length}주 순위: ${series.map((p) => p.rank).join('→')}</title>`;
-    }
-    const btn = li.querySelector('.add');
-    const saved = list.find((x) => x.id === r.id);
-    if (saved) { btn.classList.add('on'); btn.textContent = '✓ 저장됨'; }
-    btn.onclick = () => toggleSave(d, r);
-    ol.append(li);
-  }
-  renderSources(citations);
-}
-
-function renderSources(c) {
-  const card = $('#srcCard');
-  if (!c || !c.week_start || !c.types?.length) { card.hidden = true; return; }
-  card.hidden = false;
-  const shares = typeShares(c).filter((t) => t.share > 0);
-  $('#types').innerHTML = shares.map((t) => `<div style="width:${(t.share * 100).toFixed(1)}%;background:${TYPE_COLOR[t.type]}" title="${TYPE_KO[t.type]} ${Math.round(t.share * 100)}%"></div>`).join('');
-  $('#types').insertAdjacentHTML('afterend', '');
-  let lg = card.querySelector('.tlegend'); if (!lg) { lg = document.createElement('div'); lg.className = 'tlegend'; $('#types').after(lg); }
-  lg.innerHTML = shares.map((t) => `<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${TYPE_COLOR[t.type]};margin-right:4px"></i>${TYPE_KO[t.type]} ${Math.round(t.share * 100)}%</span>`).join('');
-  const top = shares[0];
-  const tip = top?.type === 'shopping' ? '쇼핑몰 페이지 인용이 가장 많아요. 실사용 후기는 커뮤니티나 지인에게 한 번 더 확인해 보세요.'
-    : top?.type === 'community' ? '커뮤니티 글 인용이 가장 많아요. 개인 경험담이 많으니 안전 인증 정보는 공식 자료로 확인하세요.'
-    : '여러 종류의 출처가 섞여 있어요.';
-  $('#domains').innerHTML = `<li class="tip">${tip}</li>` + (c.domains || []).slice(0, 6).map((d) =>
-    `<li><span>${esc(d.domain)} <span class="pill">${TYPE_KO[d.type] || '기타'}</span></span><span>답변 ${d.responses}건 · AI ${d.models}곳</span></li>`).join('');
-}
-
-function oneLine(sum, n) {
-  const top = (xs) => xs.slice(0, 3).map((r) => esc(r.name)).join(', ');
-  const all = sum.all.length;
-  let t = !all ? `이번 주에는 AI ${n}곳이 모두 말한 브랜드가 없어요. 답이 많이 갈리는 카테고리예요.`
-    : all <= 3 ? `이번 주 AI ${n}곳이 모두 말한 브랜드 ${all}개: <b>${top(sum.all)}</b>.`
-    : `이번 주 AI ${n}곳이 모두 말한 브랜드 ${all}개 중 순위 상위 3개: <b>${top(sum.all)}</b>.`;
-  const few = sum.few.length;
-  if (few) t += ` ${n}곳 중 ${fewMax(n)}곳 이하에서만 나온 브랜드${few > 3 ? ` ${few}개 중 상위 3개` : ''}: <b>${top(sum.few)}</b>. 다른 경로로도 확인해 보세요.`;
-  else t += ` 이번 주 상위 10개는 모두 AI ${fewMax(n) + 1}곳 이상이 말했어요.`;
-  return t;
-}
-
-const loadList = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
-const saveList = (l) => localStorage.setItem(LS, JSON.stringify(l));
-function toggleSave(d, r) {
-  const l = loadList(); const i = l.findIndex((x) => x.id === r.id);
+function toggle(b) {
+  const src = b.dataset.slug ? b.dataset : b.closest('.item').dataset;
+  const l = load();
+  const i = l.findIndex((x) => x.slug === src.slug);
   if (i >= 0) l.splice(i, 1);
-  else l.push({ id: r.id, name: r.name, cat: d.key, catName: d.detail?.category?.name_ko || d.key, rank: r.rank, week: d.rankings.week_start });
-  saveList(l); render(current); renderList();
-}
-async function renderList() {
-  const l = loadList(); $('#listCount').textContent = l.length;
-  const ul = $('#list');
-  if (!l.length) { ul.innerHTML = '<li class="empty">아직 저장한 브랜드가 없어요.</li>'; return; }
-  const latest = {};
-  for (const key of new Set(l.map((x) => x.cat))) {
-    try { latest[key] = (await getJSON(`data/categories/${encodeURIComponent(key)}.json`)).rankings; } catch { /* keep saved rank */ }
-  }
-  ul.innerHTML = '';
-  for (const x of l) {
-    const now = latest[x.cat]?.rankings.find((r) => r.id === x.id);
-    let note = `저장할 때 ${x.rank}위 (${x.week} 주)`;
-    if (now && latest[x.cat].week_start !== x.week) {
-      const diff = x.rank - now.rank;
-      note += diff > 0 ? ` → 지금 ${now.rank}위, ${diff}계단 상승` : diff < 0 ? ` → 지금 ${now.rank}위, ${-diff}계단 하락` : ' → 지금도 같은 순위';
-    } else if (!now && latest[x.cat]) note += ' → 이번 주 상위권 밖';
-    const li = document.createElement('li');
-    li.innerHTML = `<div><b>${esc(x.name)}</b><div class="meta">${esc(x.catName)} · ${esc(note)}</div></div><button>빼기</button>`;
-    li.querySelector('button').onclick = () => { saveList(loadList().filter((y) => y.id !== x.id)); renderList(); if (current) render(current); };
-    ul.append(li);
-  }
+  else l.push({ slug: src.slug, id: src.id, name: src.name, cat: src.cat, rank: Number(src.rank), week: src.week, saved: new Date().toISOString().slice(0, 10) });
+  save(l); syncButtons();
 }
 
-$('#helpBtn').onclick = (e) => { const h = $('#help'); h.hidden = !h.hidden; e.currentTarget.setAttribute('aria-expanded', String(!h.hidden)); };
-boot();
+for (const b of $$('.pick')) b.addEventListener('click', () => toggle(b));
+for (const t of $$('[data-toggle]')) {
+  t.addEventListener('click', () => {
+    const el = document.getElementById(t.dataset.toggle);
+    el.hidden = !el.hidden; t.setAttribute('aria-expanded', String(!el.hidden));
+  });
+}
+syncButtons();
+
+// ---------- list page ----------
+if ($('#listItems')) listPage();
+
+async function listPage() {
+  const status = $('#listStatus');
+  const shared = (new URLSearchParams(location.search).get('p') || '').split(',').map((s) => s.trim()).filter(Boolean);
+  let site;
+  try { site = await getJSON(`${ROOT}data/site.json`); }
+  catch (e) {
+    status.innerHTML = `<div class="err">후보 정보를 불러오지 못했어요 (${esc(e.message)}). 네트워크를 확인한 뒤 <button type="button" id="retry">다시 시도</button></div>`;
+    $('#retry').onclick = () => { status.innerHTML = '<div class="skel"></div>'; listPage(); };
+    return;
+  }
+  // v1 lists (before 2026-12-27) stored only ids: map them to slugs.
+  try {
+    const v1 = JSON.parse(localStorage.getItem('gr-crosscheck-list-v1') || '[]');
+    if (v1.length && !load().length) {
+      const byId = Object.fromEntries(Object.entries(site.items).map(([slug, x]) => [x.id, slug]));
+      save(v1.filter((x) => byId[x.id]).map((x) => ({ slug: byId[x.id], id: x.id, name: x.name, cat: x.cat, rank: x.rank, week: x.week, saved: x.week })));
+      syncButtons();
+    }
+  } catch { /* ignore */ }
+
+  const mine = load();
+  const viewingShared = shared.length > 0;
+  const entries = viewingShared ? shared.map((slug) => ({ slug })) : mine;
+  status.innerHTML = '';
+  $('#listLead').textContent = viewingShared
+    ? `공유받은 후보 ${entries.length}개예요. 이번 주 순위와 리콜 기록을 함께 보여 드려요.`
+    : '저장한 후보의 이번 주 순위와 리콜 기록이에요. 저장한 뒤 바뀐 점을 표시해요.';
+  const ul = $('#listItems');
+  if (!entries.length) {
+    ul.innerHTML = `<li class="empty">아직 저장한 후보가 없어요. <a href="${ROOT}">카테고리를 골라</a> ＋ 후보를 눌러 보세요.</li>`;
+    return;
+  }
+  ul.innerHTML = entries.map((e) => {
+    const now = site.items[e.slug];
+    if (!now) return `<li class="item"><div class="it-head"><span class="rk">–</span><div class="it-name"><b class="nm">${esc(e.name || e.slug)}</b><div class="it-sub">이번 주 상위 10개 밖이거나 이름이 바뀌었어요.</div></div></div></li>`;
+    let moved = '';
+    if (!viewingShared && e.rank) {
+      const d = e.rank - now.rank;
+      moved = e.week === site.week ? `저장할 때와 같은 주(${md(site.week)}) 자료예요.`
+        : d > 0 ? `저장할 때 ${e.rank}위 → 지금 ${now.rank}위 <b class="up">▲${d}</b>` : d < 0 ? `저장할 때 ${e.rank}위 → 지금 ${now.rank}위 <b class="down">▼${-d}</b>` : `저장할 때와 같은 ${now.rank}위`;
+      if (now.latest && e.saved && now.latest > e.saved) moved += ` · <b class="new">저장 뒤 새 리콜 기록 (${md(now.latest)})</b>`;
+    }
+    return `<li class="item" data-slug="${esc(e.slug)}" data-id="${esc(now.id)}" data-name="${esc(now.name)}" data-cat="${esc(now.cat)}" data-rank="${now.rank}" data-week="${esc(site.week)}">
+      <div class="it-head"><span class="rk">${now.rank}</span><div class="it-name"><a class="nm" href="${ROOT}${now.page}">${esc(now.name)}</a>
+      <div class="it-sub"><span>${esc(now.catName)}</span><span class="agree${now.agree <= now.of - 2 ? ' low' : ''}">AI ${now.agree}/${now.of}</span></div></div>
+      <button class="pick" type="button">＋ 후보</button></div>
+      ${moved ? `<p class="moved">${moved}</p>` : ''}
+      <div class="safe ${now.safety.level}" style="display:flex;gap:8px;padding:7px 10px"><span class="safe-badge">${esc(now.safety.badge)}</span><span>${esc(now.safety.plain)}</span></div>
+      <div class="it-act"><a href="${esc(now.gr)}" rel="noopener">GenRank.com에서 보기 ↗</a><a href="${ROOT}${now.page}">리콜 기록 자세히</a></div>
+    </li>`;
+  }).join('');
+  for (const b of $$('.pick', ul)) b.addEventListener('click', () => toggle(b));
+  syncButtons();
+
+  const box = $('#shareBox'); box.hidden = false;
+  const btn = $('#shareBtn');
+  if (viewingShared) {
+    btn.textContent = '이 후보를 내 리스트에 담기';
+    btn.onclick = () => {
+      const l = load();
+      for (const e of entries) {
+        const now = site.items[e.slug];
+        if (now && !l.some((x) => x.slug === e.slug)) l.push({ slug: e.slug, id: now.id, name: now.name, cat: now.cat, rank: now.rank, week: site.week, saved: new Date().toISOString().slice(0, 10) });
+      }
+      save(l); syncButtons(); $('#shareMsg').textContent = `내 후보에 담았어요 (${l.length}개).`;
+    };
+  } else {
+    btn.onclick = async () => {
+      const url = `${location.origin}${location.pathname}?p=${load().map((x) => encodeURIComponent(x.slug)).join(',')}`;
+      try { await navigator.clipboard.writeText(url); $('#shareMsg').textContent = '링크를 복사했어요. 메신저에 붙여 넣어 보내세요.'; }
+      catch { $('#shareMsg').innerHTML = `이 링크를 복사해 보내세요: <a href="${esc(url)}">${esc(url)}</a>`; }
+    };
+  }
+}

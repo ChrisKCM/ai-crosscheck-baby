@@ -54,6 +54,18 @@ async function get(path, params = {}) {
   throw new Error(`gave up on ${id}`);
 }
 
+// Read /runs first: only fetch when a newer week has finished measuring (saves the daily quota).
+const FORCE = process.argv.includes('--force');
+const prevManifest = existsSync(new URL('../data/manifest.json', import.meta.url)) ? JSON.parse(await readFile(new URL('../data/manifest.json', import.meta.url))) : null;
+const runsNow = await get('/runs', { weeks: 2 });
+const latestDone = (runsNow.runs || []).filter((r) => r.status === 'completed').map((r) => r.week_start).sort().at(-1);
+const haveWeek = prevManifest?.mock ? null : prevManifest?.categories?.[0]?.week_start;
+if (!FORCE && latestDone && haveWeek && latestDone <= haveWeek) {
+  console.log(`no new completed week (latest completed ${latestDone}, snapshot ${haveWeek}); nothing fetched`);
+  process.exit(0);
+}
+console.log(`fetching week ${latestDone} (snapshot was ${haveWeek ?? 'none'})`);
+
 const keys = new Set(cfg.seed_categories);
 const details = {};
 for (const key of cfg.seed_categories) {
@@ -68,7 +80,7 @@ if (cfg.discover_siblings) {
 }
 
 await mkdir(new URL('categories/', DATA), { recursive: true });
-const manifest = { generated_at: new Date().toISOString(), language: LANG, mock: false, categories: [] };
+const manifest = { generated_at: new Date().toISOString(), language: LANG, mock: false, week_start: latestDone, categories: [] };
 for (const key of keys) {
   const detail = details[key] || (await get(`/categories/${key}`));
   const rankings = await get(`/categories/${key}/rankings`, { limit: cfg.top });
@@ -82,7 +94,7 @@ for (const key of keys) {
   });
 }
 manifest.models = await get('/models');
-manifest.runs = await get('/runs', { weeks: 2 });
+manifest.runs = runsNow;
 await writeFile(new URL('manifest.json', DATA), JSON.stringify(manifest, null, 1));
 await writeFile(etagFile, JSON.stringify(etags));
 await writeFile(cacheFile, JSON.stringify(cache));

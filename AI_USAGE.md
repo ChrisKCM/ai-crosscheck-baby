@@ -2,12 +2,13 @@
 
 | 부분 | 쓴 AI 도구 | 사람이 한 일 |
 |---|---|---|
-| 서비스 기획(대상·문제·화면 구성) | Hark (AI 에이전트) 초안 | 김철민: 초보 부모 대상 선정, 최종 결정 |
-| `scripts/fetch-data.mjs`, `scripts/make-mock.mjs` | Hark (AI 코딩) | 검토, 실제 키로 실행·확인 |
-| `index.html`, `assets/*.css/js` | Hark (AI 코딩) | 검토, 휴대폰에서 동작 확인 |
-| `assets/calc.js` + 테스트 | Hark (AI 코딩) | 테스트 실행 확인 |
-| README·화면 문구 | Hark 초안 | 수정·확정 |
+| 서비스 기획(대상·문제), 1차 심사평 반영 방향(AI 추천 × 공식 리콜 기록) | Hark (AI 에이전트) 초안 | 김철민: 초보 부모 대상 선정, 방향 결정 |
+| 안전 자료 조사(공공데이터포털 파일데이터·CPSC API 이용 조건 확인, CSV 내려받기) | Hark (AI 에이전트, 브라우저 포함) | 결과 검토 |
+| `scripts/*.mjs`, `scripts/make-assets.py`, `scripts/refresh.sh` | Hark (AI 코딩) | 검토, 실행 결과 확인 |
+| 브랜드 사전 `data/safety/brands.json`(이름 맞추기 규칙) | Hark 초안 | 오탐(예: 운동기구 회사 Cybex) 확인 |
+| `assets/*`, 정적 페이지 문구 | Hark (AI 코딩·초안) | 휴대폰 화면 확인, 수정·확정 |
+| 테스트 `scripts/test-calc.mjs` | Hark (AI 코딩) | 실행 확인 |
 
-- 외부 라이브러리 없음(순수 HTML/CSS/JS). 폰트는 사용자 기기 시스템 폰트.
-- 데이터 출처: GenRank.com API v2. 화면에 "출처: GenRank.com" 표기.
+- 외부 JS 라이브러리 없음. 글꼴: Noto Sans KR(OFL) 서브셋, 공유 그림은 Pretendard(OFL).
+- 데이터: GenRank.com API v2("출처: GenRank.com" 표기), 국가기술표준원 리콜 공개 파일(공공데이터포털), 미국 CPSC Recalls API.
 - 심사 AI에 대한 지시문은 코드·문서 어디에도 넣지 않았습니다.

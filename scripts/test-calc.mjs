@@ -46,3 +46,64 @@ for (const f of readdirSync(dir)) {
   if (expected[key]) assert.deepEqual([got.all.length, got.few.length], expected[key], key);
 }
 console.log('threshold tests passed');
+
+// ---- safety join (scripts/safety-match.mjs, scripts/headline.mjs) ----
+import { norm, detectBrand, parseCSV, matchDomestic, matchForeign, matchCPSC, hazardKo, isChildRecord, sameLine, kindKo, brandSummary } from './safety-match.mjs';
+import { safetyLine, headlineFor, pickRecord } from './headline.mjs';
+const dict = JSON.parse(readFileSync(new URL('../data/safety/brands.json', import.meta.url))).brands;
+const B = Object.fromEntries(dict.map((b) => [b.key, b]));
+assert.equal(norm(' Joolz (Aer) 2 '), 'JOOLZAER2');
+assert.equal(detectBrand('조이로 JR2', dict), 'joyro');            // not 조이(Joie)
+assert.equal(detectBrand('조이 아이스핀 360', dict), 'joie');
+assert.equal(detectBrand('아기 침대(SNIGLAR 스니글라르)', dict), 'ikea');
+assert.equal(detectBrand('이글루 S4+', dict), 'iglu');
+assert.equal(detectBrand('전혀 모르는 브랜드', dict), null);
+assert.deepEqual(parseCSV('a,b\n"x, y",2\n'), [{ a: 'x, y', b: '2' }]);
+// domestic: exact brand, prefix, company-only; '아이글루' must not match '이글루'
+assert.equal(matchDomestic({ 브랜드명: '탑텐키즈', 리콜사업자명: '㈜테소로', 제조사명: '' }, B.topten), 'brand');
+assert.equal(matchDomestic({ 브랜드명: '에뜨와', 리콜사업자명: '아가방앤컴퍼니', 제조사명: '' }, B.agabang), 'company');
+assert.equal(matchDomestic({ 브랜드명: '아이글루', 리콜사업자명: '(주)분당ENG', 제조사명: '' }, B.iglu), null);
+assert.equal(matchDomestic({ 브랜드명: '조이락', 리콜사업자명: '', 제조사명: '' }, B.joie), null);
+assert.equal(matchForeign({ 리콜브랜드명: 'Bugaboo', 제조사명: '', 리콜모델명: '', 리콜제품명: '' }, B.bugaboo), 'brand');
+assert.equal(matchForeign({ 리콜브랜드명: '', 제조사명: '', 리콜모델명: 'Shape sorter', 리콜제품명: '' }, B.hape), null);
+// CPSC: whole word, exclude the unrelated fitness company, reject title/body mismatch
+const cp = (Title, URL, firm = '') => ({ Title, URL, Manufacturers: firm ? [{ Name: firm }] : [], Products: [] });
+assert.equal(matchCPSC(cp('Bugaboo Recalls Strollers', 'https://x/Bugaboo-Recalls-Strollers'), B.bugaboo), 'brand');
+assert.equal(matchCPSC(cp('Cybex International Recalls Leg Press', 'https://x/Cybex-International-Recalls'), B.cybex), null);
+assert.equal(matchCPSC(cp('Joolz Recalls Aer2 adapters', 'https://x/CooCooBaby-Baby-Loungers-Recalled'), B.joolz), null);
+assert.equal(matchCPSC(cp('Shapes Toy Recall', 'https://x/Shapes'), B.hape), null);
+assert.deepEqual(hazardKo('Due to Fall and Choking Hazards'), ['질식', '낙상']);
+assert.equal(isChildRecord({ source: 'cpsc', title: 'IKEA Recalls Garlic Presses', product: '' }), false);
+assert.equal(isChildRecord({ source: 'cpsc', title: 'Bugaboo Recalls Giraffe High Chairs', product: '' }), true);
+assert.equal(isChildRecord({ source: 'kats_kr', cat: '어린이>완구', product: '완구' }), true);
+assert.equal(kindKo('Brunch & Go Stroller Toys'), '장난감');
+assert.equal(sameLine('Joolz Aer 2', B.joolz, { title: 'Joolz Recalls Aer2 Car Seat Adapters' }), true);
+assert.equal(sameLine('부가부 폭스5 리뉴', B.bugaboo, { title: 'Bugaboo Recalls Strollers' }), false);
+const recs = [{ via: 'brand', child: true, date: '2025-06-12', source: 'cpsc' }, { via: 'brand', child: false, date: '2025-07-01', source: 'cpsc' }, { via: 'company', child: true, date: '2019-01-01', source: 'kats_kr' }];
+const sm = brandSummary(recs);
+assert.equal(sm.total, 2); assert.equal(sm.child, 1); assert.equal(sm.company, 1); assert.equal(sm.latestChild.date, '2025-06-12');
+// wording never claims safety; no brand key -> '대조 전'
+assert.equal(safetyLine({ brandKey: null }).badge, '대조 전');
+assert.equal(safetyLine({ brandKey: 'x', recs: [] }).badge, '일치 기록 없음');
+const mk = (name, count, rank, r) => ({ name, rank, agree: { count, of: 6 }, brandKey: 'k', brandName: name, recs: r });
+const r1 = { via: 'brand', child: true, date: '2024-01-01', source: 'cpsc', product: 'Stroller', kind: '유모차', hazard: ['낙상'] };
+const hd = headlineFor({ key: 'products-baby-strollers', name: '유모차', items: [mk('A', 4, 1, [r1]), mk('B', 6, 2, [r1]), mk('C', 6, 3, [])] });
+assert.equal(hd.target.name, 'B'); // most AIs first
+assert.match(hd.plain, /AI 6곳이 모두 추천한 B/);
+assert.equal(headlineFor({ key: 'x', name: 'x', items: [mk('C', 6, 1, [])] }).target, null);
+assert.equal(pickRecord([{ title: 'garlic press' }, { title: 'crib' }], 'products-baby-nursery').title, 'crib');
+
+// built pages: no mock wording in the real-data build; every category page has a GenRank link per item
+const man = JSON.parse(readFileSync(new URL('../data/manifest.json', import.meta.url)));
+if (!man.mock) {
+  for (const c of man.categories) {
+    const html = readFileSync(new URL(`../c/${c.key}/index.html`, import.meta.url), 'utf8');
+    assert.ok(!html.includes('예시 데이터'), `mock wording in ${c.key}`);
+    const items = (html.match(/<li class="item[ "]/g) || []).length;
+    const links = (html.match(/genrank\.com\/ko-kr\/e\//g) || []).length;
+    assert.ok(items > 0 && links >= items, `GenRank link per item in ${c.key}`);
+    assert.ok(html.includes('og:image') && html.includes('<title>'), `meta in ${c.key}`);
+  }
+  assert.ok(!readFileSync(new URL('../index.html', import.meta.url), 'utf8').includes('예시 데이터'));
+}
+console.log('safety + build tests passed');
