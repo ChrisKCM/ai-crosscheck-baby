@@ -21,7 +21,8 @@ jobs:
       - name: Fetch weekly snapshot
         if: github.event_name != 'push'
         env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
-        run: node scripts/fetch-data.mjs
+        run: |
+          if [ -n "$GENRANK_API_KEY" ]; then node scripts/fetch-data.mjs; else echo "No GENRANK_API_KEY secret; keeping committed snapshot"; fi
       - name: Commit snapshot
         if: github.event_name != 'push'
         run: |
