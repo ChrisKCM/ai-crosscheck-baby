@@ -166,3 +166,8 @@ small { font-weight: 500; }
   .cells { max-width: 420px; }
 }
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+div.safe.hot { background: var(--hotbg); } div.safe.hot .safe-badge { background: var(--hot); color: #fff; }
+div.safe.warn { background: var(--warnbg); } div.safe.warn .safe-badge { background: var(--warn); color: #fff; }
+div.safe.info { background: #efe9dc; } div.safe.info .safe-badge { background: var(--ink2); color: #fff; }
+div.safe.ok { background: var(--okbg); } div.safe.ok .safe-badge { background: var(--ok); color: #fff; }
+.items.compact .safe { margin-left: 38px; }
