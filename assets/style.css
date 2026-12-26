@@ -114,7 +114,7 @@ small { font-weight: 500; }
 .safe.warn > summary { background: var(--warnbg); } .safe.warn .safe-badge { background: var(--warn); color: #fff; }
 .safe.info > summary { background: #efe9dc; } .safe.info .safe-badge { background: var(--ink2); color: #fff; }
 .safe.ok > summary { background: var(--okbg); } .safe.ok .safe-badge { background: var(--ok); color: #fff; }
-.safe.none { display: flex; gap: 8px; padding: 7px 10px; background: #efe9dc; } .safe.none .safe-badge { background: var(--mute); color: #fff; }
+.safe.none { display: flex; gap: 8px; padding: 7px 10px; background: #efe9dc; align-items: flex-start; } .safe.none .safe-badge { background: var(--mute); color: #fff; }
 .recs { list-style: none; margin: 6px 0 0; padding: 0 0 0 10px; border-left: 2px solid var(--line); }
 .rec { padding: 6px 0; } .rec + .rec { border-top: 1px dashed var(--line); }
 .rec.other { opacity: .75; }

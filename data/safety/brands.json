@@ -61,6 +61,9 @@
   {"key": "bluerabbit", "name": "블루래빗", "detect": ["블루래빗"], "kr_brand": ["블루래빗"], "en": []},
   {"key": "tinylove", "name": "타이니 러브", "detect": ["타이니 러브", "타이니러브", "tiny love"], "kr_brand": ["타이니러브", "TINYLOVE"], "en": ["Tiny Love"]},
   {"key": "grimms", "name": "그림스", "detect": ["grimm", "그림스"], "kr_brand": ["그림스", "GRIMMS", "GRIMM'S"], "en": ["Grimm's"]},
+  {"key": "minkmui", "name": "밍크뮤", "detect": ["밍크뮤", "minkmui"], "kr_brand": ["밍크뮤", "MINKMUI"], "en": []},
+  {"key": "britax", "name": "브라이텍스", "detect": ["브라이텍스", "britax"], "kr_brand": ["브라이텍스", "BRITAX"], "en": ["Britax"]},
+  {"key": "conys", "name": "코니스", "detect": ["코니스"], "kr_brand": ["코니스"], "en": []},
   {"key": "supsori", "name": "숲소리", "detect": ["숲소리"], "kr_brand": ["숲소리"], "en": []}
  ]
 }

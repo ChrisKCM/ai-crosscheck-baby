@@ -56,7 +56,32 @@ async function get(path, params = {}) {
 
 // Read /runs first: only fetch when a newer week has finished measuring (saves the daily quota).
 const FORCE = process.argv.includes('--force');
+// --only=key1,key2 : fetch just these categories into the existing manifest (lets a short-lived shell
+// split the ~42 calls into batches under the 10-requests-a-minute limit). '--only=models' refreshes /models.
+const ONLY = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 const prevManifest = existsSync(new URL('../data/manifest.json', import.meta.url)) ? JSON.parse(await readFile(new URL('../data/manifest.json', import.meta.url))) : null;
+if (ONLY.length) {
+  const man = JSON.parse(await readFile(new URL('../data/manifest.json', import.meta.url)));
+  await mkdir(new URL('categories/', DATA), { recursive: true });
+  for (const key of ONLY) {
+    if (key === 'models') { man.models = await get('/models'); man.runs = await get('/runs', { weeks: 2 }); continue; }
+    const detail = await get(`/categories/${key}`);
+    const rankings = await get(`/categories/${key}/rankings`, { limit: cfg.top });
+    const matrix = await get(`/categories/${key}/matrix`, { limit: cfg.top });
+    const history = await get(`/categories/${key}/history`, { weeks: cfg.history_weeks, top: cfg.top });
+    const citations = await get(`/categories/${key}/citations`, { limit: cfg.citation_domains, urls: 1 });
+    await writeFile(new URL(`categories/${key}.json`, DATA), JSON.stringify({ key, detail, rankings, matrix, history, citations }));
+    const entry = { key, name: detail.category.name_ko, week_start: rankings.week_start, brands: detail.category.brands };
+    const i = man.categories.findIndex((c) => c.key === key);
+    if (i >= 0) man.categories[i] = entry; else man.categories.push(entry);
+  }
+  man.generated_at = new Date().toISOString();
+  man.week_start = man.categories.map((c) => c.week_start).sort()[0];
+  await writeFile(new URL('manifest.json', DATA), JSON.stringify(man, null, 1));
+  await writeFile(etagFile, JSON.stringify(etags)); await writeFile(cacheFile, JSON.stringify(cache));
+  console.log(`partial: ${ONLY.join(', ')} (${calls} calls)`);
+  process.exit(0);
+}
 const runsNow = await get('/runs', { weeks: 2 });
 const latestDone = (runsNow.runs || []).filter((r) => r.status === 'completed').map((r) => r.week_start).sort().at(-1);
 const haveWeek = prevManifest?.mock ? null : prevManifest?.categories?.[0]?.week_start;

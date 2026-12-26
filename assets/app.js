@@ -103,7 +103,7 @@ async function listPage() {
       <div class="it-sub"><span>${esc(now.catName)}</span><span class="agree${now.agree <= now.of - 2 ? ' low' : ''}">AI ${now.agree}/${now.of}</span></div></div>
       <button class="pick" type="button">＋ 후보</button></div>
       ${moved ? `<p class="moved">${moved}</p>` : ''}
-      <div class="safe ${now.safety.level}" style="display:flex;gap:8px;padding:7px 10px"><span class="safe-badge">${esc(now.safety.badge)}</span><span>${esc(now.safety.plain)}</span></div>
+      <div class="safe ${now.safety.level}" style="display:flex;gap:8px;padding:7px 10px;align-items:flex-start;border-radius:10px"><span class="safe-badge">${esc(now.safety.badge)}</span><span>${esc(now.safety.plain)}</span></div>
       <div class="it-act"><a href="${esc(now.gr)}" rel="noopener">GenRank.com에서 보기 ↗</a><a href="${ROOT}${now.page}">리콜 기록 자세히</a></div>
     </li>`;
   }).join('');

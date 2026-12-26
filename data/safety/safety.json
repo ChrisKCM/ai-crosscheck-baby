@@ -34,90 +34,89 @@
    "license": "미국 연방정부 공개 자료 (API 키 없이 공개 제공)",
    "checked": "2026-12-27",
    "to": "2026-11-05",
-   "calls": 0
+   "calls": 37
   }
  ],
  "entityBrand": {
   "22d6fa0b-b254-4475-a80b-4c1f479682b9": "atopalm",
-  "d63961a1-5bf8-4b7f-bc7b-41ce02f967f8": "illiyoon",
   "8d219372-e29d-46c2-b261-8e892eb26d86": "atopalm",
-  "a5cebc03-1e66-4e3e-9ce4-03ae2cebc96b": "cetaphil",
+  "d63961a1-5bf8-4b7f-bc7b-41ce02f967f8": "illiyoon",
   "ceb37785-36de-472f-8906-b50019128a07": "atopalm",
+  "a5cebc03-1e66-4e3e-9ce4-03ae2cebc96b": "cetaphil",
   "c149e2d8-d531-40a1-86bf-4267df427207": "bepanthen",
-  "c154fdbf-96d4-459c-8634-d5ea9738faf1": "greenfinger",
   "2f4bec69-f93b-4520-8b4e-d9ee793244ec": "atopalm",
   "f0228c7b-4a69-469d-a5c2-a97cc0fcf445": "atopalm",
   "23e800fb-7c7e-40e1-955d-801de15625be": "greenfinger",
+  "c154fdbf-96d4-459c-8634-d5ea9738faf1": "greenfinger",
   "2962e567-9e58-469b-847d-bc785718de9b": "topten",
-  "9e85e141-da6e-4587-88fb-243aabd6361c": "moimoln",
   "450de7b9-f984-4d6b-835c-15fd2165acf1": "agabang",
-  "869f3e5d-9308-47ad-a221-2b87c11fe8fe": "thenorthface",
+  "9e85e141-da6e-4587-88fb-243aabd6361c": "moimoln",
   "f38f88bd-0b60-48d8-a94d-dd9013fdb7f6": "newbalance",
+  "869f3e5d-9308-47ad-a221-2b87c11fe8fe": "thenorthface",
   "8cc78f26-f15c-4887-8f1b-d2976218d150": "organicmom",
   "a99f30c1-6339-4a7d-a017-1de0d263ee63": "bebedepino",
   "19e69672-86ab-49be-8b08-8ef827a00cd5": "spao",
+  "db21ad24-1464-4317-b497-4915ca616d5f": "minkmui",
   "0ef04254-94cf-4876-88bd-d305db2193bf": "ettoi",
-  "89d1e376-d0f6-47c1-aa49-7b2b99a591bc": "mlbkids",
   "d527f37d-9683-450e-ac76-5a9be6f0c70f": "huggies",
   "04ff2508-6c44-45c3-a0b4-de4dc001dca9": "pampers",
   "09562a1c-ef77-4921-9762-e7eda99e86aa": "penelope",
   "9f9367f1-d3f5-42af-911d-564e3884d9e3": "bosomi",
-  "78e69069-4505-4641-acbf-017eb00f5237": "bebesup",
   "1fd6c613-a002-4824-bb28-c5f8c0a043af": "huggies",
-  "63df9263-ea07-4353-94e9-f1391530a39f": "kindo",
+  "78e69069-4505-4641-acbf-017eb00f5237": "bebesup",
   "caec7e78-bafb-4672-8fad-7852c3a6bd65": "mamypoko",
+  "63df9263-ea07-4353-94e9-f1391530a39f": "kindo",
+  "c9b9e970-5ab9-4190-b88d-f04a7276b671": "huggies",
   "866da468-6ef3-47ff-8cbd-415cdab0557e": "pampers",
-  "a0027204-48ee-4f7b-84cd-5a7070403727": "superdaddy",
   "b9d1291f-123e-4f19-84d1-fca214c4c612": "spectra",
   "323fd92a-5e14-4690-9885-16fc2548d5e4": "babybrezza",
   "a111b9e5-f8b8-462b-83c1-3cf1fba1eb96": "spectra",
   "3ff328d9-7bb0-4db7-9f0d-bd9eb7af0d66": "babymove",
-  "0a6a53c8-56fb-4b68-9d33-51e12a4aec70": "fuggy",
-  "86b3e8fe-0121-4c35-8307-44b15a051108": "upang",
   "2bc8dfc7-f089-4c7f-9f36-bad7e1552466": "locknlock",
-  "51423c76-d356-4fa2-b517-31c094c8dc52": "philipsavent",
+  "86b3e8fe-0121-4c35-8307-44b15a051108": "upang",
   "024b7e44-c5d4-4d55-932e-f869c3bc522d": "drbrowns",
-  "4182d0c2-904e-439c-91de-a5a593317d5b": "hegen",
+  "51423c76-d356-4fa2-b517-31c094c8dc52": "philipsavent",
+  "c424cdee-d0f5-46e1-a79a-85ccfa2cfa94": "spectra",
+  "0a6a53c8-56fb-4b68-9d33-51e12a4aec70": "fuggy",
   "18a3d830-8716-4612-b114-16d62d6157af": "donodono",
   "4b1bdee5-3723-47f2-b93e-fe05cffec36e": "ggumbi",
   "19183c7d-6ad6-4429-8d5f-ffd227b496bb": "ikea",
   "08a1ec1a-a797-43c6-89ce-4e1bbfa9a348": "rian",
-  "cab8e54f-4db3-4275-91b9-1d96f19cac74": "hanssem",
   "c75595fe-c107-49fb-aff7-819a52998f02": "ikea",
+  "cab8e54f-4db3-4275-91b9-1d96f19cac74": "hanssem",
   "b7c9cfb4-33bd-4340-97b4-c1dc7a732ef7": "bebienda",
+  "e09c9eec-042c-4942-bebc-95b88626d709": "hanssem",
   "714c768d-204b-4c3e-b4e1-4a909c552448": "sidiz",
-  "0fdb8f76-ee3a-4d15-aeb5-88f4616942ee": "ikea",
   "8323deb7-70db-4f64-ad63-235845bcce5f": "sidiz",
   "17f70e88-a502-4d9b-b001-fc614296836b": "agard",
   "8d85fba0-f767-4ecf-9a8c-2849c150c23c": "tplink",
   "4a955159-0497-49aa-aca0-9b427c281e16": "tplink",
   "b29f126a-8ade-4c5f-956b-f5051d4a1775": "nanit",
   "aa626866-724d-4b40-b9ba-43bb88d05794": "eufy",
-  "47fc0327-14c0-428e-9d35-11b76b4a3463": "tplink",
   "cbb6a9e6-60fe-4a91-afde-7d4f8b239265": "infantoptics",
-  "138105c3-6803-48be-83c7-482f89f045c2": "rubo",
-  "30113e5d-c41e-4b6e-af85-f1d6a076cd75": "iglu",
-  "06bd6103-0cda-4984-8360-202dcdda9a70": "tplink",
+  "47fc0327-14c0-428e-9d35-11b76b4a3463": "tplink",
+  "c4d64024-b359-49c0-a508-ad11e8040b87": "cybex",
+  "63219696-52d8-47ca-a6ae-1595e3cdfe1a": "britax",
+  "ce67b1ed-3518-450f-9238-60df255470a7": "tplink",
   "3fbe1f0e-6b4f-442a-9206-7561e2c8c400": "joie",
-  "15407aba-3e1d-4f1b-a623-b28b66c0e558": "bugaboo",
   "44769886-81f8-4288-b3c2-2d1f9c4dee90": "bugaboo",
   "b868b245-cb53-44f0-a86e-2a02fc9a7232": "rian",
-  "ee2bc5a6-d5c9-4a70-81eb-cef4ac70e4a1": "inglesina",
-  "c4d64024-b359-49c0-a508-ad11e8040b87": "cybex",
   "b64d2a3b-0063-415c-b8ef-2d7435f3c173": "rian",
+  "ee2bc5a6-d5c9-4a70-81eb-cef4ac70e4a1": "inglesina",
+  "15407aba-3e1d-4f1b-a623-b28b66c0e558": "bugaboo",
+  "ba1e0aca-bee4-4be1-ae0c-863ae7472a6c": "joyro",
   "48d2fc96-78b0-4edc-abbc-a15ec2431275": "bugaboo",
   "15833819-8554-4f64-ae22-ad746e7d9ff0": "joolz",
-  "ba1e0aca-bee4-4be1-ae0c-863ae7472a6c": "joyro",
   "5999146a-4789-4812-9506-2115e754c122": "lego",
   "56af00fd-b15e-41ea-b6af-62e4c8bc790e": "smartbear",
   "4dada018-b6f5-4fe8-8637-e4171bb13be5": "fisherprice",
-  "c97ed280-3484-418f-8fd4-e6858fed011d": "plantoys",
-  "e210ccd0-a8e7-49f2-944c-76f049e2c973": "hape",
   "394d3d40-7b45-4c5d-996c-285a83fc9993": "lego",
+  "e210ccd0-a8e7-49f2-944c-76f049e2c973": "hape",
+  "c97ed280-3484-418f-8fd4-e6858fed011d": "plantoys",
+  "86937e9a-fc8e-47a0-a0c8-eaa688f8d21b": "grimms",
   "c8e999b4-7436-4aba-8cf9-d917b86ba0fa": "bluerabbit",
   "4ab92839-0c11-4866-bff4-025c6cadee19": "tinylove",
-  "86937e9a-fc8e-47a0-a0c8-eaa688f8d21b": "grimms",
-  "c8b0a789-1858-4b58-8ac2-494241a74b3a": "supsori"
+  "385c3d64-b680-44b7-9d3e-eb586c166663": "conys"
  },
  "brands": {
   "atopalm": {
@@ -729,92 +728,6 @@
     }
    ]
   },
-  "mlbkids": {
-   "name": "MLB키즈",
-   "searched": {
-    "kr": [
-     "MLB",
-     "MLB키즈",
-     "MLBKIDS"
-    ],
-    "en": []
-   },
-   "summary": {
-    "total": 2,
-    "child": 2,
-    "recentChild": 2,
-    "company": 0,
-    "bySource": {
-     "kats_kr": 2
-    },
-    "latest": {
-     "source": "kats_kr",
-     "via": "brand",
-     "date": "2020-06-25",
-     "product": "아동용섬유제품",
-     "model": "72CPHP011",
-     "brand": "MLB",
-     "firm": "엘림인터내셔널",
-     "kind": "리콜명령",
-     "hazard": [
-      "유해물질"
-     ],
-     "cat": "어린이>아동용섬유제품",
-     "url": "https://www.data.go.kr/data/15040696/fileData.do",
-     "child": true
-    },
-    "latestChild": {
-     "source": "kats_kr",
-     "via": "brand",
-     "date": "2020-06-25",
-     "product": "아동용섬유제품",
-     "model": "72CPHP011",
-     "brand": "MLB",
-     "firm": "엘림인터내셔널",
-     "kind": "리콜명령",
-     "hazard": [
-      "유해물질"
-     ],
-     "cat": "어린이>아동용섬유제품",
-     "url": "https://www.data.go.kr/data/15040696/fileData.do",
-     "child": true
-    }
-   },
-   "records": [
-    {
-     "source": "kats_kr",
-     "via": "brand",
-     "date": "2020-06-25",
-     "product": "아동용섬유제품",
-     "model": "72CPHP011",
-     "brand": "MLB",
-     "firm": "엘림인터내셔널",
-     "kind": "리콜명령",
-     "hazard": [
-      "유해물질"
-     ],
-     "cat": "어린이>아동용섬유제품",
-     "url": "https://www.data.go.kr/data/15040696/fileData.do",
-     "child": true
-    },
-    {
-     "source": "kats_kr",
-     "via": "brand",
-     "date": "2019-12-11",
-     "product": "외의류(아동용섬유제품)",
-     "model": "71DJ54961",
-     "brand": "MLB키즈",
-     "firm": "㈜신아인터네셔날",
-     "kind": "리콜명령",
-     "hazard": [
-      "유해물질"
-     ],
-     "cat": "아동용섬유제품>외의류>다운의류",
-     "url": "https://www.data.go.kr/data/15040696/fileData.do",
-     "child": true
-    }
-   ]
-  },
   "huggies": {
    "name": "하기스",
    "searched": {
@@ -992,25 +905,6 @@
     "en": [
      "MamyPoko"
     ]
-   },
-   "summary": {
-    "total": 0,
-    "child": 0,
-    "recentChild": 0,
-    "company": 0,
-    "bySource": {},
-    "latest": null,
-    "latestChild": null
-   },
-   "records": []
-  },
-  "superdaddy": {
-   "name": "슈퍼대디",
-   "searched": {
-    "kr": [
-     "슈퍼대디"
-    ],
-    "en": []
    },
    "summary": {
     "total": 0,
@@ -1387,28 +1281,6 @@
      "child": true
     }
    ]
-  },
-  "hegen": {
-   "name": "헤겐",
-   "searched": {
-    "kr": [
-     "헤겐",
-     "HEGEN"
-    ],
-    "en": [
-     "Hegen"
-    ]
-   },
-   "summary": {
-    "total": 0,
-    "child": 0,
-    "recentChild": 0,
-    "company": 0,
-    "bySource": {},
-    "latest": null,
-    "latestChild": null
-   },
-   "records": []
   },
   "donodono": {
    "name": "도노도노",
@@ -2745,45 +2617,6 @@
    },
    "records": []
   },
-  "rubo": {
-   "name": "루보",
-   "searched": {
-    "kr": [
-     "루보"
-    ],
-    "en": []
-   },
-   "summary": {
-    "total": 0,
-    "child": 0,
-    "recentChild": 0,
-    "company": 0,
-    "bySource": {},
-    "latest": null,
-    "latestChild": null
-   },
-   "records": []
-  },
-  "iglu": {
-   "name": "이글루",
-   "searched": {
-    "kr": [
-     "이글루",
-     "IGLU"
-    ],
-    "en": []
-   },
-   "summary": {
-    "total": 0,
-    "child": 0,
-    "recentChild": 0,
-    "company": 0,
-    "bySource": {},
-    "latest": null,
-    "latestChild": null
-   },
-   "records": []
-  },
   "joyro": {
    "name": "조이로",
    "searched": {
@@ -3380,7 +3213,7 @@
      "units": "About 253,000 (In addition, about 4,500 were sold in Canada)",
      "id": "25215",
      "url": "https://www.cpsc.gov/Recalls/2025/Fisher-Price-Recalls-Brunch-Go-Stroller-Toys-Due-to-Choking-Hazard",
-     "kind": "유모차",
+     "kind": "장난감",
      "child": true
     },
     "latestChild": {
@@ -3395,7 +3228,7 @@
      "units": "About 253,000 (In addition, about 4,500 were sold in Canada)",
      "id": "25215",
      "url": "https://www.cpsc.gov/Recalls/2025/Fisher-Price-Recalls-Brunch-Go-Stroller-Toys-Due-to-Choking-Hazard",
-     "kind": "유모차",
+     "kind": "장난감",
      "child": true
     }
    },
@@ -3412,7 +3245,7 @@
      "units": "About 253,000 (In addition, about 4,500 were sold in Canada)",
      "id": "25215",
      "url": "https://www.cpsc.gov/Recalls/2025/Fisher-Price-Recalls-Brunch-Go-Stroller-Toys-Due-to-Choking-Hazard",
-     "kind": "유모차",
+     "kind": "장난감",
      "child": true
     },
     {
@@ -3645,7 +3478,7 @@
      "units": "About 2.8 million in the US and about 125,000 in Canada",
      "id": "10362",
      "url": "https://www.cpsc.gov/Recalls/2010/Fisher-Price-Recalls-Infant-Toys-with-Inflatable-Balls-Due-to-Choking-Hazard",
-     "kind": "아기 체육관",
+     "kind": "장난감",
      "child": true
     },
     {
@@ -3813,7 +3646,7 @@
      "units": "233,000",
      "id": "03146",
      "url": "https://www.cpsc.gov/Recalls/2003/CPSC-Fisher-Price-Announce-Recall-of-Crib-Mobile-Toys",
-     "kind": "아기침대",
+     "kind": "장난감",
      "child": true
     },
     {
@@ -3884,7 +3717,7 @@
      "units": "About 2.5 million Lift & Lock Swings, and about 246,000 Get Up & Go Walkers",
      "id": "00168",
      "url": "https://www.cpsc.gov/Recalls/2000/CPSC-Fisher-Price-Announce-Recall-of-Swings-and-Toys",
-     "kind": "스윙·바운서",
+     "kind": "장난감",
      "child": true
     },
     {
@@ -3931,7 +3764,7 @@
      "units": "",
      "id": "98074",
      "url": "https://www.cpsc.gov/Recalls/1998/CPSC-Fisher-Price-Announce-Recall-of-Infant-Toys",
-     "kind": "아기침대",
+     "kind": "장난감",
      "child": true
     },
     {
@@ -4032,7 +3865,7 @@
      "units": "",
      "id": "84058",
      "url": "https://www.cpsc.gov/Recalls/1984/CPSC-And-Fisher-Price-Issue-Crib-Toy-Safety-Alert",
-     "kind": "아기침대",
+     "kind": "장난감",
      "child": true
     },
     {
@@ -4446,11 +4279,209 @@
    },
    "records": []
   },
-  "supsori": {
-   "name": "숲소리",
+  "minkmui": {
+   "name": "밍크뮤",
    "searched": {
     "kr": [
-     "숲소리"
+     "밍크뮤",
+     "MINKMUI"
+    ],
+    "en": []
+   },
+   "summary": {
+    "total": 0,
+    "child": 0,
+    "recentChild": 0,
+    "company": 0,
+    "bySource": {},
+    "latest": null,
+    "latestChild": null
+   },
+   "records": []
+  },
+  "britax": {
+   "name": "브라이텍스",
+   "searched": {
+    "kr": [
+     "브라이텍스",
+     "BRITAX"
+    ],
+    "en": [
+     "Britax"
+    ]
+   },
+   "summary": {
+    "total": 8,
+    "child": 8,
+    "recentChild": 2,
+    "company": 0,
+    "bySource": {
+     "cpsc": 8
+    },
+    "latest": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2019-07-25",
+     "product": "Modified thru-bolt axles for use with BOB Jogging Strollers distributed through the BOB Information Campaign from Januar",
+     "title": "Britax Recalls Modified Thru-Bolt Axles for Use with BOB Jogging Strollers Distributed Through the BOB Information Campaign Due to Fall and Injury Hazards (Recall Alert)",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 200",
+     "id": "19763",
+     "url": "https://www.cpsc.gov/Recalls/2019/Britax-Recalls-Modified-Thru-Bolt-Axles-for-Use-with-BOB-Jogging-Strollers-Distributed-Through-the-BOB-Information-Campaign-Due-to-Fall-and-Injury-Hazards-Recall-Alert",
+     "kind": "유모차",
+     "child": true
+    },
+    "latestChild": {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2019-07-25",
+     "product": "Modified thru-bolt axles for use with BOB Jogging Strollers distributed through the BOB Information Campaign from Januar",
+     "title": "Britax Recalls Modified Thru-Bolt Axles for Use with BOB Jogging Strollers Distributed Through the BOB Information Campaign Due to Fall and Injury Hazards (Recall Alert)",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 200",
+     "id": "19763",
+     "url": "https://www.cpsc.gov/Recalls/2019/Britax-Recalls-Modified-Thru-Bolt-Axles-for-Use-with-BOB-Jogging-Strollers-Distributed-Through-the-BOB-Information-Campaign-Due-to-Fall-and-Injury-Hazards-Recall-Alert",
+     "kind": "유모차",
+     "child": true
+    }
+   },
+   "records": [
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2019-07-25",
+     "product": "Modified thru-bolt axles for use with BOB Jogging Strollers distributed through the BOB Information Campaign from Januar",
+     "title": "Britax Recalls Modified Thru-Bolt Axles for Use with BOB Jogging Strollers Distributed Through the BOB Information Campaign Due to Fall and Injury Hazards (Recall Alert)",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 200",
+     "id": "19763",
+     "url": "https://www.cpsc.gov/Recalls/2019/Britax-Recalls-Modified-Thru-Bolt-Axles-for-Use-with-BOB-Jogging-Strollers-Distributed-Through-the-BOB-Information-Campaign-Due-to-Fall-and-Injury-Hazards-Recall-Alert",
+     "kind": "유모차",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2017-02-16",
+     "product": "Britax B-Agile and BOB Motion Strollers with Click & Go receivers",
+     "title": "Britax Recalls Strollers Due to Fall Hazard",
+     "hazard": [
+      "낙상"
+     ],
+     "units": "About 676,000 (in addition, about 36,400 were sold in Canada and about 4,600 were sold in Mexico)",
+     "id": "17088",
+     "url": "https://www.cpsc.gov/Recalls/2017/Britax-Recalls-Strollers",
+     "kind": "유모차",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2016-01-21",
+     "product": "Britax B-Ready strollers",
+     "title": "Britax Recalls Strollers and Replacement Top Seats Due to Choking Hazard",
+     "hazard": [
+      "질식"
+     ],
+     "units": "About 49,000 in the U.S. (in addition, 11,000 were sold in Canada)",
+     "id": "16080",
+     "url": "https://www.cpsc.gov/Recalls/2016/Britax-Recalls-Strollers-and-Replacement-Top-Seats",
+     "kind": "유모차",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2016-01-21",
+     "product": "Britax B-Safe 35 and B-Safe 35 Elite infant car seats and travel systems",
+     "title": "CPSC, NHTSA and Britax Announce Recall of Infant Car Seats Due to Fall Hazard",
+     "hazard": [
+      "낙상",
+      "부상"
+     ],
+     "units": "About 71,000 units (in addition 3,900 units were sold in Canada and 990 units in Mexico)",
+     "id": "16081",
+     "url": "https://www.cpsc.gov/Recalls/2016/CPSC-NHTSA-and-Britax-Announce-Recall-of-Infant-Car-Seats",
+     "kind": "카시트",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2014-01-30",
+     "product": "B-Agile, B-Agile Double and BOB Motion strollers",
+     "title": "Strollers Recalled by Britax Due to Partial Fingertip Amputation Hazard",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 216,000 in the United States and 8,800 in Canada",
+     "id": "14098",
+     "url": "https://www.cpsc.gov/Recalls/2014/Strollers-Recalled-by-Britax",
+     "kind": "유모차",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2011-06-23",
+     "product": "B-Nimble Strollers",
+     "title": "Britax Recalls B-Nimble Strollers Due to Risk of Brake Failure",
+     "hazard": [
+      "부상"
+     ],
+     "units": "About 20,000 in the United States and 800 in Canada",
+     "id": "11256",
+     "url": "https://www.cpsc.gov/Recalls/2011/Britax-Recalls-B-Nimble-Strollers-Due-to-Risk-of-Brake-Failure",
+     "kind": "유모차",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-11-04",
+     "product": "Chaperone Infant car seats",
+     "title": "Infant Car Seats Recalled by Britax Due to Laceration and Choking Hazards",
+     "hazard": [
+      "질식",
+      "베임"
+     ],
+     "units": "About 23,000",
+     "id": "11031",
+     "url": "https://www.cpsc.gov/Recalls/2010/Infant-Car-Seats-Recalled-by-Britax-Due-to-Laceration-and-Choking-Hazards",
+     "kind": "카시트",
+     "child": true
+    },
+    {
+     "source": "cpsc",
+     "via": "brand",
+     "date": "2010-02-10",
+     "product": "Britax \"Blink\" Umbrella Strollers",
+     "title": "Britax Recalls Strollers Due to Risk of Fingertip Amputations and Lacerations",
+     "hazard": [
+      "베임"
+     ],
+     "units": "About 14,000 in the United States and 900 in Canada",
+     "id": "10137",
+     "url": "https://www.cpsc.gov/Recalls/2010/Britax-Recalls-Strollers-Due-to-Risk-of-Fingertip-Amputations-and-Lacerations",
+     "kind": "유모차",
+     "child": true
+    }
+   ]
+  },
+  "conys": {
+   "name": "코니스",
+   "searched": {
+    "kr": [
+     "코니스"
     ],
     "en": []
    },
