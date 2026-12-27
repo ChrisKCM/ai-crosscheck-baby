@@ -1,0 +1,19 @@
+{
+ "about": "One entry per refresh. genrank_week changes only when GenRank.com finished a newer weekly run (checked with GET /runs). cpsc_checked is the day the CPSC Recalls API was queried.",
+ "entries": [
+  {
+   "at": "2026-12-27 14:30 KST",
+   "by": "hark-manual",
+   "genrank_week": "2026-12-27",
+   "genrank_edition": "2026-53",
+   "genrank_new_week": true,
+   "genrank_fetched_at": "2026-12-26T16:38:21.046Z",
+   "cpsc_checked": "2026-12-27",
+   "recall_records_matched": 167
+  }
+ ],
+ "schedule": {
+  "genrank": "Mondays 06:00 KST: scripts/refresh.sh --push (scheduled job outside GitHub; holds the API key)",
+  "recalls": "Mondays 07:00 KST: GitHub Actions schedule in .github/workflows/pages.yml (CPSC recalls + rebuild, no key needed)"
+ }
+}

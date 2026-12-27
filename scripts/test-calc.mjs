@@ -107,3 +107,58 @@ if (!man.mock) {
   assert.ok(!readFileSync(new URL('../index.html', import.meta.url), 'utf8').includes('예시 데이터'));
 }
 console.log('safety + build tests passed');
+
+// ---- v3: GenRank.com link at every data block, edition labels, refresh log, SEO meta ----
+import { editionLabel, nextMonday } from './weeks.mjs';
+assert.equal(editionLabel('2026-10-25'), '2026-44');
+assert.equal(editionLabel('2026-12-20'), '2026-52');   // seen on genrank.com: /ko-kr/w/2026-52/c/...
+assert.equal(editionLabel('2026-12-27'), '2026-53');
+assert.equal(editionLabel('2027-01-03'), '2027-01');
+assert.equal(nextMonday('2026-12-27 14:30 KST'), '2026-12-28');
+assert.equal(nextMonday('2026-12-28 06:05 KST'), '2027-01-04');
+
+const pagesToCheck = ['index.html', ...man.categories.map((c) => `c/${c.key}/index.html`), ...readdirSync(new URL('../b/', import.meta.url)).map((d) => `b/${d}/index.html`)];
+const titles = new Set(), descs = new Set();
+let blocks = 0;
+for (const f of pagesToCheck) {
+  const html = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  // every element marked data-block (a place that shows data) must link to a GenRank.com page before its <!--/db--> end mark
+  const starts = [...html.matchAll(/data-block="([^"]+)"/g)];
+  assert.ok(starts.length > 0, `no data blocks in ${f}`);
+  for (const m of starts) {
+    const end = html.indexOf('<!--/db-->', m.index);
+    assert.ok(end > m.index, `data block ${m[1]} in ${f} has no end mark`);
+    const seg = html.slice(m.index, end);
+    assert.match(seg, /href="https:\/\/www\.genrank\.com\/ko-kr\/(c|w|e|q|sources)[^"]*"/, `data block ${m[1]} in ${f} has no GenRank.com link`);
+    blocks++;
+  }
+  const title = html.match(/<title>([^<]+)<\/title>/)[1];
+  const desc = html.match(/<meta name="description" content="([^"]+)"/)[1];
+  assert.ok(!titles.has(title), `duplicate title ${title}`); titles.add(title);
+  assert.ok(!descs.has(desc), `duplicate description in ${f}`); descs.add(desc);
+  assert.match(html, /<link rel="canonical" href="https:\/\/chriskcm\.github\.io\/ai-crosscheck-baby\/[^"]*">/, `canonical in ${f}`);
+  assert.match(html, /<meta property="og:image" content="https:\/\/chriskcm\.github\.io\/ai-crosscheck-baby\/og\/[^"]+\.png">/, `og:image in ${f}`);
+  assert.match(html, /application\/ld\+json/, `JSON-LD in ${f}`);
+  assert.ok(!html.includes('예시 데이터'), `mock wording in ${f}`);
+}
+const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+assert.match(home, /"@type":"Dataset"/);
+assert.match(home, /id="finder"/);                       // the first screen is the "지금 사려는 것" search
+assert.match(home, /마지막 갱신/); assert.match(home, /다음 갱신/);
+for (const c of man.categories) {
+  assert.ok(home.includes(`https://www.genrank.com/ko-kr/c/${c.key}"`), `home links GenRank category ${c.key}`);
+  assert.ok(home.includes(`https://www.genrank.com/ko-kr/w/${editionLabel(c.week_start)}/c/${c.key}"`), `home links GenRank week edition ${c.key}`);
+  const html = readFileSync(new URL(`../c/${c.key}/index.html`, import.meta.url), 'utf8');
+  assert.ok((html.match(/genrank\.com\/ko-kr\/q\//g) || []).length >= 3, `question links in ${c.key}`);
+  // every result ends with the four next steps, as plain links
+  const items = (html.match(/<li class="item[ "]/g) || []).length;
+  for (const cls of ['act-gr', 'act-rec', 'act-pick', 'act-share']) assert.equal((html.match(new RegExp(`class="act ${cls}`, 'g')) || []).length, items, `${cls} per item in ${c.key}`);
+}
+// the client-side slip (home search results) carries the same GenRank.com link and actions
+const appjs = readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
+for (const s of ['act-gr', 'act-rec', 'act-pick', 'act-share', 'it.grWeek', 'it.gr']) assert.ok(appjs.includes(s), `app.js slip has ${s}`);
+const sitemap = readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
+assert.equal((sitemap.match(/<loc>/g) || []).length, pagesToCheck.length);
+const log = JSON.parse(readFileSync(new URL('../data/refresh-log.json', import.meta.url)));
+assert.ok(log.entries.length > 0 && log.entries.at(-1).genrank_week === man.categories[0].week_start, 'refresh log matches snapshot');
+console.log(`v3 tests passed: ${blocks} data blocks across ${pagesToCheck.length} pages each link to GenRank.com`);

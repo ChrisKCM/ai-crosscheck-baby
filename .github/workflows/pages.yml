@@ -1,7 +1,7 @@
-name: Test, build and deploy (weekly data refresh)
+name: Test, build and deploy (weekly recall refresh)
 on:
   schedule:
-    - cron: '0 21 * * 0'   # Monday 06:00 KST, after GenRank.com's Sunday measurement run
+    - cron: '0 22 * * 0'   # Monday 07:00 KST — one hour after the Monday 06:00 KST GenRank.com refresh (scripts/refresh.sh --push)
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,23 +17,25 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      # Weekly refresh in Actions runs only if the repo has a GENRANK_API_KEY secret.
-      # Without it, the weekly refresh is done by a scheduled job outside GitHub (scripts/refresh.sh --push),
-      # whose push triggers this workflow. Either way /runs is checked first and nothing is fetched
-      # unless a newer week has finished.
-      - name: Weekly refresh (scheduled runs)
+      # Weekly refresh that needs no secret: query the CPSC Recalls API again, re-join it with the committed
+      # GenRank.com snapshot, rebuild every page, log it in data/refresh-log.json and commit.
+      # The GenRank.com pull itself needs the API key, so it runs as scripts/refresh.sh --push from a scheduled job
+      # outside GitHub every Monday 06:00 KST (its commits are the 'data: weekly refresh' ones). If the repo ever
+      # gets a GENRANK_API_KEY secret, this job also pulls GenRank.com (it checks GET /runs first).
+      - name: Weekly refresh (schedule / manual run)
         if: github.event_name != 'push'
         env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
         run: |
-          if [ -n "$GENRANK_API_KEY" ]; then
-            node scripts/fetch-data.mjs && node scripts/fetch-safety.mjs && node scripts/build.mjs
-            git config user.name "data-bot"; git config user.email "data-bot@users.noreply.github.com"
-            git add data c b index.html list sitemap.xml robots.txt && git commit -m "data: weekly GenRank.com snapshot" || echo "no change"
-            git push || true
-          else
-            echo "No GENRANK_API_KEY secret: the weekly refresh runs from scripts/refresh.sh (scheduled job) instead."
-          fi
-      - run: node scripts/build.mjs   # prerender from the committed snapshot (same output as committed)
+          if [ -n "$GENRANK_API_KEY" ]; then node scripts/fetch-data.mjs || echo "GenRank.com fetch failed; keeping the committed snapshot"; fi
+          node scripts/fetch-safety.mjs || echo "CPSC query failed; keeping the committed recall join"
+          node scripts/log-refresh.mjs --by=github-actions
+          node scripts/build.mjs
+          node scripts/test-calc.mjs
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data c b index.html list sitemap.xml robots.txt
+          git commit -m "data: weekly recall refresh $(date -u -d '+9 hours' +%F) (CPSC re-checked, GenRank.com week $(node -p "require('./data/manifest.json').categories[0].week_start"))" || echo "no change"
+          git pull --rebase origin main && git push origin HEAD:main || echo "push failed; the deploy below still uses this run's rebuilt pages"
+      - run: node scripts/build.mjs   # prerender from the (possibly just refreshed) snapshot; same output as committed
       - run: node scripts/test-calc.mjs
       - uses: actions/upload-pages-artifact@v3
         with: { path: . }

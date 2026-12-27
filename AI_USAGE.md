@@ -8,6 +8,7 @@
 | 브랜드 사전 `data/safety/brands.json`(이름 맞추기 규칙) | Hark 초안 | 오탐(예: 운동기구 회사 Cybex) 확인 |
 | `assets/*`, 정적 페이지 문구 | Hark (AI 코딩·초안) | 휴대폰 화면 확인, 수정·확정 |
 | 테스트 `scripts/test-calc.mjs` | Hark (AI 코딩) | 실행 확인 |
+| v3(2026-12-27): 첫 화면 "지금 사려는 것" 검색·점검 결과 카드, 다음 행동 4개, 데이터 블록별 GenRank.com 링크, 갱신 기록(`data/refresh-log.json`)·Actions 주간 리콜 갱신, "구매 전 안전 점검표" 디자인, 인용 출처 분석 | Hark (AI 코딩·디자인 초안) | 김철민: 1차 심사평을 기준으로 고칠 점 지정, 390px·데스크톱 화면 확인 |
 
 - 외부 JS 라이브러리 없음. 글꼴: Noto Sans KR(OFL) 서브셋, 공유 그림은 Pretendard(OFL).
 - 데이터: GenRank.com API v2("출처: GenRank.com" 표기), 국가기술표준원 리콜 공개 파일(공공데이터포털), 미국 CPSC Recalls API.

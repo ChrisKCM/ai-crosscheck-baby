@@ -1,7 +1,7 @@
 // Fetches a small weekly snapshot from the GenRank.com API into data/.
 // Run on a server or in GitHub Actions only: the key never reaches the browser.
 //   GENRANK_API_KEY=grk_... node scripts/fetch-data.mjs
-// Budget: about 5 calls per category + 2 (models, runs) => ~42 calls for 8 categories,
+// Budget: about 6 calls per category + 2 (models, runs) => ~50 calls for 8 categories,
 // well under 100/day and 1,000/month. Uses If-None-Match so unchanged answers come back as 304.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -59,6 +59,20 @@ const FORCE = process.argv.includes('--force');
 // --only=key1,key2 : fetch just these categories into the existing manifest (lets a short-lived shell
 // split the ~42 calls into batches under the 10-requests-a-minute limit). '--only=models' refreshes /models.
 const ONLY = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
+// --questions : add only the question list of every category in the snapshot (8 calls). The full weekly
+// fetch below includes it too. Question pages on GenRank.com are /ko-kr/q/{slug}.
+if (process.argv.includes('--questions')) {
+  const man = JSON.parse(await readFile(new URL('../data/manifest.json', import.meta.url)));
+  for (const c of man.categories) {
+    const f = new URL(`categories/${c.key}.json`, DATA);
+    const bundle = JSON.parse(await readFile(f));
+    bundle.questions = await get(`/categories/${c.key}/questions`, { limit: 50 });
+    await writeFile(f, JSON.stringify(bundle));
+  }
+  await writeFile(etagFile, JSON.stringify(etags)); await writeFile(cacheFile, JSON.stringify(cache));
+  console.log(`questions: ${man.categories.length} categories (${calls} calls)`);
+  process.exit(0);
+}
 const prevManifest = existsSync(new URL('../data/manifest.json', import.meta.url)) ? JSON.parse(await readFile(new URL('../data/manifest.json', import.meta.url))) : null;
 if (ONLY.length) {
   const man = JSON.parse(await readFile(new URL('../data/manifest.json', import.meta.url)));
@@ -70,7 +84,8 @@ if (ONLY.length) {
     const matrix = await get(`/categories/${key}/matrix`, { limit: cfg.top });
     const history = await get(`/categories/${key}/history`, { weeks: cfg.history_weeks, top: cfg.top });
     const citations = await get(`/categories/${key}/citations`, { limit: cfg.citation_domains, urls: 1 });
-    await writeFile(new URL(`categories/${key}.json`, DATA), JSON.stringify({ key, detail, rankings, matrix, history, citations }));
+    const questions = await get(`/categories/${key}/questions`, { limit: 50 });
+    await writeFile(new URL(`categories/${key}.json`, DATA), JSON.stringify({ key, detail, rankings, matrix, history, citations, questions }));
     const entry = { key, name: detail.category.name_ko, week_start: rankings.week_start, brands: detail.category.brands };
     const i = man.categories.findIndex((c) => c.key === key);
     if (i >= 0) man.categories[i] = entry; else man.categories.push(entry);
@@ -112,7 +127,8 @@ for (const key of keys) {
   const matrix = await get(`/categories/${key}/matrix`, { limit: cfg.top });
   const history = await get(`/categories/${key}/history`, { weeks: cfg.history_weeks, top: cfg.top });
   const citations = await get(`/categories/${key}/citations`, { limit: cfg.citation_domains, urls: 1 });
-  const bundle = { key, detail, rankings, matrix, history, citations };
+  const questions = await get(`/categories/${key}/questions`, { limit: 50 });
+  const bundle = { key, detail, rankings, matrix, history, citations, questions };
   await writeFile(new URL(`categories/${key}.json`, DATA), JSON.stringify(bundle));
   manifest.categories.push({
     key, name: detail.category.name_ko, week_start: rankings.week_start, brands: detail.category.brands,
