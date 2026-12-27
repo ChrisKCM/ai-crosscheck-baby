@@ -10,10 +10,21 @@
    "genrank_fetched_at": "2026-12-26T16:38:21.046Z",
    "cpsc_checked": "2026-12-27",
    "recall_records_matched": 167
+  },
+  {
+   "at": "2026-12-27 22:25 KST",
+   "by": "hark-manual",
+   "genrank_week": "2026-12-27",
+   "genrank_edition": "2026-53",
+   "genrank_new_week": false,
+   "genrank_fetched_at": "2026-12-27T13:24:12.680Z",
+   "genrank_api_calls": 8,
+   "cpsc_checked": "2026-12-27",
+   "recall_records_matched": 167
   }
  ],
  "schedule": {
-  "genrank": "Mondays 06:00 KST: scripts/refresh.sh --push (scheduled job outside GitHub; holds the API key)",
+  "genrank": "Mondays 06:00 KST: scripts/refresh.sh --push (scheduled job outside GitHub; holds the API key). Also the \"GenRank.com API fetch\" step of .github/workflows/pages.yml whenever the repo secret GENRANK_API_KEY is set. Requests: src/genrank-api.mjs; raw answers: data/raw/",
   "recalls": "Mondays 07:00 KST: GitHub Actions schedule in .github/workflows/pages.yml (CPSC recalls + rebuild, no key needed)"
  }
 }

@@ -1,0 +1,121 @@
+{
+ "source": "GenRank.com API v2",
+ "request": {
+  "method": "GET",
+  "url": "https://www.genrank.com/api/v2/categories/products-baby-safety/rankings?language=ko&limit=10",
+  "headers": {
+   "Authorization": "Bearer ${GENRANK_API_KEY}"
+  }
+ },
+ "status": 200,
+ "etag": "W/\"8lLrFloZEdAs8j7EQqcp7pTM\"",
+ "quota_remaining_today": null,
+ "fetched_at": "2026-12-27 01:38:00 KST",
+ "response": {
+  "meta": {
+   "api_version": "v2",
+   "language": "ko",
+   "scope": "national",
+   "region_id": null,
+   "methodology_version": "7.3",
+   "week_start": "2026-12-27",
+   "measured_at": null,
+   "generated_at": "2026-12-26T16:33:57.795Z"
+  },
+  "category": {
+   "key": "products-baby-safety",
+   "name_ko": "베이비 모니터 및 안전용품",
+   "name_en": "Baby Monitors & Safety",
+   "name_ja": "ベビーモニター・安全グッズ",
+   "level": 3,
+   "geo_mode": null
+  },
+  "week_start": "2026-12-27",
+  "previous_week": "2026-12-20",
+  "methodology_version": "7.3",
+  "total": 327,
+  "offset": 0,
+  "rankings": [
+   {
+    "id": "17f70e88-a502-4d9b-b001-fc614296836b",
+    "slug": "아가드",
+    "name": "아가드",
+    "rank": 1,
+    "score": 136.4562,
+    "previous_rank": 1
+   },
+   {
+    "id": "8d85fba0-f767-4ecf-9a8c-2849c150c23c",
+    "slug": "tp-link-tapo-c210",
+    "name": "TP-Link Tapo C210",
+    "rank": 2,
+    "score": 90.3248,
+    "previous_rank": 2
+   },
+   {
+    "id": "4a955159-0497-49aa-aca0-9b427c281e16",
+    "slug": "tp-link-tapo-c225",
+    "name": "TP-Link Tapo C225",
+    "rank": 3,
+    "score": 75.8837,
+    "previous_rank": 3
+   },
+   {
+    "id": "b29f126a-8ade-4c5f-956b-f5051d4a1775",
+    "slug": "nanit-pro-complete-monitoring-system",
+    "name": "Nanit Pro Complete Monitoring System",
+    "rank": 4,
+    "score": 72.3001,
+    "previous_rank": 4
+   },
+   {
+    "id": "aa626866-724d-4b40-b9ba-43bb88d05794",
+    "slug": "eufy-baby-monitor-e21",
+    "name": "eufy Baby Monitor E21",
+    "rank": 5,
+    "score": 65.8199,
+    "previous_rank": 5
+   },
+   {
+    "id": "cbb6a9e6-60fe-4a91-afde-7d4f8b239265",
+    "slug": "infant-optics-dxr-8-pro-2",
+    "name": "Infant Optics DXR-8 PRO",
+    "rank": 6,
+    "score": 61.943,
+    "previous_rank": 7
+   },
+   {
+    "id": "47fc0327-14c0-428e-9d35-11b76b4a3463",
+    "slug": "tp-link-tapo-c220-2",
+    "name": "TP-Link Tapo C220",
+    "rank": 7,
+    "score": 57.5796,
+    "previous_rank": 6
+   },
+   {
+    "id": "c4d64024-b359-49c0-a508-ad11e8040b87",
+    "slug": "싸이벡스-유아용품-브랜드",
+    "name": "싸이벡스 (유아용품 브랜드)",
+    "rank": 8,
+    "score": 38.2255,
+    "previous_rank": 14
+   },
+   {
+    "id": "63219696-52d8-47ca-a6ae-1595e3cdfe1a",
+    "slug": "브라이텍스",
+    "name": "브라이텍스",
+    "rank": 9,
+    "score": 34.8337,
+    "previous_rank": 12
+   },
+   {
+    "id": "ce67b1ed-3518-450f-9238-60df255470a7",
+    "slug": "tp-link-tapo-c840",
+    "name": "TP-Link Tapo C840",
+    "rank": 10,
+    "score": 34.6181,
+    "previous_rank": 11
+   }
+  ]
+ }
+}

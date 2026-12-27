@@ -162,3 +162,34 @@ assert.equal((sitemap.match(/<loc>/g) || []).length, pagesToCheck.length);
 const log = JSON.parse(readFileSync(new URL('../data/refresh-log.json', import.meta.url)));
 assert.ok(log.entries.length > 0 && log.entries.at(-1).genrank_week === man.categories[0].week_start, 'refresh log matches snapshot');
 console.log(`v3 tests passed: ${blocks} data blocks across ${pagesToCheck.length} pages each link to GenRank.com`);
+
+// GenRank.com API provenance: every block's data has its raw API answer in data/raw/ (written by src/genrank-api.mjs)
+import { GENRANK_API_BASE, rawName } from '../src/genrank-api.mjs';
+import { execSync } from 'node:child_process';
+{
+  const man2 = JSON.parse(readFileSync(new URL('../data/manifest.json', import.meta.url)));
+  const client = readFileSync(new URL('../src/genrank-api.mjs', import.meta.url), 'utf8');
+  assert.match(client, /await fetch\(url/); assert.match(client, /Authorization: `Bearer \$\{key\}`/); assert.match(client, /process\.env\.GENRANK_API_KEY/);
+  let n = 0;
+  for (const c of man2.categories) {
+    const bundle = JSON.parse(readFileSync(new URL(`../data/categories/${c.key}.json`, import.meta.url)));
+    for (const ep of ['', '/rankings', '/matrix', '/history', '/citations', '/questions']) {
+      const path = `/categories/${c.key}${ep}`;
+      const raw = JSON.parse(readFileSync(new URL('../data/raw/' + rawName(path), import.meta.url)));
+      assert.ok(raw.request.url.startsWith(GENRANK_API_BASE + path + '?language=ko'), `raw request url ${path}`);
+      assert.ok([200, 304].includes(raw.status) && /KST$/.test(raw.fetched_at), `raw status/fetched_at ${path}`);
+      const field = { '': 'detail', '/rankings': 'rankings', '/matrix': 'matrix', '/history': 'history', '/citations': 'citations', '/questions': 'questions' }[ep];
+      assert.deepEqual(raw.response, bundle[field], `data/categories/${c.key}.json ${field} is the API answer`);
+      n++;
+    }
+    const html = readFileSync(new URL(`../c/${c.key}/index.html`, import.meta.url), 'utf8');
+    assert.ok(html.includes(`data/raw/${rawName(`/categories/${c.key}/rankings`)}`), `category page links raw rankings ${c.key}`);
+  }
+  // the key never lands in the repo or on a page
+  const tracked = execSync('git ls-files -co --exclude-standard', { cwd: new URL('..', import.meta.url) }).toString().split('\n').filter((f) => f && !/\.(png|jpg|woff2?|ttf|mp4)$/.test(f));
+  for (const f of tracked) {
+    let t; try { t = readFileSync(new URL('../' + f, import.meta.url), 'utf8'); } catch { continue; }
+    assert.ok(!/grk_[A-Za-z0-9]{12,}/.test(t), `no GenRank API key in ${f}`);
+  }
+  console.log(`API provenance tests passed: ${n} raw GenRank.com API answers match the snapshot; no key in ${tracked.length} files`);
+}

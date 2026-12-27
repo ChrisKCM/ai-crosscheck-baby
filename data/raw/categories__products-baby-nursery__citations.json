@@ -1,0 +1,175 @@
+{
+ "source": "GenRank.com API v2",
+ "request": {
+  "method": "GET",
+  "url": "https://www.genrank.com/api/v2/categories/products-baby-nursery/citations?language=ko&limit=8&urls=1",
+  "headers": {
+   "Authorization": "Bearer ${GENRANK_API_KEY}"
+  }
+ },
+ "status": 200,
+ "etag": "W/\"CsjFnnBNeuGzaxTNoUwDunHk\"",
+ "quota_remaining_today": null,
+ "fetched_at": "2026-12-27 01:38:00 KST",
+ "response": {
+  "meta": {
+   "api_version": "v2",
+   "language": "ko",
+   "scope": "national",
+   "region_id": null,
+   "methodology_version": "7.2",
+   "week_start": "2026-12-27",
+   "measured_at": null,
+   "generated_at": "2026-12-26T16:33:43.614Z"
+  },
+  "category": {
+   "key": "products-baby-nursery",
+   "name_ko": "유아 가구 및 아기침대",
+   "name_en": "Nursery & Baby Furniture",
+   "name_ja": "ベビーベッド・子ども家具",
+   "level": 3,
+   "geo_mode": null
+  },
+  "week_start": "2026-12-27",
+  "weeks": [
+   "2026-12-27",
+   "2026-12-20",
+   "2026-12-13",
+   "2026-12-06",
+   "2026-11-29",
+   "2026-11-22",
+   "2026-11-15",
+   "2026-11-08",
+   "2026-11-01",
+   "2026-10-25",
+   "2026-10-18",
+   "2026-09-27",
+   "2026-08-30",
+   "2026-07-05"
+  ],
+  "answers": [],
+  "types": [],
+  "domains": [
+   {
+    "domain": "blog.naver.com",
+    "type": "portal",
+    "responses": 14,
+    "questions": 8,
+    "models": 2,
+    "urls": [
+     {
+      "url": "https://blog.naver.com/100mapapa/224510591208",
+      "title": "아기침대 종류별 완벽 비교! 신생아침대·범퍼침대·데이베드·패밀리침대 장단점과 대표 브랜드·가격대 총정리",
+      "responses": 1
+     }
+    ],
+    "by_model": []
+   },
+   {
+    "domain": "mom-mom.net",
+    "type": "other",
+    "responses": 11,
+    "questions": 6,
+    "models": 4,
+    "urls": [
+     {
+      "url": "https://mom-mom.net/rankings/%EB%B2%94%ED%8D%BC%EC%B9%A8%EB%8C%80",
+      "title": "범퍼침대 추천 랭킹 - 2026년 11월 국민템 인기 TOP 8 리뷰 & 비교 요약 - 맘맘",
+      "responses": 5
+     }
+    ],
+    "by_model": []
+   },
+   {
+    "domain": "store.hanssem.com",
+    "type": "other",
+    "responses": 10,
+    "questions": 5,
+    "models": 4,
+    "urls": [
+     {
+      "url": "https://store.hanssem.com/tips/product/%EC%95%84%EA%B8%B0-%EC%B9%A8%EB%8C%80-%EC%B6%94%EC%B2%9C/",
+      "title": "아기 침대 추천: 실패없는 인기 아이템 BEST 4",
+      "responses": 3
+     }
+    ],
+    "by_model": []
+   },
+   {
+    "domain": "product.shopping.naver.com",
+    "type": "shopping",
+    "responses": 8,
+    "questions": 8,
+    "models": 1,
+    "urls": [
+     {
+      "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=4836146385&tr=aitab",
+      "title": "도노도노 먼지제로 하이가드 아기 범퍼침대",
+      "responses": 3
+     }
+    ],
+    "by_model": []
+   },
+   {
+    "domain": "youtube.com",
+    "type": "social",
+    "responses": 8,
+    "questions": 8,
+    "models": 2,
+    "urls": [
+     {
+      "url": "https://www.youtube.com/watch?v=Zbmbi1Jf1Uk",
+      "title": "당신이 찾던 가성비 데이베드 아기침대",
+      "responses": 2
+     }
+    ],
+    "by_model": []
+   },
+   {
+    "domain": "news.jkn.co.kr",
+    "type": "media",
+    "responses": 5,
+    "questions": 4,
+    "models": 2,
+    "urls": [
+     {
+      "url": "https://news.jkn.co.kr/post/1006511",
+      "title": "2026 아기 매트 추천 가성비 유아 놀이매트 TOP 5 : 소비자 : 재경일보",
+      "responses": 2
+     }
+    ],
+    "by_model": []
+   },
+   {
+    "domain": "contents.ohou.se",
+    "type": "shopping",
+    "responses": 4,
+    "questions": 4,
+    "models": 2,
+    "urls": [
+     {
+      "url": "https://contents.ohou.se/community/posts/%EC%8B%A0%EC%83%9D%EC%95%84-%EC%95%84%EA%B8%B0%EC%B9%A8%EB%8C%80-%EC%B6%94%EC%B2%9C-%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4-368693941743744",
+      "title": "신생아 아기침대 추천 부탁드립니다 | 일상템",
+      "responses": 1
+     }
+    ],
+    "by_model": []
+   },
+   {
+    "domain": "healthychildren.org",
+    "type": "other",
+    "responses": 4,
+    "questions": 4,
+    "models": 1,
+    "urls": [
+     {
+      "url": "https://www.healthychildren.org/English/ages-stages/prenatal/decisions-to-make/Pages/Choosing-a-crib.aspx",
+      "title": "How to Choose a Safe Crib for Your Baby - HealthyChildren.org",
+      "responses": 3
+     }
+    ],
+    "by_model": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "source": "GenRank.com API v2",
+ "request": {
+  "method": "GET",
+  "url": "https://www.genrank.com/api/v2/categories/products-baby-strollers/rankings?language=ko&limit=10",
+  "headers": {
+   "Authorization": "Bearer ${GENRANK_API_KEY}"
+  }
+ },
+ "status": 200,
+ "etag": "W/\"1WoD77Pl6a075Sa-v3K8ozJ3\"",
+ "quota_remaining_today": null,
+ "fetched_at": "2026-12-27 01:38:00 KST",
+ "response": {
+  "meta": {
+   "api_version": "v2",
+   "language": "ko",
+   "scope": "national",
+   "region_id": null,
+   "methodology_version": "7.3",
+   "week_start": "2026-12-27",
+   "measured_at": null,
+   "generated_at": "2026-12-26T16:35:49.887Z"
+  },
+  "category": {
+   "key": "products-baby-strollers",
+   "name_ko": "유모차 및 카시트",
+   "name_en": "Strollers & Car Seats",
+   "name_ja": "ベビーカー・チャイルドシート",
+   "level": 3,
+   "geo_mode": null
+  },
+  "week_start": "2026-12-27",
+  "previous_week": "2026-12-20",
+  "methodology_version": "7.3",
+  "total": 373,
+  "offset": 0,
+  "rankings": [
+   {
+    "id": "3fbe1f0e-6b4f-442a-9206-7561e2c8c400",
+    "slug": "조이-아이스핀-360",
+    "name": "조이 아이스핀 360",
+    "rank": 1,
+    "score": 82.2781,
+    "previous_rank": 1
+   },
+   {
+    "id": "44769886-81f8-4288-b3c2-2d1f9c4dee90",
+    "slug": "부가부-폭스5-리뉴",
+    "name": "부가부 폭스5 리뉴",
+    "rank": 2,
+    "score": 66.9146,
+    "previous_rank": 3
+   },
+   {
+    "id": "b868b245-cb53-44f0-a86e-2a02fc9a7232",
+    "slug": "리안",
+    "name": "리안",
+    "rank": 3,
+    "score": 64.7634,
+    "previous_rank": 4
+   },
+   {
+    "id": "b64d2a3b-0063-415c-b8ef-2d7435f3c173",
+    "slug": "리안-솔로",
+    "name": "리안 솔로",
+    "rank": 4,
+    "score": 62.5522,
+    "previous_rank": 7
+   },
+   {
+    "id": "ee2bc5a6-d5c9-4a70-81eb-cef4ac70e4a1",
+    "slug": "잉글레시나-트윈-스케치",
+    "name": "잉글레시나 트윈 스케치",
+    "rank": 5,
+    "score": 60.751,
+    "previous_rank": 5
+   },
+   {
+    "id": "15407aba-3e1d-4f1b-a623-b28b66c0e558",
+    "slug": "bugaboo",
+    "name": "부가부",
+    "rank": 6,
+    "score": 59.147,
+    "previous_rank": 2
+   },
+   {
+    "id": "c4d64024-b359-49c0-a508-ad11e8040b87",
+    "slug": "싸이벡스-유아용품-브랜드",
+    "name": "싸이벡스 (유아용품 브랜드)",
+    "rank": 7,
+    "score": 56.9494,
+    "previous_rank": 6
+   },
+   {
+    "id": "ba1e0aca-bee4-4be1-ae0c-863ae7472a6c",
+    "slug": "조이로-jr2",
+    "name": "조이로 JR2",
+    "rank": 8,
+    "score": 50.9929,
+    "previous_rank": 10
+   },
+   {
+    "id": "48d2fc96-78b0-4edc-abbc-a15ec2431275",
+    "slug": "부가부-동키-6-트윈",
+    "name": "부가부 동키 6 트윈",
+    "rank": 9,
+    "score": 44.8495,
+    "previous_rank": 8
+   },
+   {
+    "id": "15833819-8554-4f64-ae22-ad746e7d9ff0",
+    "slug": "joolz-aer-2",
+    "name": "Joolz Aer 2",
+    "rank": 10,
+    "score": 43.4284,
+    "previous_rank": 9
+   }
+  ]
+ }
+}

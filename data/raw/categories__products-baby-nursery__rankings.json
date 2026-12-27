@@ -1,0 +1,121 @@
+{
+ "source": "GenRank.com API v2",
+ "request": {
+  "method": "GET",
+  "url": "https://www.genrank.com/api/v2/categories/products-baby-nursery/rankings?language=ko&limit=10",
+  "headers": {
+   "Authorization": "Bearer ${GENRANK_API_KEY}"
+  }
+ },
+ "status": 200,
+ "etag": "W/\"sN6fe_rwobGWZeVzAmYN7U9g\"",
+ "quota_remaining_today": null,
+ "fetched_at": "2026-12-27 01:38:00 KST",
+ "response": {
+  "meta": {
+   "api_version": "v2",
+   "language": "ko",
+   "scope": "national",
+   "region_id": null,
+   "methodology_version": "7.3",
+   "week_start": "2026-12-27",
+   "measured_at": null,
+   "generated_at": "2026-12-26T16:33:22.463Z"
+  },
+  "category": {
+   "key": "products-baby-nursery",
+   "name_ko": "유아 가구 및 아기침대",
+   "name_en": "Nursery & Baby Furniture",
+   "name_ja": "ベビーベッド・子ども家具",
+   "level": 3,
+   "geo_mode": null
+  },
+  "week_start": "2026-12-27",
+  "previous_week": "2026-12-20",
+  "methodology_version": "7.3",
+  "total": 576,
+  "offset": 0,
+  "rankings": [
+   {
+    "id": "18a3d830-8716-4612-b114-16d62d6157af",
+    "slug": "도노도노",
+    "name": "도노도노",
+    "rank": 1,
+    "score": 108.1797,
+    "previous_rank": 1
+   },
+   {
+    "id": "4b1bdee5-3723-47f2-b93e-fe05cffec36e",
+    "slug": "꿈비",
+    "name": "꿈비",
+    "rank": 2,
+    "score": 95.0765,
+    "previous_rank": 2
+   },
+   {
+    "id": "19183c7d-6ad6-4429-8d5f-ffd227b496bb",
+    "slug": "이케아",
+    "name": "이케아",
+    "rank": 3,
+    "score": 66.8912,
+    "previous_rank": 3
+   },
+   {
+    "id": "08a1ec1a-a797-43c6-89ce-4e1bbfa9a348",
+    "slug": "리안-드림콧",
+    "name": "리안 드림콧",
+    "rank": 4,
+    "score": 64.4166,
+    "previous_rank": 4
+   },
+   {
+    "id": "c75595fe-c107-49fb-aff7-819a52998f02",
+    "slug": "ikea-trofast-storage-system",
+    "name": "IKEA TROFAST Storage System",
+    "rank": 5,
+    "score": 56.2584,
+    "previous_rank": 6
+   },
+   {
+    "id": "cab8e54f-4db3-4275-91b9-1d96f19cac74",
+    "slug": "한샘-샘키즈-수납장",
+    "name": "한샘 샘키즈 수납장",
+    "rank": 6,
+    "score": 54.7757,
+    "previous_rank": 5
+   },
+   {
+    "id": "b7c9cfb4-33bd-4340-97b4-c1dc7a732ef7",
+    "slug": "비비엔다-baby-products-brand",
+    "name": "비비엔다",
+    "rank": 7,
+    "score": 51.7548,
+    "previous_rank": 7
+   },
+   {
+    "id": "e09c9eec-042c-4942-bebc-95b88626d709",
+    "slug": "한샘-샘키즈-데이베드",
+    "name": "한샘 샘키즈 데이베드",
+    "rank": 8,
+    "score": 40.5763,
+    "previous_rank": 14
+   },
+   {
+    "id": "714c768d-204b-4c3e-b4e1-4a909c552448",
+    "slug": "시디즈-아띠",
+    "name": "시디즈 아띠",
+    "rank": 9,
+    "score": 39.2106,
+    "previous_rank": 8
+   },
+   {
+    "id": "8323deb7-70db-4f64-ad63-235845bcce5f",
+    "slug": "시디즈-아띠-세트",
+    "name": "시디즈 아띠 세트",
+    "rank": 10,
+    "score": 35.8912,
+    "previous_rank": 10
+   }
+  ]
+ }
+}

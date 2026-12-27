@@ -1,0 +1,121 @@
+{
+ "source": "GenRank.com API v2",
+ "request": {
+  "method": "GET",
+  "url": "https://www.genrank.com/api/v2/categories/products-baby-clothing/rankings?language=ko&limit=10",
+  "headers": {
+   "Authorization": "Bearer ${GENRANK_API_KEY}"
+  }
+ },
+ "status": 200,
+ "etag": "W/\"5sOknoih4zzG1fqbsGiY-XzP\"",
+ "quota_remaining_today": null,
+ "fetched_at": "2026-12-27 01:38:00 KST",
+ "response": {
+  "meta": {
+   "api_version": "v2",
+   "language": "ko",
+   "scope": "national",
+   "region_id": null,
+   "methodology_version": "7.3",
+   "week_start": "2026-12-27",
+   "measured_at": null,
+   "generated_at": "2026-12-26T16:34:35.835Z"
+  },
+  "category": {
+   "key": "products-baby-clothing",
+   "name_ko": "유아동 의류",
+   "name_en": "Baby & Kids Clothing",
+   "name_ja": "ベビー服・子ども服",
+   "level": 3,
+   "geo_mode": null
+  },
+  "week_start": "2026-12-27",
+  "previous_week": "2026-12-20",
+  "methodology_version": "7.3",
+  "total": 314,
+  "offset": 0,
+  "rankings": [
+   {
+    "id": "2962e567-9e58-469b-847d-bc785718de9b",
+    "slug": "탑텐키즈",
+    "name": "탑텐키즈",
+    "rank": 1,
+    "score": 277.6329,
+    "previous_rank": 1
+   },
+   {
+    "id": "450de7b9-f984-4d6b-835c-15fd2165acf1",
+    "slug": "아가방",
+    "name": "아가방",
+    "rank": 2,
+    "score": 167.0364,
+    "previous_rank": 3
+   },
+   {
+    "id": "9e85e141-da6e-4587-88fb-243aabd6361c",
+    "slug": "모이몰른",
+    "name": "모이몰른",
+    "rank": 3,
+    "score": 159.7423,
+    "previous_rank": 2
+   },
+   {
+    "id": "f38f88bd-0b60-48d8-a94d-dd9013fdb7f6",
+    "slug": "뉴발란스키즈",
+    "name": "뉴발란스키즈",
+    "rank": 4,
+    "score": 152.4527,
+    "previous_rank": 5
+   },
+   {
+    "id": "869f3e5d-9308-47ad-a221-2b87c11fe8fe",
+    "slug": "노스페이스-키즈-the-north-face-kids",
+    "name": "노스페이스 키즈 (The North Face Kids)",
+    "rank": 5,
+    "score": 144.6045,
+    "previous_rank": 4
+   },
+   {
+    "id": "8cc78f26-f15c-4887-8f1b-d2976218d150",
+    "slug": "오가닉맘-organic-mom",
+    "name": "오가닉맘 (Organic Mom)",
+    "rank": 6,
+    "score": 130.9968,
+    "previous_rank": 6
+   },
+   {
+    "id": "a99f30c1-6339-4a7d-a017-1de0d263ee63",
+    "slug": "베베드피노",
+    "name": "베베드피노",
+    "rank": 7,
+    "score": 128.9915,
+    "previous_rank": 7
+   },
+   {
+    "id": "19e69672-86ab-49be-8b08-8ef827a00cd5",
+    "slug": "스파오키즈",
+    "name": "스파오키즈",
+    "rank": 8,
+    "score": 127.7304,
+    "previous_rank": 8
+   },
+   {
+    "id": "db21ad24-1464-4317-b497-4915ca616d5f",
+    "slug": "밍크뮤",
+    "name": "밍크뮤",
+    "rank": 9,
+    "score": 118.919,
+    "previous_rank": 11
+   },
+   {
+    "id": "0ef04254-94cf-4876-88bd-d305db2193bf",
+    "slug": "에뜨와-ettoi",
+    "name": "에뜨와 (ETTOI)",
+    "rank": 10,
+    "score": 117.6377,
+    "previous_rank": 9
+   }
+  ]
+ }
+}

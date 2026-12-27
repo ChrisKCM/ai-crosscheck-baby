@@ -2,11 +2,11 @@
 # Weekly refresh. Run by a scheduled job (Hark) every Monday 06:00 KST with --push, or by hand.
 #   GENRANK_API_KEY=grk_... scripts/refresh.sh            # fetch, join, build, test (no push)
 #   GENRANK_API_KEY=grk_... scripts/refresh.sh --push     # ...and commit + push (Pages redeploys on push)
-# 1) GenRank.com: reads /runs first and fetches only when a newer week has completed (~50 calls when it does).
+# 1) GenRank.com API (src/genrank-api.mjs via scripts/fetch-data.mjs; raw answers in data/raw/): reads /runs first and fetches only when a newer week has completed (~50 calls when it does).
 # 2) Safety join: CPSC recalls API (live, no key) + KATS recall files in data/safety/sources/.
 # 3) Log the refresh in data/refresh-log.json (shown on the page as 마지막 갱신 / 다음 갱신).
 # 4) Prerender pages, share cards, sitemap; run tests.
-# The GitHub Actions schedule (Mondays 07:00 KST) repeats steps 2-4 without a key.
+# The GitHub Actions schedule (Mondays 07:00 KST) repeats step 1 when the repo has a GENRANK_API_KEY secret, and steps 2-4 always.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 node scripts/fetch-data.mjs

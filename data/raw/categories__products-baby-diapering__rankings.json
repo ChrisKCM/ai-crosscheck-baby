@@ -1,0 +1,121 @@
+{
+ "source": "GenRank.com API v2",
+ "request": {
+  "method": "GET",
+  "url": "https://www.genrank.com/api/v2/categories/products-baby-diapering/rankings?language=ko&limit=10",
+  "headers": {
+   "Authorization": "Bearer ${GENRANK_API_KEY}"
+  }
+ },
+ "status": 200,
+ "etag": "W/\"m1zA50-tNsdt9FsUZXnal_MK\"",
+ "quota_remaining_today": null,
+ "fetched_at": "2026-12-27 01:38:00 KST",
+ "response": {
+  "meta": {
+   "api_version": "v2",
+   "language": "ko",
+   "scope": "national",
+   "region_id": null,
+   "methodology_version": "7.3",
+   "week_start": "2026-12-27",
+   "measured_at": null,
+   "generated_at": "2026-12-26T16:37:04.878Z"
+  },
+  "category": {
+   "key": "products-baby-diapering",
+   "name_ko": "기저귀 및 물티슈",
+   "name_en": "Diapers & Wipes",
+   "name_ja": "おむつ・おしりふき",
+   "level": 3,
+   "geo_mode": null
+  },
+  "week_start": "2026-12-27",
+  "previous_week": "2026-12-20",
+  "methodology_version": "7.3",
+  "total": 326,
+  "offset": 0,
+  "rankings": [
+   {
+    "id": "d527f37d-9683-450e-ac76-5a9be6f0c70f",
+    "slug": "하기스",
+    "name": "하기스",
+    "rank": 1,
+    "score": 216.4881,
+    "previous_rank": 1
+   },
+   {
+    "id": "04ff2508-6c44-45c3-a0b4-de4dc001dca9",
+    "slug": "팸퍼스",
+    "name": "팸퍼스",
+    "rank": 2,
+    "score": 131.3348,
+    "previous_rank": 2
+   },
+   {
+    "id": "09562a1c-ef77-4921-9762-e7eda99e86aa",
+    "slug": "페넬로페",
+    "name": "페넬로페",
+    "rank": 3,
+    "score": 85.3591,
+    "previous_rank": 3
+   },
+   {
+    "id": "9f9367f1-d3f5-42af-911d-564e3884d9e3",
+    "slug": "보솜이",
+    "name": "보솜이",
+    "rank": 4,
+    "score": 76.7687,
+    "previous_rank": 4
+   },
+   {
+    "id": "1fd6c613-a002-4824-bb28-c5f8c0a043af",
+    "slug": "하기스-네이처메이드",
+    "name": "하기스 네이처메이드",
+    "rank": 5,
+    "score": 73.8898,
+    "previous_rank": 6
+   },
+   {
+    "id": "78e69069-4505-4641-acbf-017eb00f5237",
+    "slug": "베베숲",
+    "name": "베베숲",
+    "rank": 6,
+    "score": 69.4744,
+    "previous_rank": 5
+   },
+   {
+    "id": "caec7e78-bafb-4672-8fad-7852c3a6bd65",
+    "slug": "마미포코",
+    "name": "마미포코",
+    "rank": 7,
+    "score": 60.5968,
+    "previous_rank": 8
+   },
+   {
+    "id": "63df9263-ea07-4353-94e9-f1391530a39f",
+    "slug": "킨도",
+    "name": "킨도",
+    "rank": 8,
+    "score": 59.027,
+    "previous_rank": 7
+   },
+   {
+    "id": "c9b9e970-5ab9-4190-b88d-f04a7276b671",
+    "slug": "하기스-맥스드라이",
+    "name": "하기스 맥스드라이",
+    "rank": 9,
+    "score": 58.8543,
+    "previous_rank": 12
+   },
+   {
+    "id": "866da468-6ef3-47ff-8cbd-415cdab0557e",
+    "slug": "팸퍼스-통잠팬티",
+    "name": "팸퍼스 통잠팬티",
+    "rank": 10,
+    "score": 57.4341,
+    "previous_rank": 9
+   }
+  ]
+ }
+}

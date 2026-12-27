@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T16:38:21.046Z",
+ "generated_at": "2026-12-27T13:24:12.680Z",
  "language": "ko",
  "mock": false,
  "categories": [
@@ -49,7 +49,8 @@
    "key": "products-baby-toys",
    "name": "장난감",
    "week_start": "2026-12-27",
-   "brands": 536
+   "brands": 536,
+   "fetched_at": "2026-12-27T13:24:12.677Z"
   }
  ],
  "models": {
@@ -284,12 +285,29 @@
    "language": "ko",
    "scope": "national",
    "region_id": null,
-   "methodology_version": "7.2",
+   "methodology_version": "7.3",
    "week_start": null,
    "measured_at": null,
-   "generated_at": "2026-12-26T16:35:40.075Z"
+   "generated_at": "2026-12-27T13:21:17.293Z"
   },
   "runs": [
+   {
+    "id": "e8c787a3-21b4-4abf-bd0e-cc07c11897cf",
+    "week_start": "2026-12-27",
+    "scope": "national",
+    "language": "ko",
+    "trigger_type": "scheduled",
+    "status": "completed",
+    "questions_total": 500,
+    "questions_completed": 500,
+    "started_at": "2026-12-27T13:00:13.007095+00:00",
+    "completed_at": "2026-12-27T13:15:17.011899+00:00",
+    "routes": {
+     "batch": 0,
+     "direct": 2500,
+     "openrouter": 500
+    }
+   },
    {
     "id": "1bc83040-ed46-4b02-b541-5e011d9175a6",
     "week_start": "2026-12-27",

@@ -1,0 +1,121 @@
+{
+ "source": "GenRank.com API v2",
+ "request": {
+  "method": "GET",
+  "url": "https://www.genrank.com/api/v2/categories/products-baby-feeding/rankings?language=ko&limit=10",
+  "headers": {
+   "Authorization": "Bearer ${GENRANK_API_KEY}"
+  }
+ },
+ "status": 200,
+ "etag": "W/\"XUrM43_Zs7ZUNXBXmV8MuOMA\"",
+ "quota_remaining_today": null,
+ "fetched_at": "2026-12-27 01:38:00 KST",
+ "response": {
+  "meta": {
+   "api_version": "v2",
+   "language": "ko",
+   "scope": "national",
+   "region_id": null,
+   "methodology_version": "7.3",
+   "week_start": "2026-12-27",
+   "measured_at": null,
+   "generated_at": "2026-12-26T16:36:25.168Z"
+  },
+  "category": {
+   "key": "products-baby-feeding",
+   "name_ko": "수유 및 이유 용품",
+   "name_en": "Baby Feeding & Nursing",
+   "name_ja": "授乳・離乳食用品",
+   "level": 3,
+   "geo_mode": null
+  },
+  "week_start": "2026-12-27",
+  "previous_week": "2026-12-20",
+  "methodology_version": "7.3",
+  "total": 367,
+  "offset": 0,
+  "rankings": [
+   {
+    "id": "b9d1291f-123e-4f19-84d1-fca214c4c612",
+    "slug": "스펙트라-wearable",
+    "name": "스펙트라 Wearable",
+    "rank": 1,
+    "score": 113.2304,
+    "previous_rank": 1
+   },
+   {
+    "id": "323fd92a-5e14-4690-9885-16fc2548d5e4",
+    "slug": "베이비브레짜",
+    "name": "베이비브레짜",
+    "rank": 2,
+    "score": 84.4871,
+    "previous_rank": 2
+   },
+   {
+    "id": "a111b9e5-f8b8-462b-83c1-3cf1fba1eb96",
+    "slug": "스펙트라-q-플러스",
+    "name": "스펙트라 Q 플러스",
+    "rank": 3,
+    "score": 81.2237,
+    "previous_rank": 3
+   },
+   {
+    "id": "3ff328d9-7bb0-4db7-9f0d-bd9eb7af0d66",
+    "slug": "베이비무브",
+    "name": "베이비무브",
+    "rank": 4,
+    "score": 69.6679,
+    "previous_rank": 4
+   },
+   {
+    "id": "2bc8dfc7-f089-4c7f-9f36-bad7e1552466",
+    "slug": "locknlock",
+    "name": "LocknLock",
+    "rank": 5,
+    "score": 60.4173,
+    "previous_rank": 7
+   },
+   {
+    "id": "86b3e8fe-0121-4c35-8307-44b15a051108",
+    "slug": "유팡-시그니처2-플러스",
+    "name": "유팡 시그니처2 플러스",
+    "rank": 6,
+    "score": 54.2899,
+    "previous_rank": 6
+   },
+   {
+    "id": "024b7e44-c5d4-4d55-932e-f869c3bc522d",
+    "slug": "닥터브라운",
+    "name": "닥터브라운",
+    "rank": 7,
+    "score": 52.0623,
+    "previous_rank": 9
+   },
+   {
+    "id": "51423c76-d356-4fa2-b517-31c094c8dc52",
+    "slug": "필립스-아벤트-스팀-건조-일체형-소독기",
+    "name": "필립스 아벤트 스팀 건조 일체형 소독기",
+    "rank": 8,
+    "score": 40.403,
+    "previous_rank": 8
+   },
+   {
+    "id": "c424cdee-d0f5-46e1-a79a-85ccfa2cfa94",
+    "slug": "스펙트라-uv-led-젖병소독기",
+    "name": "스펙트라 UV-LED 젖병소독기",
+    "rank": 9,
+    "score": 39.4451,
+    "previous_rank": 17
+   },
+   {
+    "id": "0a6a53c8-56fb-4b68-9d33-51e12a4aec70",
+    "slug": "퍼기",
+    "name": "퍼기",
+    "rank": 10,
+    "score": 39.0496,
+    "previous_rank": 5
+   }
+  ]
+ }
+}

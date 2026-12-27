@@ -4,6 +4,44 @@
 
 👉 https://chriskcm.github.io/ai-crosscheck-baby/
 
+## GenRank.com API 사용 (화면의 모든 AI 추천 숫자는 GenRank.com API 응답입니다)
+
+- **요청 코드**: [`src/genrank-api.mjs`](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/src/genrank-api.mjs) — Base URL `https://www.genrank.com/api/v2`, 헤더 `Authorization: Bearer $GENRANK_API_KEY`(환경 변수에서만 읽음), `language=ko`, 분당 10건 간격, 429/503·네트워크 오류 재시도, ETag/304. 실제 요청은 [`await fetch(url, …)` 85행](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/src/genrank-api.mjs#L85).
+- **호출하는 곳**: [`scripts/fetch-data.mjs`](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/scripts/fetch-data.mjs) (매주 스냅샷) ← [`scripts/refresh.sh`](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/scripts/refresh.sh) (매주 월 06:00 KST 예약 작업) · [`.github/workflows/pages.yml`](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/.github/workflows/pages.yml) 의 **"GenRank.com API fetch"** 단계(저장소 시크릿 `GENRANK_API_KEY`가 있으면 실행, 없으면 건너뜀).
+- **받은 응답 원본**: [`data/raw/`](data/raw/) — 엔드포인트마다 JSON 하나. 요청 URL, HTTP 상태(200 또는 변경 없음 304), ETag, 남은 하루 한도, `fetched_at`(KST), 응답 본문을 그대로 저장합니다. `data/categories/*.json`은 이 응답을 묶은 것이고, 둘이 같은지 `scripts/test-calc.mjs`가 검사합니다. 페이지의 각 데이터 블록에는 **"GenRank.com API 응답 `GET …` · 받은 시각"** 도장과 원본 JSON 링크가 붙어 있습니다.
+- **키**: 저장소·페이지·브라우저 어디에도 없습니다(`.env`는 gitignore, 테스트가 `grk_…` 문자열을 전체 파일에서 검사). 브라우저가 API를 직접 부르지 않는 이유: API 문서가 "Keep it on a server; never put it in a browser"라고 하고, API가 `Access-Control-Allow-Origin` 헤더를 보내지 않아(2026-12-27 확인) github.io 페이지에서는 읽을 수 없습니다. 그래서 서버 쪽에서 받아 정적 페이지로 미리 만듭니다.
+
+| 엔드포인트 | 화면에서 쓰는 곳 | 클라이언트 메서드 | 호출 위치 | 원본 응답 |
+|---|---|---|---|---|
+| `GET /runs?weeks=2` | 새 주 측정이 끝났는지(갱신 판단), 바닥글 측정 주 | [`runs()` L115](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/src/genrank-api.mjs#L115) | [fetch-data.mjs L63](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/scripts/fetch-data.mjs#L63) | [`data/raw/runs.json`](data/raw/runs.json) |
+| `GET /models` | AI 서비스 6곳 이름·칸 순서 | [`models()` L116](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/src/genrank-api.mjs#L116) | [L87](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/scripts/fetch-data.mjs#L87) | [`data/raw/models.json`](data/raw/models.json) |
+| `GET /categories/{key}` | 카테고리 이름·브랜드 수·형제 카테고리 | [`category()` L117](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/src/genrank-api.mjs#L117) | [L20](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/scripts/fetch-data.mjs#L20), [L74](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/scripts/fetch-data.mjs#L74) | `data/raw/categories__{key}.json` |
+| `GET /categories/{key}/rankings?limit=10` | 상위 10개 순위·지난주 순위, 점검 결과 카드의 n위 | [`rankings()` L118](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/src/genrank-api.mjs#L118) | [L21](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/scripts/fetch-data.mjs#L21) | `data/raw/categories__{key}__rankings.json` |
+| `GET /categories/{key}/matrix?limit=10` | **AI n/6곳**, AI 서비스별 언급 비율 칸 | [`matrix()` L119](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/src/genrank-api.mjs#L119) | [L22](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/scripts/fetch-data.mjs#L22) | `data/raw/categories__{key}__matrix.json` |
+| `GET /categories/{key}/history?weeks=8&top=10` | 4주·8주 순위 추이 | [`history()` L120](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/src/genrank-api.mjs#L120) | [L23](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/scripts/fetch-data.mjs#L23) | `data/raw/categories__{key}__history.json` |
+| `GET /categories/{key}/citations?limit=8&urls=1` | AI 답의 인용 출처(공공기관·쇼핑몰 비율) | [`citations()` L121](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/src/genrank-api.mjs#L121) | [L24](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/scripts/fetch-data.mjs#L24) | `data/raw/categories__{key}__citations.json` |
+| `GET /categories/{key}/questions?limit=50` | "AI에게 이렇게 물었어요" 질문 목록 | [`questions()` L122](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/src/genrank-api.mjs#L122) | [L25](https://github.com/ChrisKCM/ai-crosscheck-baby/blob/main/scripts/fetch-data.mjs#L25) | `data/raw/categories__{key}__questions.json` |
+
+`{key}` = `products-baby-nursery` · `-safety` · `-clothing` · `-care` · `-strollers` · `-feeding` · `-diapering` · `-toys` (8개 카테고리 × 6 + 2 = 50건/주).
+
+응답 원본 예시 — [`data/raw/categories__products-baby-toys__rankings.json`](data/raw/categories__products-baby-toys__rankings.json) (일부):
+```json
+{
+ "source": "GenRank.com API v2",
+ "request": { "method": "GET", "url": "https://www.genrank.com/api/v2/categories/products-baby-toys/rankings?language=ko&limit=10",
+              "headers": { "Authorization": "Bearer ${GENRANK_API_KEY}" } },
+ "status": 304,
+ "fetched_at": "2026-12-27 22:23:46 KST",
+ "response": {
+  "meta": { "api_version": "v2", "language": "ko", "methodology_version": "7.3", "week_start": "2026-12-27", … },
+  "week_start": "2026-12-27",
+  "rankings": [
+   { "slug": "레고", "name": "레고", "rank": 1, "score": 132.0094, "previous_rank": 1 },
+   { "slug": "스마트베어-튤립-사운드북", "name": "스마트베어 튤립 사운드북", "rank": 2, "score": 116.9478, "previous_rank": 2 },
+   …
+```
+`GET /runs` 응답(2026-12-27 22:23 KST, [`data/raw/runs.json`](data/raw/runs.json)): `{"week_start":"2026-12-27","status":"completed","questions_total":500,"completed_at":"Sun 2026-12-27 10:15 PM KST", …}`. 직접 실행: `GENRANK_API_KEY=grk_... node scripts/fetch-data.mjs` (새 주가 없으면 `/runs` 한 건만 부르고 끝, `--force` 전체, `--only=products-baby-toys` 한 카테고리).
+
 AI 답에는 리콜·인증 같은 안전 정보가 거의 나오지 않습니다. 그래서 GenRank.com의 AI 추천 순위에 **국가기술표준원 리콜 공개 파일**과 **미국 CPSC 리콜 API**를 붙였습니다. AI 추천 비교 서비스가 아니라, "AI가 다 추천하는데 리콜 기록이 있는 브랜드"를 날짜·원문 링크와 함께 찾아 주는 **구매 전 안전 점검표**입니다.
 
 > 순위는 **AI 답변에 자주 나온 순서**이지 품질·판매량·안전성 순위가 아닙니다. 리콜 기록은 그 브랜드의 특정 모델·제조 시기에 대한 공식 조치이며 지금 파는 다른 제품이 위험하다는 뜻이 아니고, 기록이 없다는 것도 안전을 보증하지 않습니다. 화면에도 그렇게 적습니다.
@@ -70,14 +108,15 @@ AI 답에는 리콜·인증 같은 안전 정보가 거의 나오지 않습니�
 | 언제 (KST) | 무엇이 | 하는 일 |
 |---|---|---|
 | 매주 월 06:00 | 예약 작업(Hark)이 `scripts/refresh.sh --push` 실행 | `/runs`로 새 주 측정이 끝났는지 보고, 끝났으면 GenRank.com 데이터를 다시 받음 → CPSC 재조회 → 페이지·공유 그림 재생성 → 테스트 → `data: weekly refresh …` 커밋·push (API 키가 이 작업에만 있음) |
-| 매주 월 07:00 | GitHub Actions 예약 실행(`.github/workflows/pages.yml`, 시크릿 없이 동작) | CPSC 리콜 재조회 → 대조·페이지 재생성 → 테스트 → `data: weekly recall refresh …` 커밋 → Pages 배포 |
+| 매주 월 07:00 | GitHub Actions 예약 실행(`.github/workflows/pages.yml`) | 시크릿 `GENRANK_API_KEY`가 있으면 "GenRank.com API fetch" 단계로 GenRank.com 갱신 → CPSC 리콜 재조회 → 대조·페이지 재생성 → 테스트 → `data: weekly recall refresh …` 커밋 → Pages 배포 |
 | push할 때마다 | GitHub Actions | 테스트 후 Pages 배포 |
 
 갱신할 때마다 [`data/refresh-log.json`](data/refresh-log.json)에 한 줄(시각, 실행 주체, GenRank.com 주·에디션, 새 주 여부, CPSC 조회일)이 쌓이고, 화면 상단 "다음 주에 다시 볼 이유"와 바닥글에 **마지막 갱신 / 다음 갱신** 시각으로 보입니다. 저장소에 `GENRANK_API_KEY` 시크릿을 넣으면 Actions 예약 실행이 GenRank.com 갱신까지 직접 합니다.
 
 ## 구조
 ```
-scripts/fetch-data.mjs     GenRank.com API → data/ (먼저 /runs 확인, 새 주가 없으면 아무것도 안 받음; --questions 질문만)
+src/genrank-api.mjs        GenRank.com API v2 클라이언트 (fetch, Bearer 인증, 재시도, ETag, data/raw/ 원본 저장)
+scripts/fetch-data.mjs     GenRank.com API → data/ (src/genrank-api.mjs 사용) (먼저 /runs 확인, 새 주가 없으면 아무것도 안 받음; --questions 질문만)
 scripts/fetch-safety.mjs   브랜드 사전 × 국표원 CSV × CPSC API → data/safety/safety.json
 scripts/log-refresh.mjs    data/refresh-log.json에 갱신 기록 한 줄 추가
 scripts/weeks.mjs          GenRank.com 주차(에디션) 이름, 다음 갱신일

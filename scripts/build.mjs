@@ -7,7 +7,8 @@
 // Every block that shows data carries data-block and ends with <!--/db-->; scripts/test-calc.mjs checks that
 // each one links to a GenRank.com page.
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { rawName, rawHref } from '../src/genrank-api.mjs';
 import { agreement, shareCells, moveOf, rankSeries, typeShares, spread, summarize, isFew, isAll, fewMax } from '../assets/calc.js';
 import { sameLine } from './safety-match.mjs';
 import { headlineFor, safetyLine, globalFact, childOwn, RECENT_FROM } from './headline.mjs';
@@ -192,6 +193,15 @@ ${body}
 `;
 }
 
+// "GenRank.com API 응답" stamp: names the endpoint behind a block, when it was fetched, and links the saved raw
+// response (data/raw/, written by src/genrank-api.mjs with request URL + fetched_at).
+const rawRec = (path) => { try { return JSON.parse(readFileSync(new URL('../data/raw/' + rawName(path), import.meta.url), 'utf8')); } catch { return null; } };
+function apiStamp(rel, paths) {
+  const recs = paths.map((p) => [p, rawRec(p)]).filter(([, r]) => r);
+  if (!recs.length) return '';
+  const at = recs.map(([, r]) => r.fetched_at).sort().at(-1);
+  return `<span class="stamp api-stamp">GenRank.com API 응답 ${recs.map(([p]) => `<a href="${rel}${rawHref(p)}"><code>GET ${esc(p)}</code></a>`).join(' ')} · 받은 시각 ${esc(at.slice(0, 16))} KST</span>`;
+}
 const weekTag = (c, what = '측정') => `<span class="stamp">${what} <a href="${grWeek(c.key, c.week)}" rel="noopener">GenRank.com ${c.ed} 주</a> (${md(c.week)} 시작)</span>`;
 
 function catNav(active, rel) {
@@ -301,7 +311,7 @@ function questionsHTML(c) {
   <h2 id="q-${c.key}">AI에게 이렇게 물었어요 <small>질문 ${c.questions.length}개</small></h2>
   <p class="sub">GenRank.com이 매주 AI 6곳에 똑같이 묻는 질문이에요. 누르면 GenRank.com에서 AI별 답변과 순위를 볼 수 있어요.</p>
   <ul class="qs">${c.questions.map((q) => `<li><a href="${grQ(q.slug)}" rel="noopener">${esc(q.text)} ↗</a></li>`).join('')}</ul>
-  <p class="stamps">${weekTag(c, '질문 목록')}</p>
+  <p class="stamps">${apiStamp('../../', [`/categories/${c.key}/questions`])} ${weekTag(c, '질문 목록')}</p>
 </section><!--/db-->`;
 }
 
@@ -317,7 +327,7 @@ function sourcesHTML(c) {
   <div class="bar">${sh.map((t) => `<span class="t-${t.type}" style="width:${(t.share * 100).toFixed(1)}%"></span>`).join('')}</div>
   <ul class="bar-legend">${sh.map((t) => `<li><i class="t-${t.type}"></i>${TYPE_KO[t.type] || t.type} ${Math.round(t.share * 100)}%</li>`).join('')}</ul>
   <ul class="domains">${(ci.domains || []).slice(0, 5).map((d) => `<li><span>${esc(d.domain)}</span><span>답변 ${d.responses}건 · AI ${d.models}곳</span></li>`).join('')}</ul>
-  <p class="stamps">${weekTag(c, '인용 출처')} <a class="stamp" href="${GR_SOURCES}" rel="noopener">GenRank.com 출처 순위 ↗</a></p>
+  <p class="stamps">${apiStamp('../../', [`/categories/${c.key}/citations`])} ${weekTag(c, '인용 출처')} <a class="stamp" href="${GR_SOURCES}" rel="noopener">GenRank.com 출처 순위 ↗</a></p>
 </section><!--/db-->`;
 }
 
@@ -404,13 +414,13 @@ const quick = [...new Map(cats.filter((c) => c.head.target).map((c) => [c.head.t
       <tbody>${insight.rows.map((r) => `<tr><th scope="row">${esc(r.c.short)}</th>${r.has ? `<td><b>${r.pub}</b>/${r.answers}</td><td>${r.shop}/${r.answers}</td>` : '<td colspan="2" class="muted">이번 주 출처 자료 없음</td>'}<td><a href="${grWeek(r.c.key, r.c.week)}" rel="noopener">GenRank ↗</a></td></tr>`).join('')}</tbody>
     </table>
     <p class="ins-2"><b>AI가 입을 모았다고 리콜 이력이 적은 건 아니었어요.</b> AI 6곳이 모두 추천한 항목 ${insight.six.n}개 중 ${insight.six.hit}개(${pctSix}%), 5곳 이하가 추천한 항목 ${insight.fewer.n}개 중 ${insight.fewer.hit}개(${pctFewer}%)가 2017년 이후 아이 관련 리콜 기록이 있는 브랜드였어요.</p>
-    <p class="stamps"><span class="stamp">AI 답변·인용: GenRank.com API <code>/categories/{key}/citations</code>, <code>/matrix</code> (${ED} 주)</span> <a class="stamp" href="${GR_SOURCES}" rel="noopener">GenRank.com 출처 순위 ↗</a> <span class="stamp">리콜: ${esc(safetyStamp)}</span></p>
+    <p class="stamps">${apiStamp('', ['/runs', '/models'])} <span class="stamp">AI 답변·인용: GenRank.com API <code>/categories/{key}/citations</code>, <code>/matrix</code> (${ED} 주)</span> <a class="stamp" href="${GR_SOURCES}" rel="noopener">GenRank.com 출처 순위 ↗</a> <span class="stamp">리콜: ${esc(safetyStamp)}</span></p>
   </section><!--/db-->
 
   <section class="block how">
     <h2>이렇게 맞춰 봐요</h2>
     <ol>
-      <li><b>AI 추천</b>: <a href="https://www.genrank.com/data/api" rel="noopener">GenRank.com API</a>에서 카테고리별 상위 10개, AI 서비스 6곳의 4주 언급 수, 8주 순위, 질문, 인용 출처를 매주 받아요.</li>
+      <li><b>AI 추천</b>: <a href="https://www.genrank.com/data/api" rel="noopener">GenRank.com API</a>에서 카테고리별 상위 10개, AI 서비스 6곳의 4주 언급 수, 8주 순위, 질문, 인용 출처를 매주 받아요(요청 코드 <a href="${REPO}/blob/main/src/genrank-api.mjs" rel="noopener"><code>src/genrank-api.mjs</code></a>, 받은 응답 원본 <a href="${REPO}/tree/main/data/raw" rel="noopener"><code>data/raw/</code></a>). API 키는 서버에서만 쓰고 이 페이지에는 없어요.</li>
       <li><b>안전 이력</b>: 브랜드 이름을 국표원 국내·해외 리콜 공개 파일과 미국 CPSC 리콜 API에 대조해요. 이름이 정확히 맞는 기록만, 날짜와 원문 링크를 붙여 보여 줘요.</li>
       <li><b>한계</b>: 국표원 공개 파일은 ${md(SRC.kats_kr?.from || '')}~${md(SRC.kats_kr?.to || '')} 기록이라 그 뒤 국내 리콜은 <a href="https://www.consumer.go.kr/user/ftc/consumer/recallInfo/621/selectRecallInfoInternalList.do" rel="noopener">소비자24 리콜정보</a>에서 확인하세요.</li>
     </ol>
@@ -454,7 +464,7 @@ for (const c of cats) {
     </div>
     <div class="legend" aria-hidden="true"><span>칸 순서</span>${c.surfaces.map((s, i) => `<span>${i + 1} ${esc(s.name.replace('Gemini 3.5 Flash-Lite', 'Gemini').replace('Google AI Overviews', '구글 AI 개요').replace('Naver AI Briefing', '네이버 AI 브리핑').replace('Naver AI Tab', '네이버 AI탭').replace('Claude Haiku 5.5', 'Claude').replace('GPT-6 Luna', 'ChatGPT'))}</span>`).join('')}</div>
     <ol class="items">${c.items.map((it) => itemHTML(it, c, rel)).join('')}</ol>
-    <p class="stamps">${weekTag(c, '순위')} <span class="stamp">AI별 언급 ${md(c.window?.from_week || '')}~${md(c.window?.to_week || '')} 4주 합계</span> <span class="stamp">안전 자료 ${esc(safetyStamp)}</span></p>
+    <p class="stamps">${apiStamp(rel, [`/categories/${c.key}/rankings`, `/categories/${c.key}/matrix`, `/categories/${c.key}/history`])} ${weekTag(c, '순위')} <span class="stamp">AI별 언급 ${md(c.window?.from_week || '')}~${md(c.window?.to_week || '')} 4주 합계</span> <span class="stamp">안전 자료 ${esc(safetyStamp)}</span></p>
   </section>
   ${questionsHTML(c)}
   ${sourcesHTML(c)}
@@ -492,8 +502,8 @@ for (const c of cats) {
   <p class="crumb"><a href="${rel}">홈</a> › <a href="${rel}${pathCat(c.key)}">${esc(c.name)}</a></p>
   ${slip(it, c, rel, '점검 결과').replace('<h3 class="slip-name">', '<h1 class="slip-name">').replace(/<\/a><\/h3>/, '</a></h1>')}
   <section class="block" data-block="cells-${esc(it.slug)}"><h2>AI 서비스별 언급 (4주)</h2>${cellRow(it)}<div class="legend" aria-hidden="true"><span>칸 순서</span>${c.surfaces.map((s, i) => `<span>${i + 1} ${esc(s.name)}</span>`).join('')}</div>
-    <p class="stamps"><span class="stamp">집계 ${md(c.window?.from_week || '')}~${md(c.window?.to_week || '')} · <a href="${grEnt(it.slug)}" rel="noopener">GenRank.com 브랜드 페이지</a></span></p></section><!--/db-->
-  <section class="block" data-block="hist-${esc(it.slug)}"><h2>순위 추이</h2>${hist}<p class="stamps">${weekTag(c, '최근')} <a class="stamp" href="${grCat(c.key)}" rel="noopener">GenRank.com 카테고리 순위 ↗</a></p></section><!--/db-->
+    <p class="stamps">${apiStamp(rel, [`/categories/${c.key}/matrix`])} <span class="stamp">집계 ${md(c.window?.from_week || '')}~${md(c.window?.to_week || '')} · <a href="${grEnt(it.slug)}" rel="noopener">GenRank.com 브랜드 페이지</a></span></p></section><!--/db-->
+  <section class="block" data-block="hist-${esc(it.slug)}"><h2>순위 추이</h2>${hist}<p class="stamps">${apiStamp(rel, [`/categories/${c.key}/history`])} ${weekTag(c, '최근')} <a class="stamp" href="${grCat(c.key)}" rel="noopener">GenRank.com 카테고리 순위 ↗</a></p></section><!--/db-->
   <section class="block" id="safety" data-block="safety-${esc(it.slug)}"><h2>안전 이력</h2>${safetyBlock(it, { open: true, limit: 12 })}<p class="stamps"><span class="stamp">안전 자료 ${esc(safetyStamp)}</span> <a class="stamp" href="${grEnt(it.slug)}" rel="noopener">AI 언급: GenRank.com ↗</a></p></section><!--/db-->
 </main>`;
     const desc = `${it.name}: ${c.name} AI 추천 ${it.rank}위(GenRank.com ${c.ed} 주), AI 6곳 중 ${it.agree.count}곳 언급. ${line.plain}`;
