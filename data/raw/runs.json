@@ -8,9 +8,9 @@
   }
  },
  "status": 200,
- "etag": "W/\"irXChVf-VTvlqrCG7o7QHdNu\"",
- "quota_remaining_today": "35",
- "fetched_at": "2026-12-27 22:23:33 KST",
+ "etag": "W/\"AKNPw88x1V5iYPvw0GKG4bE5\"",
+ "quota_remaining_today": "999",
+ "fetched_at": "2026-12-28 06:03:09 KST",
  "response": {
   "meta": {
    "api_version": "v2",
@@ -20,9 +20,26 @@
    "methodology_version": "7.3",
    "week_start": null,
    "measured_at": null,
-   "generated_at": "2026-12-27T13:21:17.293Z"
+   "generated_at": "2026-12-27T21:02:02.645Z"
   },
   "runs": [
+   {
+    "id": "244fe5df-c29a-4ff1-b91b-587316979908",
+    "week_start": "2026-12-27",
+    "scope": "national",
+    "language": "ko",
+    "trigger_type": "manual",
+    "status": "failed",
+    "questions_total": 3,
+    "questions_completed": 0,
+    "started_at": "2026-12-27T18:01:22.725009+00:00",
+    "completed_at": null,
+    "routes": {
+     "batch": 0,
+     "direct": 0,
+     "openrouter": 6
+    }
+   },
    {
     "id": "e8c787a3-21b4-4abf-bd0e-cc07c11897cf",
     "week_start": "2026-12-27",

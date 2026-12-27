@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27",
+ "generated_at": "2026-12-28",
  "sources": [
   {
    "id": "kats_kr",
@@ -10,7 +10,7 @@
    "license": "공공데이터포털 이용허락범위 제한 없음 (무료)",
    "from": "2019-10-22",
    "to": "2022-07-26",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "rows": 881
   },
   {
@@ -22,7 +22,7 @@
    "license": "공공데이터포털 이용허락범위 제한 없음 (무료)",
    "from": "2019-10-01",
    "to": "2021-07-14",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "rows": 2566
   },
   {
@@ -32,7 +32,7 @@
    "org": "미국 소비자제품안전위원회(CPSC)",
    "url": "https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information",
    "license": "미국 연방정부 공개 자료 (API 키 없이 공개 제공)",
-   "checked": "2026-12-27",
+   "checked": "2026-12-28",
    "to": "2026-11-05",
    "calls": 37
   }
