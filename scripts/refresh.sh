@@ -13,7 +13,7 @@ node scripts/fetch-data.mjs
 node scripts/fetch-safety.mjs
 node scripts/log-refresh.mjs --by="${REFRESH_BY:-hark-scheduled}"
 node scripts/build.mjs
-python3 scripts/make-assets.py
+python3 scripts/make-assets.py || echo "share cards / heading font subset not rebuilt (needs Pillow, fontTools, brotli and the OFL fonts in ~/.fonts); keeping the committed ones"
 node scripts/test-calc.mjs
 if [[ "${1:-}" == "--push" ]]; then
   git add -A data c b og index.html list sitemap.xml robots.txt assets/fonts
