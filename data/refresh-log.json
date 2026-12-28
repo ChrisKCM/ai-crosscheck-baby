@@ -31,6 +31,16 @@
    "genrank_fetched_at": "2026-12-27T13:24:12.680Z",
    "cpsc_checked": "2026-12-28",
    "recall_records_matched": 167
+  },
+  {
+   "at": "2026-12-28 10:58 KST",
+   "by": "github-actions",
+   "genrank_week": "2026-12-27",
+   "genrank_edition": "2026-53",
+   "genrank_new_week": false,
+   "genrank_fetched_at": "2026-12-27T13:24:12.680Z",
+   "cpsc_checked": "2026-12-28",
+   "recall_records_matched": 167
   }
  ],
  "schedule": {
