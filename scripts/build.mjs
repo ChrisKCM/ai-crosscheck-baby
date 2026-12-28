@@ -85,6 +85,20 @@ for (const c of manifest.categories) {
     surfaces, items, sum: summarize(rows, mrow), citations: d.citations, questions, histWeeks: (d.history?.weeks || []).map((w) => w.week_start),
   });
 }
+// ---------- data health (화면 상태 처리: 빈 결과 · 오래된 자료) ----------
+// A category whose GenRank.com rankings came back empty has no page this week; scripts/fetch-data.mjs already kept the
+// previous week's file when it had one (data/api-status.json). The result goes to site.health and <body data-health>,
+// and assets/states.js renderStaleNotice() tells the visitor. Printed here so the build log shows it too.
+const apiStatus = existsSync(new URL('data/api-status.json', root)) ? await readJSON('data/api-status.json') : { categories: {} };
+const missingCats = cats.filter((c) => !c.items.length).map((c) => ({ key: c.key, name: c.name, kept: false }));
+for (const m of missingCats) console.warn(`[data health] EMPTY ${m.key}: no ranked brands in the snapshot -> page left out of this build`);
+cats.splice(0, cats.length, ...cats.filter((c) => c.items.length));
+if (!cats.length) { console.error('[data health] every category is empty; nothing built, the deployed pages stay as they were'); process.exit(1); }
+const keptCats = Object.entries(apiStatus.categories || {}).filter(([, v]) => v.kept_previous).map(([key, v]) => ({ key, name: cats.find((c) => c.key === key)?.name || key, kept: true, week: v.kept_week }));
+for (const k of keptCats) console.warn(`[data health] ${k.key}: GenRank.com answer was empty/failed this week -> showing week ${k.week}`);
+const health = { emptyCats: [...keptCats, ...missingCats], apiErrors: Object.entries(apiStatus.categories || {}).filter(([, v]) => v.status !== 'ok').map(([key, v]) => ({ key, status: v.status })) };
+console.log(`[data health] ${cats.length} categories with data, ${health.emptyCats.length} empty/kept, api errors ${health.apiErrors.length}`);
+
 for (const c of cats) c.head = headlineFor(c);
 const fact = globalFact(cats);
 const week = cats[0]?.week;
@@ -167,10 +181,13 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta name="twitter:image" content="${SITE}${og}">
 <meta name="theme-color" content="#f3efe4">
 <link rel="icon" href="${rel}assets/icon.svg" type="image/svg+xml">
+<!-- Pretendard (SIL OFL 1.1), Korean web font for body text; dynamic subset so a phone loads only the glyphs on screen -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="${rel}assets/style.css">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head>
-<body data-root="${rel}" data-site="${SITE}">
+<body data-root="${rel}" data-site="${SITE}" data-week="${esc(week)}" data-edition="${esc(ED)}" data-health="${esc(JSON.stringify({ emptyCats: health.emptyCats }))}">
 <a class="skip" href="#main">본문 바로가기</a>
 ${manifest.mock ? '<div class="mock">개발용 가짜 데이터 화면입니다.</div>' : ''}
 <header class="mast">
@@ -179,6 +196,7 @@ ${manifest.mock ? '<div class="mock">개발용 가짜 데이터 화면입니다.
     <a class="mast-list" href="${rel}list/">내 후보 <b id="navCount">0</b></a>
   </div>
 </header>
+<div id="dataState" class="wrap data-state" aria-live="polite" hidden></div>
 ${body}
 <footer class="foot">
   <div class="wrap">
@@ -391,7 +409,7 @@ const quick = [...new Map(cats.filter((c) => c.head.target).map((c) => [c.head.t
       <p class="rc-head">${c.head.html}</p>
       <p class="rc-links"><a href="${pathCat(c.key)}">점검표 열기 →</a><a href="${grCat(c.key)}" rel="noopener">GenRank.com 순위 ↗</a><a href="${grWeek(c.key, c.week)}" rel="noopener">${c.ed} 주 에디션 ↗</a></p>
     </li><!--/db-->`;
-    }).join('')}</ol>
+    }).join('')}${missingCats.map((m) => `<li class="rc state state-empty" data-state="empty" data-block="cat-${m.key}"><span class="rc-name">${esc(SHORT_CAT[m.key] || m.name)}</span><p class="rc-head">이번 주 GenRank.com 측정 자료가 비어 있어 점검표를 잠시 뺐어요.</p><p class="rc-links"><a href="${grCat(m.key)}" rel="noopener">GenRank.com 순위 ↗</a></p></li><!--/db-->`).join('')}</ol>
   </section>
 
   <section class="block back" aria-labelledby="back-h">
@@ -545,7 +563,7 @@ const aliasOf = (it) => {
   return [...new Set([it.brandName, ...(b.kr_brand || []), ...(b.en || [])].filter(Boolean))];
 };
 const site = {
-  week, edition: ED, generated: manifest.generated_at, mock: !!manifest.mock, safetyStamp, site: SITE,
+  week, edition: ED, generated: manifest.generated_at, health, mock: !!manifest.mock, safetyStamp, site: SITE,
   refreshed: lastRefresh?.at || null, next: nextRefresh,
   cats: cats.map((c) => ({ key: c.key, name: c.name, short: c.short, week: c.week, ed: c.ed, words: CAT_WORDS[c.key] || [], page: pathCat(c.key), gr: grCat(c.key), grWeek: grWeek(c.key, c.week), head: c.head.plain, recalls: c.items.filter((x) => x.safety?.child).length, n: c.items.length, top: c.items.filter((x) => ownChild(x).length).slice(0, 3).map((x) => x.slug) })),
   items: Object.fromEntries(cats.flatMap((c) => c.items.map((it) => [it.slug, {

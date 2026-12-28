@@ -64,6 +64,52 @@ AI 답에는 리콜·인증 같은 안전 정보가 거의 나오지 않습니�
 - **브랜드 페이지** `/b/{slug}/` (79개): 점검 결과 카드, AI별 언급, 8주 순위표, 안전 이력 전체.
 - **내 후보** `/list/`: 이 기기에 저장한 후보, `?p=` 공유 링크, 다음 주 변화 표시.
 
+## 화면 상태 처리 (빈 결과·느린 응답·오류)
+결과가 아닌 모든 상태를 화면에 글로 알리고, 다음에 할 일을 버튼·링크로 줍니다. 상태 화면은 한 파일 [`assets/states.js`](assets/states.js)의 함수 네 개가 그립니다.
+
+| 상태 | 언제 | 화면에 보이는 것 | 코드 |
+|---|---|---|---|
+| **빈 결과** | 검색어가 브랜드 79개·카테고리 8개 어디에도 안 맞을 때 | 「○○」은(는) 이번 주 AI 추천 상위 10에 없어요 + 리콜과는 상관없다는 설명 + 비슷한 이름 + 카테고리 8개 버튼 + 소비자24에서 그 이름으로 리콜 찾기 | [`renderEmptyState`](assets/states.js#L65) ← [`app.js` none()](assets/app.js#L163) |
+| **빈 결과** (내 후보) | 저장한 후보가 0개 | 아직 저장한 후보가 없어요 + 찾으러 가기 버튼 | [`app.js`](assets/app.js#L264) |
+| **느린 응답** | 점검 자료(`data/site.json`)가 150ms 안에 안 올 때 | 즉시 스켈레톤 → 0.6초 뒤 "불러오는 중이에요…" → 4초 뒤 "연결이 느려요, 카테고리 점검표를 먼저 보세요" | [`renderLoadingState`](assets/states.js#L46) ← [`withLoading()`](assets/app.js#L171), [내 후보](assets/app.js#L228) |
+| **오류** | 오프라인 · 10초 시간 초과 · HTTP 오류 · 깨진/빈 JSON | 원인별 한 줄 설명(`offline`/`timeout`/`http`/`data`) + **다시 시도** 버튼 + 카테고리 점검표 링크 | [`renderErrorState`](assets/states.js#L81), [`classifyError`](assets/states.js#L24) ← [`getJSON()`](assets/app.js#L16), [`checkSite()`](assets/app.js#L30) |
+| **오래된 자료** | 측정 주가 14일(`STALE_DAYS`) 넘게 지났거나, 측정 주 정보가 없을 때 (방문자 기기 시각으로 계산, 주간 갱신이 멈춰도 뜸) | 화면 위 노란 "자료 안내" 띠 + 갱신 기록 링크 | [`renderStaleNotice`](assets/states.js#L106) ← [`app.js`](assets/app.js#L40), 자리 `#dataState` ([`build.mjs`](scripts/build.mjs#L199)) |
+| **빠진 자료** | 이번 주 GenRank.com 응답이 빈 카테고리 | 지난 주 자료로 보여 준다는 안내, 지난 자료도 없으면 첫 화면 점검표에 "잠시 뺐어요" 줄 | [`build.mjs` data health](scripts/build.mjs#L88), [빈 줄](scripts/build.mjs#L412) |
+
+**GenRank.com API 클라이언트 쪽 (빌드 로그)** — 브라우저는 API를 부르지 않으므로, API의 빈 응답·오류는 주간 수집 단계에서 처리하고 로그로 남깁니다.
+- [`src/genrank-api.mjs`](src/genrank-api.mjs): 429/503은 `Retry-After`만큼 기다려 재시도, 네트워크 오류는 3회 재시도, 일일 한도 초과(`QUOTA_EXCEEDED`)와 그 밖의 4xx는 `{status} {code} {error} on {path}` 오류로 멈춤.
+- [`scripts/fetch-data.mjs`](scripts/fetch-data.mjs#L23) `fetchCategorySafe()`: 카테고리마다 따로 잡아서, **빈 결과**(rankings 0개, [L43](scripts/fetch-data.mjs#L43))나 **오류**가 나면 지난 주 파일을 그대로 두고 `[GenRank.com API] EMPTY|ERROR {key}: … -> kept previous snapshot (week …)`를 출력, `data/api-status.json`에 기록. 모든 카테고리가 실패하면 `data/manifest.json`을 건드리지 않고 종료([L119](scripts/fetch-data.mjs#L119)).
+- [`scripts/build.mjs`](scripts/build.mjs#L88): `data/api-status.json`과 스냅샷을 읽어 `[data health] 8 categories with data, 0 empty/kept, api errors 0` 줄을 빌드 로그에 찍고, 결과를 `data/site.json`의 `health`와 페이지 `<body data-health>`에 넣어 화면 안내로 이어 줍니다.
+- 테스트: [`scripts/test-calc.mjs`](scripts/test-calc.mjs) 마지막 블록이 상태 함수 4개, 오류 분류, 자료 나이 계산, `#dataState` 자리를 확인합니다.
+
+| 빈 결과 | 오류 + 다시 시도 | 느린 응답 | 오래된 자료 |
+|---|---|---|---|
+| <img src="docs/screenshots/mobile-3-empty.png" width="180" alt="빈 결과 화면"> | <img src="docs/screenshots/mobile-4-error.png" width="180" alt="오류 화면"> | <img src="docs/screenshots/mobile-5-slow.png" width="180" alt="느린 응답 화면"> | <img src="docs/screenshots/mobile-6-stale.png" width="180" alt="오래된 자료 안내"> |
+
+## 모바일 디자인
+휴대폰(360–430px)을 먼저 정하고 넓은 화면으로 늘렸습니다. 색·글자 크기·간격·터치 크기는 모두 [`assets/style.css`](assets/style.css#L8) 맨 위 `:root` 토큰 한 곳에서 정하고, 나머지 규칙은 토큰만 씁니다.
+
+| 토큰 | 값 | 쓰임 |
+|---|---|---|
+| `--paper` / `--slip` / `--ink` | `#f3efe4` / `#fffefa` / `#1a1915` | 종이 바탕 · 점검표 카드 · 먹색 글자와 테두리 |
+| `--red` / `--amber` / `--green` | `#b3301a` / `#8a5a00` / `#2d6436` | 판정 도장: 리콜 기록 / 오래되었거나 관련 기록 / 일치 기록 없음 (모두 바탕과 명도 대비 4.5:1 이상) |
+| `--sans` | Pretendard Variable (SIL OFL 1.1, jsDelivr CDN, dynamic subset) | 본문 한글 글꼴 |
+| `--head` | Noto Sans KR 800 서브셋 (SIL OFL 1.1, 저장소 안 `assets/fonts/`) | 제목·제품명·순위 숫자 |
+| `--fs-xs … --fs-2xl` | 12 · 13 · 14.5 · 16 · 18 · 22 · 26px | 글자 크기 단계 (휴대폰 최소 12px, 입력칸 16px로 iOS 확대 방지) |
+| `--lh-tight` / `--lh-text` | 1.3 / 1.6 | 제목 / 본문 줄 간격 |
+| `--s1 … --s7` | 4 · 8 · 12 · 16 · 24 · 32 · 48px | 4px 단위 간격 |
+| `--tap` | 44px | 버튼·칩·탭·링크 버튼 최소 터치 높이 (작은 글자 링크도 44px 터치 영역) |
+| `--measure` | 34em | 문단 최대 줄 길이 |
+| `--gutter` | `max(16px, env(safe-area-inset-*))` | 노치·둥근 모서리 안전 여백 (`viewport-fit=cover`), 하단은 `safe-area-inset-bottom` |
+
+- **결과 화면 정보 순서**: 무엇을 점검했는지(카테고리 · 측정 주) → 제품명 → AI 추천 n/6곳과 순위 → 리콜 판정 도장 → 근거 한 문장 → 다음 행동 4개(2×2 버튼, 각 44px 이상). 휴대폰에서 스크롤 없이 한 카드에 들어옵니다.
+- **가로 스크롤 없음**: 긴 영문 제품명·URL은 `overflow-wrap: anywhere`, 표는 자체 가로 스크롤, `html, body { overflow-x: clip }`. 360 · 390 · 430px에서 홈·카테고리·브랜드·내 후보 페이지 모두 `scrollWidth == 화면 폭`을 헤드리스 Chromium으로 확인했습니다.
+- 스크린숏(390×844, 2배율, [`scripts/mobile-screenshots.py`](scripts/mobile-screenshots.py)로 다시 만들 수 있음):
+
+| 첫 화면 | 점검 결과 | 빈 결과 |
+|---|---|---|
+| <img src="docs/screenshots/mobile-1-home.png" width="240" alt="휴대폰 첫 화면"> | <img src="docs/screenshots/mobile-2-result.png" width="240" alt="휴대폰 점검 결과"> | <img src="docs/screenshots/mobile-3-empty.png" width="240" alt="휴대폰 빈 결과"> |
+
 ## GenRank.com 연결
 데이터를 보여 주는 모든 블록에 GenRank.com 페이지 링크와 측정 주(예: `GenRank.com 2026-53 주`)를 붙입니다. 쓰는 주소(2026-12-27 GenRank.com에서 직접 열어 확인):
 
@@ -125,6 +171,9 @@ scripts/make-assets.py     og/*.png 공유 그림, 제목용 글꼴 서브셋 (P
 scripts/refresh.sh         위 단계를 순서대로 + 테스트 (+ --push)
 scripts/test-calc.mjs      계산·이름 맞추기·문구·빌드 결과·GenRank.com 링크·메타 테스트
 assets/app.js              "지금 사려는 것" 검색, 후보 저장·공유, 읽는 법 (브라우저는 API를 부르지 않음)
+assets/states.js           화면 상태: 빈 결과 · 느린 응답 · 오류 · 오래된 자료 (renderEmptyState 등)
+assets/style.css           디자인 토큰(:root) + 모바일 우선 스타일
+docs/screenshots/          휴대폰 390×844 스크린숏
 ```
 
 ## 검색 노출
@@ -140,7 +189,7 @@ node scripts/test-calc.mjs           # 테스트만
 ```
 
 ## 디자인·글꼴·라이선스
-"구매 전 안전 점검표" 콘셉트: 영수증처럼 점선 이음줄과 절취선, 판정마다 도장 하나(빨강 = 리콜 기록, 황색 = 오래되었거나 관련 기록, 초록 = 일치 기록 없음). 휴대폰 390px과 데스크톱에서 확인했습니다. 코드 MIT. 데이터는 GenRank.com 이용약관(출처 표기 "출처: GenRank.com", 지수 재배포 금지 — 카테고리별 상위 10개만 씀)을 따릅니다. 제목 글꼴은 Noto Sans KR(SIL OFL 1.1, `assets/fonts/OFL-NotoSansKR.txt`) 서브셋, 공유 그림 글자는 Pretendard(SIL OFL 1.1)로 그렸습니다. 이 서비스는 GenRank.com·국가기술표준원·CPSC가 운영하거나 보증하지 않습니다.
+"구매 전 안전 점검표" 콘셉트: 영수증처럼 점선 이음줄과 절취선, 판정마다 도장 하나(빨강 = 리콜 기록, 황색 = 오래되었거나 관련 기록, 초록 = 일치 기록 없음). 휴대폰 360·390·430px과 데스크톱에서 확인했습니다(자세히는 "모바일 디자인"). 코드 MIT. 데이터는 GenRank.com 이용약관(출처 표기 "출처: GenRank.com", 지수 재배포 금지 — 카테고리별 상위 10개만 씀)을 따릅니다. 제목 글꼴은 Noto Sans KR(SIL OFL 1.1, `assets/fonts/OFL-NotoSansKR.txt`) 서브셋, 본문 글꼴은 Pretendard(SIL OFL 1.1, jsDelivr CDN), 공유 그림 글자는 Pretendard(SIL OFL 1.1)로 그렸습니다. 이 서비스는 GenRank.com·국가기술표준원·CPSC가 운영하거나 보증하지 않습니다.
 
 ## AI 사용 고지
 [AI_USAGE.md](AI_USAGE.md) 참고.

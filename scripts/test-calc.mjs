@@ -193,3 +193,28 @@ import { execSync } from 'node:child_process';
   }
   console.log(`API provenance tests passed: ${n} raw GenRank.com API answers match the snapshot; no key in ${tracked.length} files`);
 }
+
+// ---------- 화면 상태 처리 (assets/states.js): empty · slow · error · stale ----------
+{
+  const states = await import('../assets/states.js');
+  for (const fn of ['renderLoadingState', 'renderEmptyState', 'renderErrorState', 'renderStaleNotice', 'classifyError']) {
+    assert.equal(typeof states[fn], 'function', `assets/states.js exports ${fn}`);
+  }
+  assert.equal(states.classifyError({ kind: 'offline' }), 'offline');
+  assert.equal(states.classifyError(new Error('응답이 10초 넘게 없어요')), 'timeout');
+  assert.equal(states.classifyError(new Error('HTTP 503')), 'http');
+  assert.equal(states.classifyError(new Error('Unexpected token < in JSON')), 'data');
+  const wk = Date.parse('2026-12-27T00:00:00+09:00');
+  assert.equal(states.dataAgeDays({ week: '2026-12-27' }, wk + 3 * 864e5), 3);
+  assert.equal(states.dataAgeDays({}, wk), null, 'missing week → null → "측정 주 정보가 없어요" notice');
+  assert.ok(states.dataAgeDays({ week: '2026-12-27' }, wk + 20 * 864e5) > states.STALE_DAYS, 'stale after STALE_DAYS');
+  const { readFileSync: rf } = await import('node:fs');
+  const home = rf(new URL('../index.html', import.meta.url), 'utf8');
+  assert.ok(home.includes('id="dataState"') && home.includes('data-health='), 'every page has the stale-data slot and build health');
+  assert.ok(home.includes('pretendard'), 'Pretendard web font linked');
+  const app = rf(new URL('../assets/app.js', import.meta.url), 'utf8');
+  for (const fn of ['renderLoadingState(', 'renderEmptyState(', 'renderErrorState(', 'renderStaleNotice(']) assert.ok(app.includes(fn), `app.js uses ${fn}`);
+  const site = JSON.parse(rf(new URL('../data/site.json', import.meta.url), 'utf8'));
+  assert.ok(site.health && Array.isArray(site.health.emptyCats), 'site.json carries health');
+  console.log('screen state tests passed: empty, slow, error, stale');
+}

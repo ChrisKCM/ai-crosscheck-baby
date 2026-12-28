@@ -9,21 +9,35 @@ const ROOT = document.body.dataset.root || '';
 const LS = 'gr-crosscheck-list-v2';
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const md = (iso) => { if (!iso) return ''; const [y, m, d] = String(iso).split('-'); return `${y}.${Number(m)}.${Number(d)}`; };
+import { renderLoadingState, renderEmptyState, renderErrorState, renderStaleNotice } from './states.js';   // 화면 상태 처리
 const norm = (t) => String(t || '').toLowerCase().normalize('NFC').replace(/[\s()·\-_.,'"/]+/g, '');
 
+/** fetch + JSON with a 10 s timeout. Errors carry err.kind (offline | timeout | http | data) for renderErrorState(). */
 export async function getJSON(url, ms = 10000) {
+  const fail = (kind, message) => Object.assign(new Error(message), { kind });
+  if (navigator.onLine === false) throw fail('offline', '오프라인');
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
   try {
-    const r = await fetch(url, { signal: ctrl.signal, cache: 'no-cache' });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return await r.json();
-  } catch (e) {
-    throw new Error(e.name === 'AbortError' ? '응답이 10초 넘게 없어요' : e.message);
+    let r;
+    try { r = await fetch(url, { signal: ctrl.signal, cache: 'no-cache' }); }
+    catch (e) { throw e.name === 'AbortError' ? fail('timeout', '응답이 10초 넘게 없어요') : fail(navigator.onLine === false ? 'offline' : 'http', e.message); }
+    if (!r.ok) throw fail('http', `HTTP ${r.status}`);
+    try { return await r.json(); } catch { throw fail('data', '자료 파일을 읽을 수 없어요 (JSON)'); }
   } finally { clearTimeout(timer); }
 }
+/** The weekly snapshot must have a week and at least one category with brands; otherwise it is treated as broken data. */
+function checkSite(site) {
+  const n = site && site.items ? Object.keys(site.items).length : 0;
+  if (!site || !Array.isArray(site.cats) || !site.cats.length || !n) throw Object.assign(new Error('점검 자료가 비어 있어요 (site.json)'), { kind: 'data' });
+  return site;
+}
 let sitePromise = null;
-const loadSite = () => (sitePromise ||= getJSON(`${ROOT}data/site.json`).catch((e) => { sitePromise = null; throw e; }));
+const loadSite = () => (sitePromise ||= getJSON(`${ROOT}data/site.json`).then(checkSite).catch((e) => { sitePromise = null; throw e; }));
+// 오래된 자료 안내: every page carries the data week and build health on <body> and an empty #dataState slot under
+// the masthead (scripts/build.mjs page()), so the notice needs no extra download and still appears if the weekly
+// refresh stops running (the age is counted on the visitor's clock).
+try { renderStaleNotice({ week: document.body.dataset.week, edition: document.body.dataset.edition, health: JSON.parse(document.body.dataset.health || '{}') }); } catch { /* notice is optional */ }
 
 const load = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
 const save = (l) => { try { localStorage.setItem(LS, JSON.stringify(l)); } catch { /* private mode: list lives for this page only */ } };
@@ -145,10 +159,20 @@ async function finder() {
     const u = new URL(location.href); u.searchParams.set('q', r.label); history.replaceState(null, '', u);
     slot.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
-  const none = (q) => {
-    slot.innerHTML = `<div class="empty"><b>「${esc(q)}」은(는) 이번 주 AI 추천 상위 10에 없어요.</b><br>AI가 자주 추천하지 않았다는 뜻이고, 리콜 여부와는 상관없어요. 리콜은 <a href="https://www.consumer.go.kr/user/ftc/consumer/recallInfo/621/selectRecallInfoInternalList.do" rel="noopener">소비자24 리콜정보</a>에서 이름으로 찾아보세요. 카테고리 이름(예: 카시트, 젖병)으로 다시 찾아도 돼요.</div>`;
+  // 빈 결과 → renderEmptyState (assets/states.js): close names = items sharing the first 2 letters, + all categories.
+  const none = (q, site) => {
+    const head = norm(q).slice(0, 2);
+    const close = head.length < 2 ? [] : Object.values(site.items).filter((x) => [x.name, ...(x.alias || [])].some((w) => norm(w).includes(head))).slice(0, 4);
+    renderEmptyState(slot, q, { site, close });
   };
-  const fail = (e) => { slot.innerHTML = `<div class="err">점검 자료를 불러오지 못했어요 (${esc(e.message)}). 아래 카테고리 점검표는 그대로 쓸 수 있어요. <button type="button" id="retry">다시 시도</button></div>`; $('#retry').onclick = () => form.requestSubmit(); };
+  // 오류 → renderErrorState with a 다시 시도 button that runs the same search again.
+  const fail = (e) => renderErrorState(slot, e, { onRetry: () => form.requestSubmit() });
+  // 느린 응답 → renderLoadingState only when the data is not in memory yet (first search on a slow connection).
+  const withLoading = async () => {
+    let stop = () => {}; let pending = true;
+    const t = setTimeout(() => { if (pending) stop = renderLoadingState(slot); }, 150);
+    try { return await loadSite(); } finally { pending = false; clearTimeout(t); stop(); }
+  };
   const render = () => {
     list.innerHTML = results.map((r, i) => `<li role="option" id="sg-${i}" aria-selected="${i === active}" data-i="${i}"><b>${esc(r.label)}</b><span>${esc(r.sub)}</span></li>`).join('');
     list.hidden = !results.length; input.setAttribute('aria-expanded', String(!!results.length));
@@ -167,17 +191,17 @@ async function finder() {
   list.addEventListener('click', async (e) => {
     const li = e.target.closest('li'); if (!li) return;
     const r = results[Number(li.dataset.i)]; input.value = r.label; close();
-    show(r, await loadSite());
+    try { show(r, await withLoading()); } catch (err) { fail(err); }
   });
   input.addEventListener('blur', () => setTimeout(close, 120));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const q = input.value.trim(); if (!q) { input.focus(); return; }
     try {
-      const site = await loadSite();
+      const site = await withLoading();
       const r = active >= 0 ? results[active] : search(site, q)[0];
       close();
-      if (r) { input.value = r.label; show(r, site); } else none(q);
+      if (r) { input.value = r.label; show(r, site); } else none(q, site);
     } catch (err) { fail(err); }
   });
   form.addEventListener('click', async (e) => {
@@ -201,12 +225,14 @@ async function listPage() {
   const params = new URLSearchParams(location.search);
   const shared = (params.get('p') || '').split(',').map((s) => s.trim()).filter(Boolean);
   let site;
+  const stop = renderLoadingState(status, { label: '후보 정보를 불러오는 중이에요' });   // 느린 응답
   try { site = await loadSite(); }
   catch (e) {
-    status.innerHTML = `<div class="err">후보 정보를 불러오지 못했어요 (${esc(e.message)}). 네트워크를 확인한 뒤 <button type="button" id="retry">다시 시도</button></div>`;
-    $('#retry').onclick = () => { status.innerHTML = '<div class="skel"></div>'; listPage(); };
+    stop();
+    renderErrorState(status, e, { what: '후보 정보', onRetry: () => listPage() });       // 오류 + 다시 시도
     return;
   }
+  stop();
   // ?add=slug: the "＋ 후보에 담기" link works without JavaScript on the page it came from.
   const add = params.get('add');
   if (add && site.items[add]) {
@@ -234,7 +260,8 @@ async function listPage() {
     : `저장한 후보의 GenRank.com ${site.edition} 주 순위와 리콜 기록이에요. 저장한 뒤 바뀐 점을 표시해요.`;
   const ul = $('#listItems');
   if (!entries.length) {
-    ul.innerHTML = `<li class="empty">아직 저장한 후보가 없어요. <a href="${ROOT}">첫 화면에서 사려는 것을 찾아</a> ＋ 후보에 담기를 눌러 보세요.</li>`;
+    // 빈 결과 (no saved candidates yet)
+    ul.innerHTML = `<li class="state state-empty" data-state="empty"><p class="state-title">아직 저장한 후보가 없어요</p><p class="state-msg">첫 화면에서 사려는 것을 찾고 ＋ 후보에 담기를 누르면 여기에 모여요. 다음 주에 다시 열면 순위 변화와 새 리콜 기록을 알려 드려요.</p><p class="state-act"><a class="act act-gr" href="${ROOT}">사려는 것 찾으러 가기</a></p></li>`;
     return;
   }
   ul.innerHTML = entries.map((e) => {
