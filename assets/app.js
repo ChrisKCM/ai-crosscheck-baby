@@ -118,7 +118,7 @@ async function openSheet(key, fallbackHref) {
     <button class="act act-cmp" type="button" data-cmp="${esc(key)}" aria-pressed="false">＋ 비교함에 담기</button>
     <a class="act act-share" href="${esc(site.site + (b.page || b.catPage))}" data-share data-title="${esc(`${b.name} — ${b.label.badge} (AI 말 바뀜 일지)`)}">공유</a>
     <a class="act act-gr" href="${esc(b.gr)}" rel="noopener">AI 답변 원문 (GenRank) ↗</a>
-    ${b.rec ? `<a class="act act-rec" href="${esc(b.rec)}" rel="noopener">리콜 원문 ↗</a>` : `<a class="act act-rec" href="${ROOT}${esc(b.page || b.catPage)}">${b.page ? '브랜드 일지 전체' : '분야 일지 보기'} →</a>`}
+    ${b.rec ? `<a class="act act-rec" href="${esc(b.rec)}" rel="noopener">리콜 원문 ↗</a>` : `<a class="act act-more" href="${ROOT}${esc(b.page || b.catPage)}">${b.page ? '브랜드 일지 전체' : '분야 일지 보기'} →</a>`}
   </nav>
   <p class="stamps"><a class="stamp" href="${esc(b.grWeek)}" rel="noopener">측정 GenRank.com ${esc(site.edition)} 주 ↗</a></p>`;
   syncButtons();
