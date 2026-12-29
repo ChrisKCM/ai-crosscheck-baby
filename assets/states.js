@@ -1,6 +1,6 @@
 // 화면 상태 처리 — 빈 결과 · 느린 응답 · 오류 · 오래된 자료.
 // Every screen state that is not "here is your result" is drawn by one of the functions below, so the visitor is
-// always told what happened and what to do next. Used by assets/app.js (home search and the 내 후보 page).
+// always told what happened and what to do next. Used by assets/app.js (home search, the brand bottom sheet and the 비교함 page).
 //
 //   renderLoadingState(slot, opts)   느린 응답: skeleton at once, a "불러오는 중" line after 600 ms, a "느린 연결" line after 4 s
 //   renderEmptyState(slot, q, opts)  빈 결과: no brand/category matched → why, close names, the 8 category links, 소비자24
@@ -34,16 +34,16 @@ export function classifyError(err) {
 const ERROR_TEXT = {
   offline: ['인터넷에 연결되어 있지 않아요.', '와이파이나 데이터가 켜져 있는지 확인한 뒤 다시 시도해 주세요.'],
   timeout: ['응답이 10초 넘게 오지 않았어요.', '연결이 느린 것 같아요. 잠시 뒤 다시 시도해 주세요.'],
-  http: ['점검 자료 파일을 받지 못했어요.', '사이트를 새로 배포하는 중일 수 있어요. 1분쯤 뒤 다시 시도해 주세요.'],
-  data: ['점검 자료가 비어 있거나 깨져 있어요.', '이번 주 자료를 다시 만드는 중일 수 있어요. 아래 카테고리 점검표는 지난 빌드 자료로 열려요.'],
-  unknown: ['점검 자료를 불러오지 못했어요.', '잠시 뒤 다시 시도해 주세요.'],
+  http: ['일지 자료 파일을 받지 못했어요.', '사이트를 새로 배포하는 중일 수 있어요. 1분쯤 뒤 다시 시도해 주세요.'],
+  data: ['일지 자료가 비어 있거나 깨져 있어요.', '이번 주 자료를 다시 만드는 중일 수 있어요. 분야별 일지 페이지는 지난 빌드 자료로 열려요.'],
+  unknown: ['일지 자료를 불러오지 못했어요.', '잠시 뒤 다시 시도해 주세요.'],
 };
 
 /**
  * 느린 응답. Shows a skeleton immediately (no blank box), then a status line, then a slow-connection line that points
  * to what works without the data file (the prerendered category pages). Returns stop() — call it when the data arrives.
  */
-export function renderLoadingState(slot, { label = '점검 자료를 불러오는 중이에요' } = {}) {
+export function renderLoadingState(slot, { label = '일지 자료를 불러오는 중이에요' } = {}) {
   if (!slot) return () => {};
   slot.setAttribute('aria-busy', 'true');
   slot.innerHTML = `<div class="state state-loading" data-state="loading" role="status">
@@ -53,7 +53,7 @@ export function renderLoadingState(slot, { label = '점검 자료를 불러오�
   const msg = slot.querySelector('.state-msg');
   const t1 = setTimeout(() => { msg.hidden = false; msg.innerHTML = `<span class="spinner" aria-hidden="true"></span>${esc(label)}…`; }, SLOW_MS);
   const t2 = setTimeout(() => {
-    msg.innerHTML = `<span class="spinner" aria-hidden="true"></span>연결이 느려요. 조금만 더 기다리거나, 아래 <a href="#receipt">카테고리 점검표</a>를 먼저 보세요.`;
+    msg.innerHTML = `<span class="spinner" aria-hidden="true"></span>연결이 느려요. 조금만 더 기다리거나, 아래 <a href="${root()}#diary">이번 주 일기</a>를 먼저 보세요.`;
   }, VERY_SLOW_MS);
   return () => { clearTimeout(t1); clearTimeout(t2); slot.removeAttribute('aria-busy'); };
 }
@@ -66,10 +66,10 @@ export function renderEmptyState(slot, q, { site = null, close = [] } = {}) {
   if (!slot) return;
   const cats = site?.cats || [];
   slot.innerHTML = `<div class="state state-empty" data-state="empty" role="status">
-  <p class="state-title">「${esc(q)}」은(는) 이번 주 AI 추천 상위 10에 없어요</p>
-  <p class="state-msg">AI 답변에 자주 나오지 않았다는 뜻이고, 리콜이 있다 없다와는 상관없어요. 철자를 바꾸거나 품목 이름(예: 카시트, 젖병)으로 다시 찾아보세요.</p>
+  <p class="state-title">「${esc(q)}」은(는) 이번 주 AI 일지에 없어요</p>
+  <p class="state-msg">최근 몇 주 동안 AI 2곳 이상이 같은 주에 말한 적이 없다는 뜻이고, 품질·리콜과는 상관없어요. 철자를 바꾸거나 품목 이름(예: 카시트, 젖병)으로 다시 찾아보세요.</p>
   ${close.length ? `<p class="state-sub">비슷한 이름</p><p class="finder-try">${close.map((x) => `<a class="try" href="${root()}${esc(x.page)}" data-q="${esc(x.name)}">${esc(x.name)}</a>`).join('')}</p>` : ''}
-  ${cats.length ? `<p class="state-sub">카테고리로 보기</p><p class="finder-try">${cats.map((c) => `<a class="try" href="${root()}${esc(c.page)}">${esc(c.short)}</a>`).join('')}</p>` : ''}
+  ${cats.length ? `<p class="state-sub">분야별 일지로 보기</p><p class="finder-try">${cats.map((c) => `<a class="try" href="${root()}${esc(c.page)}">${esc(c.short)}</a>`).join('')}</p>` : ''}
   <p class="state-act"><a class="act act-rec" href="${CONSUMER24}" rel="noopener">소비자24에서 「${esc(q)}」 리콜 찾기 ↗</a></p>
 </div>`;
 }
@@ -78,15 +78,15 @@ export function renderEmptyState(slot, q, { site = null, close = [] } = {}) {
  * 오류. data/site.json could not be loaded or is unusable. Plain reason by kind + a 다시 시도 button that calls onRetry.
  * The prerendered pages still work, so the message also says where to go meanwhile.
  */
-export function renderErrorState(slot, err, { onRetry = null, what = '점검 자료' } = {}) {
+export function renderErrorState(slot, err, { onRetry = null, what = '일지 자료' } = {}) {
   if (!slot) return;
   const kind = classifyError(err);
   const [title, hint] = ERROR_TEXT[kind] || ERROR_TEXT.unknown;
   slot.removeAttribute('aria-busy');
   slot.innerHTML = `<div class="state state-error" data-state="error" data-kind="${esc(kind)}" role="alert">
-  <p class="state-title">${esc(title.replace('점검 자료', what))}</p>
+  <p class="state-title">${esc(title.replace('일지 자료', what))}</p>
   <p class="state-msg">${esc(hint)} <span class="muted small">(${esc(err?.message || kind)})</span></p>
-  <p class="state-act">${onRetry ? '<button type="button" class="primary state-retry">다시 시도</button>' : ''}<a class="act" href="${root()}#receipt">카테고리 점검표 보기</a></p>
+  <p class="state-act">${onRetry ? '<button type="button" class="primary state-retry">다시 시도</button>' : ''}<a class="act" href="${root()}#diary">이번 주 일기 보기</a></p>
 </div>`;
   const b = slot.querySelector('.state-retry');
   if (b && onRetry) b.addEventListener('click', () => onRetry(), { once: true });
@@ -109,7 +109,7 @@ export function renderStaleNotice(site, { into = document.getElementById('dataSt
   const empty = site.health?.emptyCats || [];
   const lines = [];
   if (age === null) lines.push('이번 주 측정 주 정보가 없어 지난 빌드 자료를 보여 드려요.');
-  else if (age > STALE_DAYS) lines.push(`GenRank.com ${esc(site.edition)} 주 자료예요. ${age}일 동안 새 측정이 반영되지 않아, 순위가 지금과 다를 수 있어요.`);
+  else if (age > STALE_DAYS) lines.push(`GenRank.com ${esc(site.edition)} 주 자료예요. ${age}일 동안 새 측정이 반영되지 않아, AI 답이 지금과 다를 수 있어요.`);
   const kept = empty.filter((c) => c.kept), gone = empty.filter((c) => !c.kept);
   if (kept.length) lines.push(`이번 주 GenRank.com 응답이 비어 있거나 실패한 카테고리(${kept.map((c) => esc(c.name)).join(', ')})는 지난 주 자료로 보여 드려요.`);
   if (gone.length) lines.push(`${gone.map((c) => esc(c.name)).join(', ')} 카테고리는 이번 주 측정 자료가 없어 잠시 뺐어요.`);

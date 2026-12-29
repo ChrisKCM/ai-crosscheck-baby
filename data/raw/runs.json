@@ -7,10 +7,10 @@
    "Authorization": "Bearer ${GENRANK_API_KEY}"
   }
  },
- "status": 200,
- "etag": "W/\"AKNPw88x1V5iYPvw0GKG4bE5\"",
- "quota_remaining_today": "999",
- "fetched_at": "2026-12-28 06:03:09 KST",
+ "status": 304,
+ "etag": "\"AKNPw88x1V5iYPvw0GKG4bE5\"",
+ "quota_remaining_today": null,
+ "fetched_at": "2026-12-29 15:15:16 KST",
  "response": {
   "meta": {
    "api_version": "v2",

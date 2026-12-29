@@ -10,5 +10,6 @@
   "max_categories": 8,
   "history_weeks": 8,
   "top": 10,
-  "citation_domains": 8
+  "citation_domains": 8,
+  "diary_weeks": 26
 }

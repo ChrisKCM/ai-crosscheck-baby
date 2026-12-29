@@ -34,7 +34,7 @@ export function rawHref(path) {
 export function createGenRankClient({
   key = process.env.GENRANK_API_KEY,
   language = 'ko',
-  minIntervalMs = 6500,     // the key allows 10 requests a minute
+  minIntervalMs = 6500,     // start at 10 requests a minute; re-paced from X-RateLimit-Limit after the first answer
   retries = 3,
   saveRaw = true,
   log = console,
@@ -88,6 +88,9 @@ export function createGenRankClient({
         await sleep(2000 * (attempt + 1)); continue;
       }
       quotaLeft = res.headers.get('x-quota-remaining') ?? quotaLeft;
+      // Pace to the key's own per-minute limit (10/min for a site key, more for others), never faster.
+      const perMin = Number(res.headers.get('x-ratelimit-limit'));
+      if (perMin > 0) minIntervalMs = Math.ceil(60000 / perMin) + 200;
       if (res.status === 304) { await saveRawResponse(path, url, 304, res, cache[id]); return cache[id]; }
       if (res.ok) {
         const body = await res.json();
@@ -120,6 +123,8 @@ export function createGenRankClient({
     history: (key, weeks = 8, top = 10) => get(`/categories/${key}/history`, { weeks, top }), // GET /categories/{key}/history
     citations: (key, limit = 8) => get(`/categories/${key}/citations`, { limit, urls: 1 }),   // GET /categories/{key}/citations
     questions: (key, limit = 50) => get(`/categories/${key}/questions`, { limit }),       // GET /categories/{key}/questions
+    // AI 말 바뀜 일지: per-AI, per-week mention of a question's top 10 brands (points[].model_id / mentioned / rank)
+    questionHistory: (slug, weeks = 26) => get(`/questions/${slug}/history`, { weeks }),  // GET /questions/{slug}/history
     async persist() { await writeFile(ETAG_FILE, JSON.stringify(etags)); await writeFile(CACHE_FILE, JSON.stringify(cache)); },
     get calls() { return calls; },
     get quotaLeft() { return quotaLeft; },

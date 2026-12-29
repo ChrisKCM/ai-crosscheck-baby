@@ -93,15 +93,15 @@ assert.match(hd.plain, /AI 6곳이 모두 추천한 B/);
 assert.equal(headlineFor({ key: 'x', name: 'x', items: [mk('C', 6, 1, [])] }).target, null);
 assert.equal(pickRecord([{ title: 'garlic press' }, { title: 'crib' }], 'products-baby-nursery').title, 'crib');
 
-// built pages: no mock wording in the real-data build; every category page has a GenRank link per item
+// built pages: no mock wording in the real-data build; every category diary has entries with GenRank.com links
 const man = JSON.parse(readFileSync(new URL('../data/manifest.json', import.meta.url)));
 if (!man.mock) {
   for (const c of man.categories) {
     const html = readFileSync(new URL(`../c/${c.key}/index.html`, import.meta.url), 'utf8');
     assert.ok(!html.includes('예시 데이터'), `mock wording in ${c.key}`);
-    const items = (html.match(/<li class="item[ "]/g) || []).length;
-    const links = (html.match(/genrank\.com\/ko-kr\/e\//g) || []).length;
-    assert.ok(items > 0 && links >= items, `GenRank link per item in ${c.key}`);
+    const entries = (html.match(/<article class="entry /g) || []).length;
+    assert.ok(entries >= 5, `diary entries in ${c.key}: ${entries}`);
+    assert.ok((html.match(/genrank\.com\/ko-kr\/w\//g) || []).length >= entries, `GenRank week link per entry in ${c.key}`);
     assert.ok(html.includes('og:image') && html.includes('<title>'), `meta in ${c.key}`);
   }
   assert.ok(!readFileSync(new URL('../index.html', import.meta.url), 'utf8').includes('예시 데이터'));
@@ -143,20 +143,26 @@ for (const f of pagesToCheck) {
 }
 const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 assert.match(home, /"@type":"Dataset"/);
-assert.match(home, /id="finder"/);                       // the first screen is the "지금 사려는 것" search
-assert.match(home, /마지막 갱신/); assert.match(home, /다음 갱신/);
+assert.match(home, /id="diary"/);                        // the first screen is this week's diary, not a ranking
+assert.match(home, /class="actbar"/);                    // bottom action bar: 비교함 · 공유 · 바뀌면 알림
+assert.match(home, /다음 갱신/);
 for (const c of man.categories) {
-  assert.ok(home.includes(`https://www.genrank.com/ko-kr/c/${c.key}"`), `home links GenRank category ${c.key}`);
   assert.ok(home.includes(`https://www.genrank.com/ko-kr/w/${editionLabel(c.week_start)}/c/${c.key}"`), `home links GenRank week edition ${c.key}`);
   const html = readFileSync(new URL(`../c/${c.key}/index.html`, import.meta.url), 'utf8');
   assert.ok((html.match(/genrank\.com\/ko-kr\/q\//g) || []).length >= 3, `question links in ${c.key}`);
-  // every result ends with the four next steps, as plain links
-  const items = (html.match(/<li class="item[ "]/g) || []).length;
-  for (const cls of ['act-gr', 'act-rec', 'act-pick', 'act-share']) assert.equal((html.match(new RegExp(`class="act ${cls}`, 'g')) || []).length, items, `${cls} per item in ${c.key}`);
+  // result → action: compare, share (unique URL per entry), alerts (feed), brand sheet
+  assert.ok((html.match(/data-cmp="/g) || []).length >= 5, `compare buttons in ${c.key}`);
+  assert.ok((html.match(/data-share/g) || []).length >= 5, `share links in ${c.key}`);
+  assert.ok(html.includes(`c/${c.key}/feed.xml`), `category feed linked in ${c.key}`);
+  assert.ok((html.match(/data-brand="/g) || []).length >= 10, `brand sheet links in ${c.key}`);
+  const feed = readFileSync(new URL(`../c/${c.key}/feed.xml`, import.meta.url), 'utf8');
+  assert.ok(feed.startsWith('<?xml') && (feed.match(/<entry>/g) || []).length >= 5 && feed.includes('GenRank.com'), `atom feed ${c.key}`);
 }
-// the client-side slip (home search results) carries the same GenRank.com link and actions
+const ics = readFileSync(new URL('../alert.ics', import.meta.url), 'utf8');
+assert.ok(ics.includes('RRULE:FREQ=WEEKLY;BYDAY=MO') && ics.includes('TZID=Asia/Seoul'), 'calendar reminder');
+assert.ok(readFileSync(new URL('../compare/index.html', import.meta.url), 'utf8').includes('id="cmpGrid"'), 'compare page');
 const appjs = readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
-for (const s of ['act-gr', 'act-rec', 'act-pick', 'act-share', 'it.grWeek', 'it.gr']) assert.ok(appjs.includes(s), `app.js slip has ${s}`);
+for (const s2 of ['openSheet', 'comparePage', 'compare/?b=', 'navigator.share', 'renderEmptyState(']) assert.ok(appjs.includes(s2), `app.js has ${s2}`);
 const sitemap = readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
 assert.equal((sitemap.match(/<loc>/g) || []).length, pagesToCheck.length);
 const log = JSON.parse(readFileSync(new URL('../data/refresh-log.json', import.meta.url)));
@@ -182,8 +188,16 @@ import { execSync } from 'node:child_process';
       assert.deepEqual(raw.response, bundle[field], `data/categories/${c.key}.json ${field} is the API answer`);
       n++;
     }
+    // diary source: one GET /questions/{slug}/history answer per active question of the category
+    for (const q of bundle.questions.questions.filter((x) => x.status === 'active' && !x.region_id)) {
+      const path = `/questions/${q.slug}/history`;
+      const raw = JSON.parse(readFileSync(new URL('../data/raw/' + rawName(path), import.meta.url)));
+      assert.ok(raw.request.url.startsWith(GENRANK_API_BASE + path + '?language=ko'), `raw request url ${path}`);
+      assert.ok(Array.isArray(raw.response.points) && raw.response.points.length > 0, `points in ${path}`);
+      n++;
+    }
     const html = readFileSync(new URL(`../c/${c.key}/index.html`, import.meta.url), 'utf8');
-    assert.ok(html.includes(`data/raw/${rawName(`/categories/${c.key}/rankings`)}`), `category page links raw rankings ${c.key}`);
+    assert.ok(html.includes('data/raw/questions__'), `category page links raw question histories ${c.key}`);
   }
   // the key never lands in the repo or on a page
   const tracked = execSync('git ls-files -co --exclude-standard', { cwd: new URL('..', import.meta.url) }).toString().split('\n').filter((f) => f && !/\.(png|jpg|woff2?|ttf|mp4)$/.test(f));
@@ -217,4 +231,43 @@ import { execSync } from 'node:child_process';
   const site = JSON.parse(rf(new URL('../data/site.json', import.meta.url), 'utf8'));
   assert.ok(site.health && Array.isArray(site.health.emptyCats), 'site.json carries health');
   console.log('screen state tests passed: empty, slow, error, stale');
+}
+
+// ---------- AI 말 바뀜 일지 (scripts/diary.mjs) ----------
+{
+  const { buildDiary, stability } = await import('./diary.mjs');
+  assert.equal(stability([6, 6, 6, 6, 6, 6, 6]).kind, 'steady');
+  assert.equal(stability([6, 6, 6, 6, 6, 6, 6]).badge, '7주째 그대로');
+  assert.equal(stability([2, 2, 5, 5, 1, 5, 4]).kind, 'wobbly');           // 코니스 에듀테이블 shape
+  assert.equal(stability([4, 4, 4, 4, 4, 3, 0]).kind, 'gone');
+  assert.equal(stability([0, 0, 0, 0, 0, 0, 3]).kind, 'new');
+  assert.equal(stability([4, 4, 4, 4, 4, 3, 1]).kind, 'falling');
+  assert.equal(stability([3, 3, 4, 4, 5, 5, 6]).kind, 'steady');             // 4 weeks running at 4+
+  assert.equal(stability([1, 0, 1, 0, 1, 1, 0]).kind, 'quiet');
+  // synthetic: 2 AIs, 1 question, 3 weeks; AI a swaps X→Y in week 3
+  const surfaces = [{ model_id: 'a', name: 'A' }, { model_id: 'b', name: 'B' }];
+  const ents = [{ id: 'x', slug: 'x', name: 'X' }, { id: 'y', slug: 'y', name: 'Y' }];
+  const pts = [];
+  const put = (w, m, id, on) => pts.push({ week_start: w, entity_id: id, model_id: m, mentioned: on, rank: on ? 1 : null });
+  for (const w of ['w1', 'w2', 'w3']) { put(w, 'b', 'x', true); put(w, 'b', 'y', false); }
+  put('w1', 'a', 'x', true); put('w1', 'a', 'y', false); put('w2', 'a', 'x', true); put('w2', 'a', 'y', false); put('w3', 'a', 'x', false); put('w3', 'a', 'y', true);
+  put('w1', 'zz-retired', 'x', true);   // a retired surface is ignored
+  const D = buildDiary({ surfaces, questions: [{ slug: 'q1', text: '질문' }], histories: { q1: { entities: ents, points: pts } } });
+  assert.deepEqual(D.weeks, ['w1', 'w2', 'w3']);
+  assert.equal(D.entries.length, 2);
+  assert.equal(D.entries[0].week, 'w3');
+  assert.equal(D.entries[0].toggles, 2);
+  assert.deepEqual([D.entries[0].adds, D.entries[0].drops], [1, 1]);
+  assert.deepEqual(D.entries[0].swaps.map((s) => [s.model, s.out, s.in, s.qText]), [['a', ['x'], ['y'], '질문']]);
+  assert.equal(D.entries[1].toggles, 0);
+  assert.deepEqual(D.brands.x.series, [2, 2, 1]);
+  assert.deepEqual(D.brands.y.series, [0, 0, 1]);
+  assert.equal(D.flip[0].model, 'a');
+  // every diary number on the home page comes from the built diary (no hand-written figures)
+  const site = JSON.parse(readFileSync(new URL('../data/site.json', import.meta.url), 'utf8'));
+  const homeHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const sumToggles = site.cats.reduce((a, c) => a + (c.toggles || 0), 0);
+  assert.ok(homeHtml.includes(`<b>${sumToggles}번</b>`), 'home headline toggles = sum of category diaries');
+  assert.ok(Object.keys(site.brands).length > 50, 'site.json brands for the sheet/compare');
+  console.log(`diary tests passed: ${site.cats.length} category diaries, ${sumToggles} changes this week`);
 }

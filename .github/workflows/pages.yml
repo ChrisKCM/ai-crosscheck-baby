@@ -41,7 +41,7 @@ jobs:
           node scripts/build.mjs
           node scripts/test-calc.mjs
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data c b index.html list sitemap.xml robots.txt
+          git add data c b index.html list compare feed.xml alert.ics sitemap.xml robots.txt
           git commit -m "data: weekly refresh $(date -u -d '+9 hours' +%F) (CPSC re-checked, GenRank.com week $(node -p "require('./data/manifest.json').categories[0].week_start"))" || echo "no change"
           git pull --rebase origin main && git push origin HEAD:main || echo "push failed; the deploy below still uses this run's rebuilt pages"
       - run: node scripts/build.mjs   # prerender from the (possibly just refreshed) snapshot; same output as committed

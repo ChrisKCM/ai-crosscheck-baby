@@ -5,3 +5,4 @@ data/.cache.json
 data/safety/.cpsc-cache.json
 docs/openapi.json
 docs/docs.md
+__pycache__/
