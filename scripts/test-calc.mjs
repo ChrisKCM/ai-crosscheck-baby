@@ -271,3 +271,52 @@ import { execSync } from 'node:child_process';
   assert.ok(Object.keys(site.brands).length > 50, 'site.json brands for the sheet/compare');
   console.log(`diary tests passed: ${site.cats.length} category diaries, ${sumToggles} changes this week`);
 }
+
+// ---------- 이 기록에서만 보이는 사실 (scripts/findings.mjs) + AI 6명 단톡방 (assets/chat.js) ----------
+{
+  const { survival, solo, churn, firstMovers, forecast } = await import('./findings.mjs');
+  const { chatSteps, chatHTML, forecastLine } = await import('../assets/chat.js');
+  // toy category: 6 weeks, 3 AIs. brand a: named by 1 AI then vanishes; brand b: 3 AIs throughout; brand c: rises 0→0→1→3.
+  const D = {
+    models: ['m0', 'm1', 'm2'], weeks: ['w1', 'w2', 'w3', 'w4', 'w5', 'w6'],
+    brands: {
+      a: { id: 'a', name: 'A', series: [1, 0, 0, 0, 0, 0], sets: [[1], [], [], [], [], []] },
+      b: { id: 'b', name: 'B', series: [3, 3, 3, 3, 3, 3], sets: [[0, 1, 2], [0, 1, 2], [0, 1, 2], [0, 1, 2], [0, 1, 2], [0, 1, 2]] },
+      c: { id: 'c', name: 'C', series: [0, 0, 1, 3, 3, 3], sets: [[], [], [2], [0, 1, 2], [0, 1, 2], [0, 1, 2]] },
+    },
+    flip: [{ model: 'm0', toggles: 2, pairs: 10 }, { model: 'm1', toggles: 1, pairs: 10 }],
+  };
+  const sv = survival([{ key: 'k', code: 'k', D }], 4);
+  assert.equal(sv.rows[0].c, 1);
+  assert.deepEqual([sv.rows[0].n, sv.rows[0].kept], [1, 0]);           // a: week1 start only (w1+4 ≤ w6); c's 1-AI week w3 has no 4 weeks after
+  assert.deepEqual([sv.rows[2].n, sv.rows[2].kept], [2, 2]);           // b from w1, w2 (3 AIs) stayed
+  assert.equal(sv.one.goneNextPct, 50);                               // a gone next week; c (w3, 1 AI) not
+  assert.equal(forecast(sv, 3).pct, 100);
+  assert.equal(forecast(sv, 0), null);
+  const so = solo([{ key: 'k', code: 'k', D }]);
+  assert.equal(so.total, 2);
+  assert.deepEqual(so.list.map((x) => [x.model, x.n, x.spread]).sort(), [['m1', 1, 0], ['m2', 1, 1]]);
+  assert.equal(churn([{ key: 'k', code: 'k', short: 'K', D }])[0].pct, 15);
+  const fm = firstMovers([{ key: 'k', code: 'k', D }]);
+  assert.equal(fm.rises.length, 1); assert.deepEqual(fm.rises[0].early, ['m2']);
+  // chat replay
+  const cs = chatSteps([[1], [0, 1], [0, 1], [0]], ['X', 'Y'], ['2026-11-15', '2026-11-22', '2026-11-29', '2026-12-06']);
+  assert.deepEqual(cs.steps.filter((s) => s.kind !== 'day').map((s) => `${s.kind}:${s.ai || ''}`), ['say:Y', 'in:X', 'quiet:', 'out:Y']);
+  assert.deepEqual(cs.steadyAIs, []); assert.deepEqual(cs.flips[0], { ai: 'X', n: 1 });
+  assert.equal(forecastLine({ c: 4, label: 'AI 4곳', n: 100, kept: 92, pct: 92 }).tone, 'ok');
+  assert.equal(forecastLine({ c: 1, label: 'AI 1곳', n: 500, kept: 265, pct: 53 }).tone, 'warn');
+  const h = chatHTML({ name: '<b>', sets: [[0], [0]], models: ['X'], weeks: ['2026-11-15', '2026-11-22'], fc: { c: 1, label: 'AI 1곳', n: 10, kept: 5, pct: 50 } });
+  assert.ok(!h.includes('<b></b>') && h.includes('&lt;b&gt;'), 'chat escapes names');
+  assert.match(h, /X<\/b>는 2주 동안 한 번도 말을 안 바꾸고/);
+  // the built site carries the same numbers
+  const f = JSON.parse(readFileSync(new URL('../data/findings.json', import.meta.url), 'utf8'));
+  const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.ok(home.includes(`${f.survival.one.keptPct}%`) && home.includes(`${f.survival.many.keptPct}%`), 'home shows the survival finding');
+  assert.ok(home.includes('data-chat') && home.includes('다음 달 예보'), 'home shows a chat replay with the forecast');
+  const site = JSON.parse(readFileSync(new URL('../data/site.json', import.meta.url), 'utf8'));
+  for (const b of Object.values(site.brands)) {
+    assert.equal(b.sets.length, b.series.length); b.sets.forEach((s, i) => assert.equal(s.length, b.series[i]));
+    if (b.series.at(-1)) assert.ok(b.fc && b.fc.pct >= 0 && b.fc.pct <= 100);
+  }
+  console.log(`findings + chat tests passed: survival 1 AI ${f.survival.one.keptPct}% vs 4+ AIs ${f.survival.many.keptPct}%, ${Object.keys(site.brands).length} brands with a chat replay`);
+}

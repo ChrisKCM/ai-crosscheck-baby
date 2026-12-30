@@ -5,6 +5,7 @@
 // looked" line, and brand search on the home page.
 // The browser never calls the GenRank.com API and never sees a key: it reads data/site.json, built weekly.
 import { renderLoadingState, renderEmptyState, renderErrorState, renderStaleNotice } from './states.js';   // 화면 상태 처리
+import { chatHTML } from './chat.js';   // AI 6명 단톡방 다시보기 + 다음 달 예보
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -130,6 +131,8 @@ document.addEventListener('click', (e) => {
   if (cmp) { e.preventDefault(); toggleCompare(cmp.dataset.cmp); return; }
   const bn = e.target.closest('a[data-brand]');
   if (bn && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openSheet(bn.dataset.brand, bn.href); return; }
+  const ck = e.target.closest('[data-chat-key]');
+  if (ck && $('#chatSlot') && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openChat(ck.dataset.chatKey, ck.href); return; }
   const sh = e.target.closest('[data-share]');
   if (sh) { e.preventDefault(); share(sh); return; }
   const al = e.target.closest('[data-alert]');
@@ -173,7 +176,7 @@ function search(site, q) {
 function resultHTML(r) {
   if (r.kind === 'cat') return `<li class="res"><a href="${ROOT}${esc(r.c.page)}"><b>${esc(r.c.name)} 일지</b><span>이번 주 AI 6곳이 ${r.c.toggles ?? '-'}번 말을 바꿨어요</span></a></li>`;
   const b = r.b;
-  return `<li class="res"><a href="${ROOT}${esc(b.page || b.catPage)}" data-brand="${esc(r.key)}"><b>${esc(b.name)}</b><span>${esc(b.catShort)} · <em class="t-${esc(b.label.tone)}">${esc(b.label.badge)}</em> · 이번 주 AI ${b.series.at(-1)}곳</span>${stripHTML(b.series)}</a></li>`;
+  return `<li class="res"><a href="${ROOT}${esc(b.page || b.catPage)}" data-chat-key="${esc(r.key)}"><b>${esc(b.name)}</b><span>${esc(b.catShort)} · <em class="t-${esc(b.label.tone)}">${esc(b.label.badge)}</em> · 이번 주 AI ${b.series.at(-1)}곳</span>${stripHTML(b.series)}</a></li>`;
 }
 function finder() {
   const form = $('#finder'); if (!form) return;
@@ -262,3 +265,54 @@ async function comparePage() {
   // Removing from the box re-draws the page.
   grid.addEventListener('click', (e) => { if (e.target.closest('.cmp-rm')) setTimeout(() => location.reload(), 300); });
 }
+
+// ---------- AI 6명 단톡방 다시보기 (home picker + brand pages) ----------
+const reduce = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+/** Reveal a prerendered chat bubble by bubble (all of it is already in the HTML; this only paces it). */
+function playChat(el, ms = 260) {
+  if (!el || el.dataset.played || reduce()) return;
+  el.dataset.played = '1';
+  const steps = $$('[data-step]', el);
+  const skip = $('.chat-skip', el);
+  steps.forEach((n) => n.classList.add('wait'));
+  let i = 0, timer = null;
+  const done = () => { clearTimeout(timer); steps.forEach((n) => n.classList.remove('wait')); if (skip) skip.hidden = true; };
+  const tick = () => {
+    if (i >= steps.length) { done(); return; }
+    steps[i].classList.remove('wait');
+    const log = $('.chat-log', el), cur = steps[i];
+    if (log && log.contains(cur)) { const bottom = cur.offsetTop + cur.offsetHeight + 8 - log.clientHeight; if (bottom > log.scrollTop) log.scrollTop = bottom; }
+    i++; timer = setTimeout(tick, steps[i - 1].classList.contains('cd') ? ms / 2 : ms);
+  };
+  if (skip) { skip.hidden = false; skip.onclick = done; }
+  tick();
+}
+async function openChat(key, fallbackHref) {
+  const slot = $('#chatSlot'); if (!slot) { location.href = fallbackHref; return; }
+  for (const b of $$('.pex')) b.setAttribute('aria-pressed', String(b.dataset.chatKey === key));
+  const stop = renderLoadingState(slot, { label: '단톡방 기록을 불러오는 중이에요' });   // 느린 응답
+  let site;
+  try { site = await loadSite(); }
+  catch (e) { stop(); renderErrorState(slot, e, { what: '단톡방 기록', onRetry: () => openChat(key, fallbackHref) }); return; }   // 오류 + 다시 시도
+  stop();
+  const b = site.brands[key];
+  if (!b || !b.sets) { location.href = fallbackHref; return; }
+  const cat = site.cats.find((c) => c.code === b.cat);
+  slot.innerHTML = chatHTML({
+    name: b.name, sets: b.sets, models: site.models, weeks: cat.weeks, fc: b.fc, horizon: site.horizon || 4,
+    links: { cmp: key, page: b.page ? ROOT + b.page : ROOT + b.catPage, gr: b.gr, grWeek: b.grWeek, edition: site.edition, method: `${ROOT}#facts` },
+  });
+  syncButtons();
+  slot.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' });
+  playChat($('[data-chat]', slot));
+  const u = new URL(location.href); u.searchParams.set('b', key); u.searchParams.delete('q'); history.replaceState(null, '', u);
+}
+(() => {
+  const chats = $$('[data-chat]'); if (!chats.length) return;
+  const b0 = new URLSearchParams(location.search).get('b');
+  if (b0 && $('#chatSlot')) { openChat(b0, location.href.split('?')[0]); return; }
+  if (!('IntersectionObserver' in window) || reduce()) return;
+  chats.forEach((c) => $$('[data-step]', c).forEach((n) => n.classList.add('wait')));
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); playChat(e.target); } }, { threshold: 0.25 });
+  chats.forEach((c) => io.observe(c));
+})();

@@ -1,0 +1,537 @@
+{
+ "note": "육아템 AI 말 바뀜 일지 — findings computed by scripts/findings.mjs from GenRank.com GET /questions/{slug}/history (data/raw/questions__*__history.json).",
+ "window": {
+  "from": "2026-11-15",
+  "to": "2026-12-27",
+  "weeks": 7,
+  "questions": 67,
+  "ais": [
+   "ChatGPT",
+   "네이버 AI 브리핑",
+   "Claude",
+   "Gemini",
+   "구글 AI 개요",
+   "네이버 AI탭"
+  ]
+ },
+ "survival": {
+  "horizon": 4,
+  "rows": [
+   {
+    "c": 1,
+    "n": 505,
+    "kept": 269,
+    "nNext": 1150,
+    "goneNext": 242,
+    "keptPct": 53.3,
+    "goneNextPct": 21
+   },
+   {
+    "c": 2,
+    "n": 264,
+    "kept": 195,
+    "nNext": 582,
+    "goneNext": 72,
+    "keptPct": 73.9,
+    "goneNextPct": 12.4
+   },
+   {
+    "c": 3,
+    "n": 130,
+    "kept": 113,
+    "nNext": 299,
+    "goneNext": 15,
+    "keptPct": 86.9,
+    "goneNextPct": 5
+   },
+   {
+    "c": 4,
+    "n": 101,
+    "kept": 93,
+    "nNext": 190,
+    "goneNext": 5,
+    "keptPct": 92.1,
+    "goneNextPct": 2.6
+   },
+   {
+    "c": 5,
+    "n": 50,
+    "kept": 50,
+    "nNext": 126,
+    "goneNext": 1,
+    "keptPct": 100,
+    "goneNextPct": 0.8
+   },
+   {
+    "c": 6,
+    "n": 37,
+    "kept": 35,
+    "nNext": 77,
+    "goneNext": 0,
+    "keptPct": 94.6,
+    "goneNextPct": 0
+   }
+  ],
+  "one": {
+   "n": 505,
+   "kept": 269,
+   "nNext": 1150,
+   "goneNext": 242,
+   "keptPct": 53.3,
+   "goneNextPct": 21
+  },
+  "many": {
+   "n": 188,
+   "kept": 178,
+   "nNext": 393,
+   "goneNext": 6,
+   "keptPct": 94.7,
+   "goneNextPct": 1.5
+  }
+ },
+ "solo": {
+  "total": 1150,
+  "list": [
+   {
+    "model": "anthropic/claude-haiku-5.5",
+    "name": "Claude",
+    "n": 407,
+    "spread": 68,
+    "gone": 72,
+    "share": 35,
+    "spreadPct": 17,
+    "gonePct": 18
+   },
+   {
+    "model": "serpapi/naver-ai-overview",
+    "name": "네이버 AI 브리핑",
+    "n": 200,
+    "spread": 42,
+    "gone": 40,
+    "share": 17,
+    "spreadPct": 21,
+    "gonePct": 20
+   },
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "name": "Gemini",
+    "n": 193,
+    "spread": 62,
+    "gone": 40,
+    "share": 17,
+    "spreadPct": 32,
+    "gonePct": 21
+   },
+   {
+    "model": "serpapi/naver-ai-mode",
+    "name": "네이버 AI탭",
+    "n": 163,
+    "spread": 48,
+    "gone": 28,
+    "share": 14,
+    "spreadPct": 29,
+    "gonePct": 17
+   },
+   {
+    "model": "openai/gpt-6-luna",
+    "name": "ChatGPT",
+    "n": 119,
+    "spread": 30,
+    "gone": 41,
+    "share": 10,
+    "spreadPct": 25,
+    "gonePct": 34
+   },
+   {
+    "model": "serpapi/google-ai-overview",
+    "name": "구글 AI 개요",
+    "n": 68,
+    "spread": 17,
+    "gone": 21,
+    "share": 6,
+    "spreadPct": 25,
+    "gonePct": 31
+   }
+  ]
+ },
+ "churn": [
+  {
+   "key": "products-baby-clothing",
+   "code": "clothing",
+   "name": "유아동 의류",
+   "toggles": 694,
+   "pairs": 2880,
+   "pct": 24.1
+  },
+  {
+   "key": "products-baby-toys",
+   "code": "toys",
+   "name": "장난감",
+   "toggles": 623,
+   "pairs": 2880,
+   "pct": 21.6
+  },
+  {
+   "key": "products-baby-strollers",
+   "code": "strollers",
+   "name": "유모차·카시트",
+   "toggles": 589,
+   "pairs": 2880,
+   "pct": 20.5
+  },
+  {
+   "key": "products-baby-feeding",
+   "code": "feeding",
+   "name": "수유·이유",
+   "toggles": 509,
+   "pairs": 2880,
+   "pct": 17.7
+  },
+  {
+   "key": "products-baby-diapering",
+   "code": "diapering",
+   "name": "기저귀·물티슈",
+   "toggles": 500,
+   "pairs": 2880,
+   "pct": 17.4
+  },
+  {
+   "key": "products-baby-nursery",
+   "code": "nursery",
+   "name": "아기침대·가구",
+   "toggles": 462,
+   "pairs": 2880,
+   "pct": 16
+  },
+  {
+   "key": "products-baby-care",
+   "code": "care",
+   "name": "스킨케어·목욕",
+   "toggles": 445,
+   "pairs": 2880,
+   "pct": 15.5
+  },
+  {
+   "key": "products-baby-safety",
+   "code": "safety",
+   "name": "모니터·안전",
+   "toggles": 444,
+   "pairs": 2880,
+   "pct": 15.4
+  }
+ ],
+ "firstMovers": {
+  "list": [
+   {
+    "model": "anthropic/claude-haiku-5.5",
+    "name": "Claude",
+    "n": 7
+   },
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "name": "Gemini",
+    "n": 5
+   },
+   {
+    "model": "serpapi/google-ai-overview",
+    "name": "구글 AI 개요",
+    "n": 3
+   },
+   {
+    "model": "openai/gpt-6-luna",
+    "name": "ChatGPT",
+    "n": 3
+   },
+   {
+    "model": "serpapi/naver-ai-overview",
+    "name": "네이버 AI 브리핑",
+    "n": 2
+   },
+   {
+    "model": "serpapi/naver-ai-mode",
+    "name": "네이버 AI탭",
+    "n": 2
+   }
+  ],
+  "rises": [
+   {
+    "cat": "nursery",
+    "key": "products-baby-nursery",
+    "slug": "이케아-스니글라르",
+    "name": "이케아 스니글라르",
+    "week": "2026-11-29",
+    "from": 0,
+    "to": 3,
+    "early": []
+   },
+   {
+    "cat": "nursery",
+    "key": "products-baby-nursery",
+    "slug": "시디즈-링고-2세대",
+    "name": "시디즈 링고 2세대",
+    "week": "2026-11-29",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "Claude"
+    ]
+   },
+   {
+    "cat": "clothing",
+    "key": "products-baby-clothing",
+    "slug": "유니클로-베이비",
+    "name": "유니클로 베이비",
+    "week": "2026-11-29",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "네이버 AI 브리핑"
+    ]
+   },
+   {
+    "cat": "clothing",
+    "key": "products-baby-clothing",
+    "slug": "보리보리",
+    "name": "보리보리",
+    "week": "2026-12-06",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "Claude"
+    ]
+   },
+   {
+    "cat": "clothing",
+    "key": "products-baby-clothing",
+    "slug": "배럴-키즈",
+    "name": "배럴 키즈",
+    "week": "2026-12-27",
+    "from": 0,
+    "to": 3,
+    "early": []
+   },
+   {
+    "cat": "clothing",
+    "key": "products-baby-clothing",
+    "slug": "콘크리트브레드",
+    "name": "콘크리트브레드",
+    "week": "2026-12-27",
+    "from": 0,
+    "to": 4,
+    "early": []
+   },
+   {
+    "cat": "clothing",
+    "key": "products-baby-clothing",
+    "slug": "르망고",
+    "name": "르망고",
+    "week": "2026-12-27",
+    "from": 0,
+    "to": 3,
+    "early": []
+   },
+   {
+    "cat": "care",
+    "key": "products-baby-care",
+    "slug": "보타니컬테라피-키즈-워셔블-선크림",
+    "name": "보타니컬테라피 키즈 워셔블 선크림",
+    "week": "2026-12-20",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "Gemini"
+    ]
+   },
+   {
+    "cat": "care",
+    "key": "products-baby-care",
+    "slug": "아토팜-탑투토-워시",
+    "name": "아토팜 탑투토 워시",
+    "week": "2026-12-13",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "구글 AI 개요",
+     "Gemini"
+    ]
+   },
+   {
+    "cat": "strollers",
+    "key": "products-baby-strollers",
+    "slug": "다이치-이노픽스-프라임-주니어",
+    "name": "다이치 이노픽스 프라임 주니어",
+    "week": "2026-11-29",
+    "from": 0,
+    "to": 4,
+    "early": [
+     "Claude"
+    ]
+   },
+   {
+    "cat": "strollers",
+    "key": "products-baby-strollers",
+    "slug": "bugaboo-fox-5",
+    "name": "Bugaboo Fox 5",
+    "week": "2026-12-13",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "Gemini"
+    ]
+   },
+   {
+    "cat": "strollers",
+    "key": "products-baby-strollers",
+    "slug": "싸이벡스-리베르",
+    "name": "싸이벡스 리베르",
+    "week": "2026-12-06",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "Claude",
+     "네이버 AI탭"
+    ]
+   },
+   {
+    "cat": "strollers",
+    "key": "products-baby-strollers",
+    "slug": "누비-트래블러m",
+    "name": "누비 트래블러M",
+    "week": "2026-11-29",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "네이버 AI탭"
+    ]
+   },
+   {
+    "cat": "strollers",
+    "key": "products-baby-strollers",
+    "slug": "조이-아이피벗360-아이사이즈",
+    "name": "조이 아이피벗360 아이사이즈",
+    "week": "2026-12-06",
+    "from": 0,
+    "to": 3,
+    "early": []
+   },
+   {
+    "cat": "strollers",
+    "key": "products-baby-strollers",
+    "slug": "daiichi",
+    "name": "Daiichi",
+    "week": "2026-12-20",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "Claude",
+     "네이버 AI 브리핑",
+     "구글 AI 개요",
+     "Gemini"
+    ]
+   },
+   {
+    "cat": "strollers",
+    "key": "products-baby-strollers",
+    "slug": "쿨키즈-t3-쌍둥이-유모차",
+    "name": "쿨키즈 T3 쌍둥이 유모차",
+    "week": "2026-12-13",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "Claude"
+    ]
+   },
+   {
+    "cat": "feeding",
+    "key": "products-baby-feeding",
+    "slug": "glasslock-베이비",
+    "name": "Glasslock 베이비",
+    "week": "2026-11-29",
+    "from": 0,
+    "to": 3,
+    "early": []
+   },
+   {
+    "cat": "feeding",
+    "key": "products-baby-feeding",
+    "slug": "닥터브라운-옵션스플러스-젖병",
+    "name": "닥터브라운 옵션스플러스 젖병",
+    "week": "2026-11-29",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "ChatGPT"
+    ]
+   },
+   {
+    "cat": "feeding",
+    "key": "products-baby-feeding",
+    "slug": "베이비브레짜-이유식마스터기",
+    "name": "베이비브레짜 이유식마스터기",
+    "week": "2026-12-06",
+    "from": 0,
+    "to": 4,
+    "early": []
+   },
+   {
+    "cat": "diapering",
+    "key": "products-baby-diapering",
+    "slug": "베베숲-시그니처-블랙",
+    "name": "베베숲 시그니처 블랙",
+    "week": "2026-12-13",
+    "from": 0,
+    "to": 3,
+    "early": [
+     "ChatGPT"
+    ]
+   },
+   {
+    "cat": "toys",
+    "key": "products-baby-toys",
+    "slug": "오감-놀이-동요-노란-튤립",
+    "name": "오감 놀이 동요 (노란 튤립)",
+    "week": "2026-12-06",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "구글 AI 개요",
+     "ChatGPT"
+    ]
+   },
+   {
+    "cat": "toys",
+    "key": "products-baby-toys",
+    "slug": "어스본",
+    "name": "어스본",
+    "week": "2026-11-29",
+    "from": 0,
+    "to": 3,
+    "early": []
+   },
+   {
+    "cat": "toys",
+    "key": "products-baby-toys",
+    "slug": "그림스-빅레인보우",
+    "name": "그림스 빅레인보우",
+    "week": "2026-12-13",
+    "from": 1,
+    "to": 4,
+    "early": [
+     "Claude"
+    ]
+   },
+   {
+    "cat": "toys",
+    "key": "products-baby-toys",
+    "slug": "리틀타익스-액티비티가든",
+    "name": "리틀타익스 액티비티가든",
+    "week": "2026-11-29",
+    "from": 1,
+    "to": 3,
+    "early": [
+     "Gemini"
+    ]
+   }
+  ]
+ }
+}

@@ -1,23 +1,61 @@
-# 육아템 AI 말 바뀜 일지 — AI 6곳의 육아템 추천이 매주 어떻게 바뀌는지 적는 일기장
+# 육아템 AI 말 바뀜 일지 — AI가 추천한 육아템, 다음 달에도 추천할까?
 
-**지난주→이번 주(GenRank.com 2026-52 → 2026-53 주), AI 6곳은 육아템 질문 67개에 답하면서 브랜드를 733번 넣고 뺐습니다. 7주 내내 AI 4곳 이상이 계속 추천한 브랜드는 394개 중 24개(6%)뿐이었습니다.**
-
-AI에게 "신생아 카시트 추천해 줘"라고 물으면 그럴듯한 답이 나옵니다. 그런데 그 답이 **다음 주에도 같을까요?** 이 서비스는 순위표가 아니라 **변화의 기록**을 보여 줍니다. 분야마다 한 주 한 장씩, "이번 주 Claude가 「원목 장난감 유명한 브랜드 추천해 줘」 답에서 숲소리를 빼고 그림스를 넣었어요" 같은 일기를 쓰고, 브랜드마다 7주 동안 추천한 AI 수를 막대로 그립니다. 사기 직전의 부모는 한 가지만 보면 됩니다.
-
-- **오래 그대로 = 믿을 만한 신호** — 4주 넘게 AI 4곳 이상이 계속 추천 (예: 장난감 레고·피셔프라이스, 기저귀 하기스·팸퍼스)
-- **매주 바뀜 = 한 번 더 확인** — 한 주 사이 추천한 AI 수가 3곳 넘게 오르내림 (예: 장난감 코니스 에듀테이블 2→2→5→5→1→5→4곳)
+**장바구니에 담은 육아템 브랜드를 고르면, AI 6곳(ChatGPT·네이버 AI 브리핑·Claude·Gemini·구글 AI 개요·네이버 AI탭)이 7주 동안 그 브랜드에 대해 한 말을 "AI 6명 단톡방"처럼 다시 보여 주고, 같은 처지였던 브랜드들의 실제 기록으로 "다음 달 예보"(4주 뒤에도 AI 추천이 남을 확률)를 알려 주는 휴대폰 웹입니다.** 데이터: GenRank.com API `GET /questions/{slug}/history` (육아템 질문 67개 × AI 6곳 × 주별).
 
 👉 https://chriskcm.github.io/ai-crosscheck-baby/
 
-| 첫 화면 (이번 주 일기) | 분야별 주간 일기 | 브랜드 바텀시트 | 비교함 |
+| 첫 화면 | 단톡방 다시보기 + 다음 달 예보 | 이 기록에서만 보이는 사실 | 브랜드 페이지 |
 |---|---|---|---|
-| <img src="docs/screenshots/mobile-1-home.png" width="190" alt="첫 화면: 이번 주 일기"> | <img src="docs/screenshots/mobile-2-diary.png" width="190" alt="장난감 분야 주별 일기"> | <img src="docs/screenshots/mobile-3-sheet.png" width="190" alt="브랜드 바텀시트"> | <img src="docs/screenshots/mobile-4-compare.png" width="190" alt="브랜드 2개 비교"> |
+| <img src="docs/screenshots/mobile-1-home.png" width="190" alt="첫 화면: 질문 한 줄, 젖병소독기 주문 전날 밤 예시, 예시 브랜드 3개와 단톡방"> | <img src="docs/screenshots/mobile-0-chat.png" width="190" alt="단톡방: AI가 주마다 넣고 뺀 말풍선, 끝에 다음 달 예보"> | <img src="docs/screenshots/mobile-10-facts.png" width="190" alt="발견 4가지: 추천 AI 수별 4주 생존율 표"> | <img src="docs/screenshots/mobile-5-brand.png" width="190" alt="브랜드 페이지의 단톡방"> |
 
-## 왜 새로운가
-- **순위가 아니라 "말 바뀜"이 주인공입니다.** AI 추천 비교 서비스는 대개 이번 주 순위·언급 수·합의도를 보여 줍니다. 이 서비스는 같은 질문·같은 AI·같은 브랜드를 **이웃한 두 주에 비교**해 "넣음/뺌"을 세고, 그것을 날짜가 있는 일기로 씁니다. 첫 화면에 순위표·대시보드·점검 화면이 없습니다.
-- **이 서비스가 아니면 알 수 없는 사실**: AI 답 하나는 매주 꽤 많이 바뀝니다(분야별 매주 평균 74~116번). 그래서 "AI가 추천했다"보다 "AI가 몇 주째 계속 추천했는가"가 더 쓸모 있는 신호라는 것을, 브랜드마다 근거(주별 AI 수·어느 AI가 언제 넣고 뺐는지·GenRank 원문 링크)와 함께 보여 줍니다.
-- 가장 자주 말을 바꾼 AI도 셉니다(같은 질문·브랜드 칸 중 바뀐 비율). 2026-11-15~12-27 육아템 전체로는 Gemini가 가장 자주(비교한 칸 중 22%), 네이버 AI탭이 가장 덜(14%) 바꿨습니다(분야별 값은 각 분야 화면에).
-- 리콜 자료는 **곁들임**입니다. 일기에 나온 브랜드에 2017년 이후 아이 용품 리콜 기록이 있으면 원문 링크를 작게 달 뿐, 리콜 점검이 주 화면이 아닙니다.
+## 누가, 언제 여나
+- **쓰는 사람**: 아기 용품을 AI에게 물어보고 고른 부모. **여는 순간**: 결제 직전, 장바구니에 브랜드 두세 개를 놓고 고민하는 밤.
+- **문제**: AI 답은 같은 질문에도 매주 바뀝니다. 오늘 AI가 추천한 브랜드가 다음 주에도, 다음 달에도 추천받을지 부모는 알 수 없습니다. 한 번 물어본 답만으로는 "AI가 오래 일관되게 추천한 것"과 "이번 주 우연히 한 번 나온 것"을 구별할 수 없습니다.
+- **예 (실제 데이터, GenRank.com 2026-53 주)**: 젖병소독기 주문 전날 밤. **유팡 시그니처2 플러스**는 이번 주 AI 4곳, **필립스 아벤트 스팀 건조 일체형 소독기**는 AI 1곳이 추천했습니다(지난주엔 6곳·5곳). 첫 화면에서 두 브랜드를 눌러 보면 단톡방이 재생되고, 끝에 예보가 나옵니다: 유팡 = "이번 주 AI 4곳이 추천한 브랜드 101개 중 92%가 4주 내내 추천이 이어졌어요" / 필립스 = "AI 1곳이 추천한 브랜드 505개 중 53%". → 유팡 쪽 추천이 더 오래 갈 근거가 있고, 필립스는 GenRank 원문에서 AI가 왜 뺐는지 확인해 볼 차례입니다.
+- **첫 행동**: 설명을 읽지 않아도 첫 화면에 예시 브랜드 3개 버튼과 이미 재생된 단톡방이 있습니다. 다른 브랜드는 바로 아래 검색창에 이름을 넣으면 그 자리에서 단톡방이 열립니다(주소 `?b=` 로 공유 가능).
+- **다시 찾아올 이유**: GenRank.com 새 측정이 나오는 매주 월요일 06:00(KST)에 단톡방에 그 주 메시지가 붙습니다. 비교함에 담아 두면 다시 열 때 "담을 때 AI n곳 → 지금 m곳", RSS·캘린더 알림도 있습니다.
+
+## 실행 방법
+**필요한 것**: Node.js 22 이상(외부 npm 패키지 없음, `npm install` 불필요), git. 선택: Python 3(로컬 미리보기·스크린숏·공유 그림), GenRank.com API 키(데이터를 새로 받을 때만).
+
+```bash
+# 1) 받기
+git clone https://github.com/ChrisKCM/ai-crosscheck-baby.git && cd ai-crosscheck-baby
+
+# 2) 키 없이 바로: 저장된 API 응답(data/raw/)으로 모든 페이지 다시 만들기 + 테스트
+node scripts/build.mjs          # → index.html, c/*, b/*, compare/, feed.xml, data/site.json, data/findings.json, sitemap.xml
+node scripts/test-calc.mjs      # 일지·발견·단톡방 계산, 링크, 메타, API 원본, 키 노출, 화면 상태 테스트 (마지막 줄 "findings + chat tests passed")
+
+# 3) 로컬에서 보기
+python3 -m http.server 8000     # http://localhost:8000  (GitHub Pages와 같은 정적 파일)
+
+# 4) GenRank.com에서 새로 받기 (키 필요, 저장소에 올리지 않음)
+cp .env.example .env            # GENRANK_API_KEY=grk_... 를 적고
+export $(cat .env)
+node scripts/fetch-data.mjs --new-week   # API 1건: 새 주 측정이 끝났는지 확인 (NEW_WEEK / NO_NEW_WEEK)
+scripts/refresh.sh              # 받기(새 주일 때만 ~140건) → 리콜 곁들임 → 페이지 생성 → 테스트. --push 를 붙이면 커밋·push
+```
+- 키가 없으면 `fetch-data.mjs`는 "GENRANK_API_KEY (grk_...) is not set … Nothing fetched; data/ left as it is."를 출력하고 기존 자료를 그대로 둡니다. API가 빈 응답·오류를 주면 그 분야는 지난 주 파일을 유지합니다(`data/api-status.json`).
+- 휴대폰 스크린숏·가로 스크롤 검사(360/390/430px): `pip install playwright && python3 -m playwright install chromium` 후 `python3 -m http.server 8766 &` → `python3 scripts/mobile-screenshots.py` (`docs/screenshots/`).
+- 공유 그림(og/*.png)·글꼴 서브셋: `pip install pillow fonttools brotli` 후 `python3 scripts/make-assets.py` (Pretendard·Noto Sans KR·Nanum Pen Script 경로는 환경 변수 `PRETENDARD_BOLD` 등으로 지정).
+- 배포: `main`에 push하면 GitHub Actions(`.github/workflows/pages.yml`)가 빌드·테스트 후 GitHub Pages에 올립니다.
+
+## 이 기록에서만 보이는 사실 (2026.11.15~12.27, 7주 · 질문 67개 · AI 6곳 · 브랜드-주 2,424개)
+한 주 순위표나 "몇 번 바뀌었다"는 집계로는 안 보이고, 같은 브랜드를 7주 동안 AI별로 따라가야 보이는 것들입니다. 계산 코드 [`scripts/findings.mjs`](scripts/findings.mjs), 결과 [`data/findings.json`](data/findings.json), 원재료 [`data/raw/questions__*__history.json`](data/raw/) (GenRank.com API 응답 원본).
+
+1. **몇 곳이 추천했나가 "다음 달"을 거의 정합니다.** 이번 주 AI 1곳만 추천한 브랜드는 그 뒤 4주 내내 AI 답에 계속 나온 비율이 **53.3%**(505개 중 269개)로 동전 던지기 수준, AI 4곳 이상이 추천한 브랜드는 **94.7%**(188개 중 178개)였습니다. 다음 주에 바로 사라진 비율은 21% 대 1.5%. AI 수별(1→6곳): 53 / 74 / 87 / 92 / 100 / 95%. 단톡방 끝의 "다음 달 예보"가 바로 이 표입니다.
+   - 방법: 분야별로 브랜드마다 그 주 추천한 AI 수(분야 질문 중 하나라도 말함)를 세고, 11.15~11.29 주에서 출발해 다음 4주 모두 AI 1곳 이상이 말했는지 봤습니다(`survival()`).
+2. **"AI 1곳만 추천"의 35%는 Claude였고, Claude 혼자 꺼낸 브랜드는 다른 AI가 잘 따라오지 않았습니다.** AI 1곳만 말한 브랜드-주 1,150건 중 407건이 Claude. 다음 주에 다른 AI도 말하기 시작한 비율은 Claude **17%**, Gemini **32%**, 네이버 AI탭 29%. ChatGPT 혼자 추천은 다음 주 34%가 사라졌습니다. → 장바구니 브랜드를 한 AI만 추천한다면, 어느 AI인지까지 보고 다른 AI 답도 확인하세요(`solo()`).
+3. **분야마다 AI 말의 유통기한이 다릅니다.** 같은 질문·같은 AI·같은 브랜드를 이웃한 두 주에 비교하면 유아동 의류는 **24.1%**가 매주 바뀌었고, 모니터·안전용품은 **15.4%**, 스킨케어·목욕 15.5% (1.6배). 옷은 AI 추천을 반만 믿고, 안전용품은 상대적으로 오래 갑니다(`churn()`, 분야마다 2,880칸).
+4. **갑자기 뜨는 브랜드는 예고가 없습니다.** AI 1곳 이하에서 3곳 이상으로 퍼진 브랜드 24개 중 8개는 그 전 주까지 아무 AI도 말하지 않다가 한 주 만에 3~4곳이 동시에 꺼냈습니다(예: [이케아 스니글라르](https://www.genrank.com/ko-kr/e/%EC%9D%B4%EC%BC%80%EC%95%84-%EC%8A%A4%EB%8B%88%EA%B8%80%EB%9D%BC%EB%A5%B4) 11.29 주 0→3곳). 그래서 "새 얼굴"은 몇 주 지켜본 뒤에 믿으라고 표시합니다(`firstMovers()`).
+
+숫자는 매주 갱신 때 다시 계산되어 첫 화면·`data/findings.json`에 반영됩니다(위 숫자는 GenRank.com 2026-53 주 기준). 측정 주: [GenRank.com 2026-53 주 베이비 및 키즈](https://www.genrank.com/ko-kr/w/2026-53/c/products-baby-nursery).
+
+## 왜 새로운가 (흔한 형식과 다른 점)
+- **순위표·대시보드·점검 리포트·AI끼리 합의/불일치 비교 화면이 아닙니다.** 주인공은 브랜드 하나에 대한 AI 6곳의 7주짜리 "대화 기록"이고, 결과는 "다음 달에도 추천이 남을 확률"이라는 **예보**입니다. 이 예보는 다른 브랜드 2,424개 브랜드-주가 실제로 어떻게 되었는지(생존율)에서 나옵니다. 한 주치 순위나 변동 횟수를 다시 보여 주는 것과 결과가 다릅니다.
+- **브랜드 담당자용 신호/잡음 판정(예: 주간 순위 변동 판정 리포트)과 다르게**, 쓰는 사람은 결제 직전의 부모이고, 화면은 표가 아니라 말풍선(누가 언제 넣고 뺐는지)과 한 문장의 예보, 그리고 비교함·공유·원문 확인 같은 바로 할 일입니다.
+- 질문을 입력하는 챗봇이 아닙니다. 말풍선은 모두 GenRank.com이 매주 같은 질문을 AI 6곳에 물어 기록한 실제 답(`points[].mentioned`)을 주 순서대로 재생한 것입니다.
+- 일기(분야별 주간 일지)와 리콜 기록(국표원·CPSC)은 곁들임입니다.
 
 ## 결과 → 바로 할 일
 | 할 일 | 어디서 | 어떻게 동작 |
@@ -88,14 +126,15 @@ GenRank.com API v2 (서버 쪽, 키는 환경 변수)                     정적
 
 ## 모바일 디자인
 휴대폰(360–430px)을 먼저 정했습니다. **"부모의 줄 노트"**: 줄 쳐진 종이에 빨간 여백선, AI가 넣은 브랜드는 파란 펜, 뺀 브랜드는 빨간 색연필 취소선, 부모를 위한 판단("믿을 만한 신호 / 한 번 더 확인")은 손글씨, 주별 막대는 그 주 추천한 AI 수(초록 = 4곳 이상).
+- **AI 6명 단톡방** ([`assets/chat.js`](assets/chat.js)): AI마다 고유 잉크색 동그라미(GPT·N브·Cl·Ge·G개·N탭), 넣으면 파란 펜 말풍선, 빼면 빨간 색연필 취소선 말풍선, 아무도 안 바꾼 주는 회색 한 줄(연속된 주는 "n주 내내"로 묶음). 말풍선은 HTML에 모두 들어 있고(자바스크립트·검색엔진 모두 읽음), 화면에 들어오면 0.26초 간격으로 재생되며 "결과 바로 보기"로 건너뜁니다. `prefers-reduced-motion`이면 재생 없이 바로 보입니다. 대화창은 안에서만 스크롤(최대 440px)하고 예보 쪽지는 그 아래 고정.
 - **하단 고정 액션 바**: 비교함(n) · 공유 · 바뀌면 알림 (브랜드 페이지는 + 담기). safe-area 반영.
 - **바텀시트**: 브랜드 이름을 누르면 그 자리에서 판단·7주 막대·이번 주 넣고 뺀 AI·리콜·다음 행동 4개. ESC·배경 누르기로 닫힘. 자바스크립트가 없으면 같은 링크가 브랜드 페이지로 열립니다.
 - **가로 칩 탭**: 분야 8개, 칩 줄만 안에서 가로로 넘어가고 페이지는 가로 스크롤이 없습니다. 360·390·430px에서 홈·분야·브랜드·비교함 모두 `scrollWidth == 화면 폭`을 헤드리스 Chromium으로 확인([`scripts/mobile-screenshots.py`](scripts/mobile-screenshots.py)).
 - **토큰**: 색·글자 크기·간격·터치 크기는 [`assets/style.css`](assets/style.css) 맨 위 `:root` 한 곳(`--paper/--page/--ink`, `--pen` 파랑, `--pencil` 빨강, `--green/--amber`, `--fs-xs…--fs-2xl` 12~27px, `--s1…--s7` 4px 단위, `--tap` 44px, `--barH` 하단 바).
 
-| 브랜드 페이지 | 
-|---|
-| <img src="docs/screenshots/mobile-5-brand.png" width="240" alt="브랜드 페이지: 누가 언제 추천했나"> |
+| 분야별 주간 일기 | 브랜드 바텀시트 | 비교함 |
+|---|---|---|
+| <img src="docs/screenshots/mobile-2-diary.png" width="200" alt="장난감 분야 주별 일기"> | <img src="docs/screenshots/mobile-3-sheet.png" width="200" alt="브랜드 바텀시트"> | <img src="docs/screenshots/mobile-4-compare.png" width="200" alt="브랜드 2개 비교"> |
 
 ## 갱신 (매주)
 | 언제 (KST) | 무엇이 | 하는 일 |
@@ -111,6 +150,8 @@ GenRank.com API v2 (서버 쪽, 키는 환경 변수)                     정적
 src/genrank-api.mjs        GenRank.com API v2 클라이언트 (fetch, Bearer, 한도 맞춤, 재시도, ETag, data/raw/ 원본 저장)
 scripts/fetch-data.mjs     API → data/ (먼저 /runs; 새 주면 분야 6건 + 질문별 history; --new-week, --only, --diary)
 scripts/diary.mjs          AI 말 바뀜 계산: buildDiary(넣음/뺌·일기·가장 자주 바꾼 AI), stability(그대로/매주 바뀜…)
+scripts/findings.mjs       이 기록에서만 보이는 사실: survival(AI 수별 4주 생존율 = 다음 달 예보), solo(혼자 추천), churn(분야별), firstMovers
+assets/chat.js             AI 6명 단톡방 다시보기 + 다음 달 예보 (빌드와 브라우저가 함께 쓰는 순수 함수)
 scripts/build.mjs          정적 페이지(홈·분야 일기·브랜드·비교함), feed.xml, c/{key}/feed.xml, alert.ics, site.json, sitemap, JSON-LD
 scripts/fetch-safety.mjs   브랜드 사전 × 국표원 CSV × CPSC API → data/safety/safety.json (곁들임)
 scripts/make-assets.py     og/*.png 공유 그림(실제 문구), 제목·손글씨 글꼴 서브셋
@@ -126,14 +167,7 @@ docs/screenshots/          휴대폰 390×844 스크린숏
 모든 페이지를 정적 HTML로 미리 만들어 첫 HTML에 일기 문장·숫자·브랜드가 들어 있습니다. 페이지마다 고유한 title·description·canonical·og:image(실제 문구로 만든 1200×630 PNG), JSON-LD(홈 `WebSite`+`Dataset`, 분야 `ItemList`(주별 일기)+`BreadcrumbList`, 브랜드 `WebPage`+`BreadcrumbList`), `sitemap.xml`(126개 주소: 홈·분야 8·브랜드 117), Atom 피드, `robots.txt`.
 
 ## 실행
-```bash
-cp .env.example .env                 # GENRANK_API_KEY=grk_... (저장소에 올리지 않음)
-export $(cat .env)
-scripts/refresh.sh                   # 받기 → 일지 계산 → 리콜 곁들임 → 페이지 생성 → 테스트
-python3 -m http.server 8000          # http://localhost:8000
-node scripts/test-calc.mjs           # 테스트만
-```
-Node 22 이상, 외부 npm 패키지 없음. 공유 그림·글꼴 서브셋은 Python 3 + Pillow + fontTools(+brotli).
+위의 [실행 방법](#실행-방법)을 보세요.
 
 ## 디자인·글꼴·라이선스
 코드 MIT. 데이터는 GenRank.com 이용약관(출처 표기 "출처: GenRank.com", 지수 재배포 금지 — 점수는 쓰지 않고 질문별 언급 여부의 변화만 셉니다)을 따릅니다. 글꼴(모두 SIL OFL 1.1): 본문 Pretendard(jsDelivr CDN), 제목 Noto Sans KR 800 서브셋(`assets/fonts/OFL-NotoSansKR.txt`), 손글씨 Nanum Pen Script 서브셋(`assets/fonts/OFL-NanumPenScript.txt`), 공유 그림 Pretendard. 이 서비스는 GenRank.com·국가기술표준원·CPSC가 운영하거나 보증하지 않습니다.

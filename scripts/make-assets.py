@@ -84,8 +84,8 @@ def font_subset():
     from fontTools.varLib import instancer
     from fontTools import subset
     chars = set()
-    for f in [ROOT / 'index.html', *ROOT.glob('c/*/index.html'), *ROOT.glob('b/*/index.html'), ROOT / 'compare/index.html']:
-        chars |= set(f.read_text('utf-8'))
+    for f in [ROOT / 'index.html', *ROOT.glob('c/*/index.html'), *ROOT.glob('b/*/index.html'), ROOT / 'compare/index.html', ROOT / 'assets/chat.js']:
+        chars |= set(f.read_text('utf-8'))   # assets/chat.js: forecast headings the home picker draws in the browser
     chars |= set('0123456789 .,·…→↗✓＋－()%/:-ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz')
     vf = TTFont(NOTO)
     inst = instancer.instantiateVariableFont(vf, {'wght': 800})
